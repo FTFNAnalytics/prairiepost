@@ -56,6 +56,12 @@ RewriteRule ^ad/?$ ad.php [L,QSA]
 RewriteRule ^card/([a-z0-9-]+)\.png$ card.php?slug=$1 [L]
 RewriteRule ^corrections/?$ corrections.php [L]
 RewriteRule ^about/?$ about.php [L]
+RewriteRule ^privacy/?$ privacy.php [L]
+RewriteRule ^standards/?$ standards.php [L]
+RewriteRule ^ads\.txt$ ads-txt.php [L]
+# The IndexNow key file. Each paper has its own key, so no file on disk can
+# answer: the path goes to the script that checks it, never a static 404.
+RewriteRule ^([a-f0-9]{32})\.txt$ indexnow-key.php?key=$1 [L]
 RewriteRule ^tips/?$ tips.php [L,QSA]
 RewriteRule ^newsletter(/.*)?$ newsletter.php?path=$1 [L,QSA]
 </IfModule>

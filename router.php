@@ -126,15 +126,11 @@ if (isset($map[$path])) {
     require __DIR__ . $map[$path];
     return true;
 }
-// IndexNow per-site key verification file: GET /<32-hex>.txt.
+// IndexNow per-site key verification file: GET /<32-hex>.txt. The script
+// checks the key; .htaccess sends the same path to it.
 if (preg_match('#^/([a-f0-9]{32})\.txt$#', $path, $m)) {
-    require_once __DIR__ . '/app/bootstrap.php';
-    if (pp_indexnow_serve_key($m[1])) {
-        return true;
-    }
-    http_response_code(404);
-    header('Content-Type: text/plain; charset=utf-8');
-    echo "Not found\n";
+    $_GET['key'] = $m[1];
+    require __DIR__ . '/indexnow-key.php';
     return true;
 }
 // The two ingest routes with a parameter in their path: a draft's reference

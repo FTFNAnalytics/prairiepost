@@ -45,6 +45,12 @@ return ['db' => ['driver' => 'sqlite', 'sqlite_path' => '$W/rel/data/app.sqlite'
         'site_url' => '', 'timezone' => 'America/Toronto', 'debug' => false];
 CFG
 ( cd "$W/rel" && php tools/migrate.php --apply >/dev/null && php tools/seed-core.php >/dev/null ) || { echo "FATAL: fixture prepare failed"; exit 1; }
+# The two text files a paper serves from its settings, which the seed
+# leaves unset: its ads.txt and its IndexNow key.
+INKEY=0123456789abcdef0123456789abcdef
+( cd "$W/rel" && php -r 'require "app/bootstrap.php";
+    set_setting("ads_txt", "example.com, pub-0000000000000000, DIRECT");
+    set_setting("indexnow_key", $argv[1]);' -- "$INKEY" ) || { echo "FATAL: fixture settings failed"; exit 1; }
 # Sentinels that must never leave the box.
 mkdir -p "$W/rel/.git" "$W/rel/uploads/2026"
 echo "SENTINEL-GIT-CONFIG" > "$W/rel/.git/config"
@@ -73,12 +79,17 @@ group = www-data
 pm = static
 pm.max_children = 4
 FPM
-php-fpm8.4 -y "$W/fpm.conf" -R >/dev/null 2>&1 &
+# Production's PHP is 8.3, the one CI pins; any installed FPM will do.
+FPM=$(command -v php-fpm8.3 || command -v php-fpm8.4 || ls /usr/sbin/php-fpm* 2>/dev/null | head -1)
+[ -n "$FPM" ] || { echo "FATAL: no php-fpm binary found"; exit 1; }
+"$FPM" -y "$W/fpm.conf" -R >/dev/null 2>&1 &
 PIDS+=($!)
 sleep 1
 [ -S "$W/php.sock" ] || { echo "FATAL: FPM socket did not appear ($(tail -3 "$W/fpm.log" 2>/dev/null))"; exit 1; }
-php-fpm8.4 -m 2>/dev/null | grep -qi '^dom$' || { echo "FATAL: FPM build lacks ext-dom"; exit 1; }
-echo "   FPM up (ext-dom present)"
+# grep reads to the end (no -q): an early exit under pipefail can SIGPIPE
+# the writer and fail a healthy check.
+"$FPM" -m 2>/dev/null | grep -i '^dom$' >/dev/null || { echo "FATAL: FPM build lacks ext-dom"; exit 1; }
+echo "   FPM up: $("$FPM" -v 2>/dev/null | awk 'NR == 1 { print $1, $2 }'), ext-dom present"
 
 req() { # port path [host] -> CODE|HEADERS_FILE|BODY_FILE
   local port="$1" path="$2" host="${3:-pp.test}"
@@ -107,6 +118,31 @@ run_matrix() { # server-label port broken-port
   ok "$L serves stylesheets ($c)" "[ $c = 200 ]"
   c=$(req "$P" "/feed/")
   ok "$L routes the feed ($c)" "[ $c = 200 ]"
+  # The trust pages and the two text files (#114). Each path must reach its
+  # own script on every server: router.php is only one of the route lists.
+  for path in "/about" "/about/"; do
+    c=$(req "$P" "$path")
+    ok "$L routes $path to the About page ($c)" "[ $c = 200 ] && grep -q '<h1>About ' '$W/body'"
+  done
+  for path in "/privacy" "/privacy/"; do
+    c=$(req "$P" "$path")
+    ok "$L routes $path to the privacy page ($c)" "[ $c = 200 ] && grep -q '<h1>Privacy policy</h1>' '$W/body'"
+  done
+  for path in "/standards" "/standards/"; do
+    c=$(req "$P" "$path")
+    ok "$L routes $path to the standards page ($c)" "[ $c = 200 ] && grep -q '<h1>Editorial standards &amp; ethics</h1>' '$W/body'"
+  done
+  c=$(req "$P" "/ads.txt")
+  ok "$L serves the paper's ads.txt ($c)" \
+     "[ $c = 200 ] && grep -qi '^Content-Type: text/plain' '$W/head' && grep -qxF 'example.com, pub-0000000000000000, DIRECT' '$W/body'"
+  # The IndexNow key file is per paper, so no file on disk can answer it.
+  # A wrong key's 404 must come from the code that checks the key ("Not
+  # found" in text/plain), not from the server finding no file.
+  c=$(req "$P" "/$INKEY.txt")
+  ok "$L serves the IndexNow key file ($c)" "[ $c = 200 ] && [ \"\$(cat '$W/body')\" = '$INKEY' ]"
+  c=$(req "$P" "/ffffffffffffffffffffffffffffffff.txt")
+  ok "$L answers a wrong IndexNow key from the key check ($c)" \
+     "[ $c = 404 ] && grep -qi '^Content-Type: text/plain' '$W/head' && [ \"\$(cat '$W/body')\" = 'Not found' ]"
   c=$(req "$P" "/cron/fetch-news.php")
   ok "$L web-cron without the secret answers 403 ($c)" "[ $c = 403 ]"
   c=$(req "$P" "/.well-known/acme-challenge/probe-token")

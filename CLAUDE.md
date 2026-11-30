@@ -301,9 +301,12 @@ holding a capability it should not have.
       launch stories;
     - the AI default model and a 50-a-day call cap;
     - editors lose raw-HTML ads.
-  - **Still open:** `.htaccess` has none of #114's routes (Apache only),
-    and Settings saves the about, privacy and standards HTML unsanitized,
-    sanitizing only when it renders.
+  - **Fixed in #121, not rolled:** `.htaccess` had none of #114's routes
+    (Apache only), and Settings saved the about, privacy and standards
+    HTML unsanitized, sanitizing only when it rendered. The same PR
+    replaced the Search engines panel's "The network has no privacy page
+    yet" with a note shown while the paper has no `privacy_body`.
+    Code-only; it rides the roll after `roll-8421a9aee5d6.md`.
 - **The whiteboard's agent lane — MERGED (30 Nov, #120), not rolled
   (PLAN.md 9.11).** The owner's order: "add an agent lane for the newsroom
   whiteboard so the Hermes ingest key can read and pin notes". Contract:

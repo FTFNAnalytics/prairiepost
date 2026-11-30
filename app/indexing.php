@@ -19,8 +19,10 @@
  *     debt 1; PLAN.md 10.3).
  *
  * Two more items are shown and don't refuse, because they wait on the
- * owner: an About page with no text of its own, and the network's missing
- * privacy page (PLAN.md 10.5).
+ * owner: an About page with no text of its own, and a privacy page with
+ * none either. /privacy answers on every paper (#114), but without the
+ * paper's own privacy_body it shows the network's default text, which the
+ * owner has not approved (PLAN.md 10.5).
  *
  * Hiding a paper again is never refused. Loaded by admin/settings.php, and
  * by tools/demo-inventory.php, which reports the same demonstration stories.
@@ -104,8 +106,10 @@ function pp_indexing_readiness(): array
     if (trim((string) setting('about_body')) === '') {
         $notes[] = 'Its About page has no text of its own yet, so it shows only the one-line search description.';
     }
-    $notes[] = 'The network has no privacy page yet' . (trim((string) setting('analytics_code')) !== ''
-        ? ', and this paper loads an analytics tag.' : '.');
+    if (trim((string) setting('privacy_body')) === '') {
+        $notes[] = 'Its privacy page has no text of its own yet, so it shows the network\'s default text, which the owner has not approved'
+            . (trim((string) setting('analytics_code')) !== '' ? ', and this paper loads an analytics tag.' : '.');
+    }
 
     return ['blockers' => $blockers, 'notes' => $notes, 'address' => $address, 'live' => $live];
 }
