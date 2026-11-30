@@ -121,6 +121,27 @@ ok($todayLabel('kitchener-chronicle') === $ampm($on('America/Toronto', 'g:i A'))
 $got = $ask('westernwire');
 ok(($got['zone'] ?? '') === $network && ($got['fmt'] ?? '') === $on($network, 'g:i a'), 'a paper with no zone prints on the network\'s clock');
 
+// A French paper prints the same instant on its clock and in its language,
+// through the shared helpers too (time_label() signs every story card).
+pp_fixture_tool($fx, 'tools/seed-launch.php', 'PP_SITE=memphre');
+$yesterday = function (string $slug) use ($fx, $root, $stored, $instant): string {
+    $code = 'define("PP_TEST_BOOT", 1); require ' . var_export("$root/app/bootstrap.php", true) . '; echo time_label('
+          . var_export($stored, true) . ', ' . ($instant + 86400) . ');';
+    return trim((string) shell_exec('cd ' . escapeshellarg($root) . ' && PP_CONFIG=' . escapeshellarg($fx['config']) . ' PP_SITE='
+        . escapeshellarg($slug) . ' ' . escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>&1'));
+};
+ok($yesterday('kitchener-chronicle') === 'Yesterday' && $yesterday('memphre') === 'Hier', 'time_label(): "Yesterday" on an English paper, "Hier" on a French one');
+if (class_exists('IntlDateFormatter')) {
+    $icu = static fn (string $pattern): string => (string) (new IntlDateFormatter('fr_CA', IntlDateFormatter::NONE, IntlDateFormatter::NONE, 'America/Toronto', null, $pattern))->format($instant);
+    $got = $ask('memphre');
+    ok(($got['zone'] ?? '') === 'America/Toronto', 'memphre: prints on Toronto\'s clock (got ' . json_encode($got, JSON_UNESCAPED_UNICODE) . ')');
+    ok(($got['label'] ?? '') === $icu('d MMMM'), 'memphre: time_label() dates it in French, day first (got ' . ($got['label'] ?? '?') . ')');
+    ok(($got['clock'] ?? '') === str_replace(' ', "\u{202F}", $icu("H 'h' mm")), 'memphre: pp_clock() prints the French clock');
+    ok(($got['long'] ?? '') === $icu('d MMMM y'), 'memphre: pp_date_long() agrees');
+} else {
+    echo "skip: no intl, so French dates fall back to English by design (pp_fmt())\n";
+}
+
 $got = $ask('kermode-chronicle', 'require ' . var_export("$root/admin/_layout.php", true) . ';');
 ok(($got['zone'] ?? '') === $network && ($got['fmt'] ?? '') === $on($network, 'g:i a'),
    'the newsroom prints on the network\'s clock, even on a paper\'s domain (got ' . json_encode($got) . ')');

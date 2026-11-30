@@ -3,7 +3,8 @@
    owner's brand package (28 Nov 2026) ($cat, $posts, $page, $pages
    resolved by section.php). The ruled desk title over hairlined rows;
    desk descriptions are shared network-wide, so the name is the page. */
-// Bylines in French: the shared dateline() prints "By" and English times.
+// Bylines composed here: anything older than today carries its full date
+// (the shared dateline() prints the day and month only).
 $chSig = static function (array $p): string {
     $bits = [];
     if (($p['post_type'] ?? '') === 'link' && !empty($p['source_url'])) {

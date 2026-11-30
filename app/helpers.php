@@ -447,15 +447,17 @@ function time_label(?string $dt, ?int $now = null): string
     if (!$ts) {
         return '';
     }
-    // Today and yesterday are the paper's, like the clock.
+    // Today and yesterday are the paper's, like the clock, and so is the
+    // language: "6:15 a.m." / "6 h 15", "Yesterday" / "Hier", "Aug 23" /
+    // "23 août".
     $day = pp_date('Y-m-d', $ts);
     if ($day === pp_date('Y-m-d', $now)) {
-        return strtolower(str_replace(['AM', 'PM'], ['a.m.', 'p.m.'], pp_date('g:i A', $ts)));
+        return pp_clock($ts);
     }
     if ($day === pp_date('Y-m-d', $now - 86400)) {
-        return 'Yesterday';
+        return pp_t('Yesterday');
     }
-    return pp_date('M j', $ts);
+    return pp_lang() === 'fr' ? pp_fmt($ts, 'd MMMM', 'M j') : pp_date('M j', $ts);
 }
 
 /** Full dateline: "THREE HILLS — By Dana Ruthven · 6:40 a.m." */
@@ -480,7 +482,7 @@ function dateline(array $post): string
         $parts[] = mb_strtoupper($post['dateline']);
     }
     if (!empty($post['byline'])) {
-        $parts[] = 'By ' . $post['byline'];
+        $parts[] = pp_t('By') . ' ' . $post['byline'];
     }
     if (!empty($post['published_at'])) {
         $parts[] = time_label($post['published_at']);

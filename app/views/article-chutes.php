@@ -2,7 +2,8 @@
 /* Les Chutes — article. Toronto Telegraph's article in the owner's brand
    package (28 Nov 2026) ($post resolved). Chip kicker over the Newsreader
    headline, ruled byline strip, Inter body. */
-// Bylines in French: the shared dateline() prints "By" and English times.
+// Bylines composed here: anything older than today carries its full date
+// (the shared dateline() prints the day and month only).
 $chSig = static function (array $p): string {
     $bits = [];
     if (($p['post_type'] ?? '') === 'link' && !empty($p['source_url'])) {

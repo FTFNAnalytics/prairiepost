@@ -2,7 +2,8 @@
 /* Le Memphré — article. Toronto Telegraph's article in the owner's brand
    guidelines (Nov 2026) ($post resolved). Chip kicker over the Playfair
    Display headline, ruled byline strip, Source Sans 3 body. */
-// Bylines in French: the shared dateline() prints "By" and English times.
+// Bylines composed here: anything older than today carries its full date
+// (the shared dateline() prints the day and month only).
 $meSig = static function (array $p): string {
     $bits = [];
     if (($p['post_type'] ?? '') === 'link' && !empty($p['source_url'])) {

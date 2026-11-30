@@ -6,7 +6,8 @@
    Featured Stories cards beside the rail — weather, the latest five, the
    subscribe box. Renders the empty state cleanly: the paper carries no
    stories before its inaugural edition. */
-// Bylines in French: the shared dateline() prints "By" and English times.
+// Bylines composed here: anything older than today carries its full date
+// (the shared dateline() prints the day and month only).
 $chSig = static function (array $p): string {
     $bits = [];
     if (($p['post_type'] ?? '') === 'link' && !empty($p['source_url'])) {
