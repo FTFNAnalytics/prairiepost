@@ -335,7 +335,7 @@ holding a capability it should not have.
     grants the key the owner names. After it,
     `docs/briefs/hermes-notes-check.md` is the news agent's one read.
 - **The five new papers are in launch form — the launch PR (30 Nov,
-  #PRNUM), not rolled.** The owner's answers settled every open question
+  #122), not rolled.** The owner's answers settled every open question
   for Citadel Courier, The Easterly, Le Memphré, Les Chutes and Borealis
   Bulletin. Each now waits on two things only: its domain, and a roll
   that puts its tree in the live release. Its runbook says what the
