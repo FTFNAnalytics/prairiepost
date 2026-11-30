@@ -257,4 +257,24 @@ ok(str_contains($page, 'Its pages name staging.example.org as their address') &&
 [$code] = web($staging, 'torontotelegraph.ca', 'POST', '/admin/settings.php', ['csrf' => $csrfS, 'action' => 'indexing_on'], $adaS);
 ok($code === 302 && $switch($toronto) === '0', "pressing it anyway is refused on the server (got $code)");
 
+/* ---- 6. The whiteboard lane's switch, on the same page ------------------------- */
+
+$notesOn = function (int $siteId): string {
+    $c = pp_db_connect();
+    $st = $c->prepare("SELECT svalue FROM settings WHERE site_id = ? AND skey = 'agent_notes_enabled'");
+    $st->execute([$siteId]);
+    return (string) $st->fetchColumn();
+};
+[$code, $page, $csrf] = $settings($port, 'torontotelegraph.ca', $adaT);
+ok(str_contains($page, 'id="agent-notes"') && str_contains($page, 'agent_notes_off'), "Settings shows the agent-notes panel, on by default (got $code)");
+[$code, , $loc] = web($port, 'torontotelegraph.ca', 'POST', '/admin/settings.php', ['csrf' => $csrf, 'action' => 'agent_notes_off'], $adaT);
+$off = $audits($toronto, 'agent_notes.off');
+ok($code === 302 && str_ends_with($loc, 'settings.php#agent-notes') && $notesOn($toronto) === '0' && count($off) === 1 && $off[0]['user_name'] === 'Ada Admin',
+   "off: the Telegraph's own switch, audited (got $code → $loc)");
+ok($notesOn($kitchener) === '' && $notesOn(0) === '', "a sister paper and the network are untouched");
+[$post] = web($port, 'torontotelegraph.ca', 'POST', '/admin/settings.php', ['csrf' => $csrf, 'action' => 'agent_notes_on'], $edT);
+ok($post === 403 && $notesOn($toronto) === '0', "an editor cannot switch it back (got $post)");
+[$code] = web($port, 'torontotelegraph.ca', 'POST', '/admin/settings.php', ['csrf' => $csrf, 'action' => 'agent_notes_on'], $adaT);
+ok($code === 302 && $notesOn($toronto) === '1' && count($audits($toronto, 'agent_notes.on')) === 1, "on again, audited (got $code)");
+
 exit($fails ? 1 : 0);
