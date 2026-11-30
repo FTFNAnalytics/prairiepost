@@ -110,8 +110,13 @@ file_put_contents($stagingConfig, str_replace("'site_url' => ''", "'site_url' =>
 
 $servers = [];
 $serve = function (string $config) use ($root, $work, &$servers): int {
-    $port = 8950 + random_int(0, 300);
-    $servers[] = (int) trim((string) shell_exec('cd ' . escapeshellarg($root) . ' && PP_CONFIG=' . escapeshellarg($config) . ' '
+    // Never a port an earlier server here holds. When the staging server
+    // drew the first server's port it failed to bind, its requests reached
+    // the first server's config, and section 5 opened the Telegraph.
+    do {
+        $port = 8950 + random_int(0, 300);
+    } while (isset($servers[$port]));
+    $servers[$port] = (int) trim((string) shell_exec('cd ' . escapeshellarg($root) . ' && PP_CONFIG=' . escapeshellarg($config) . ' '
         . escapeshellarg(PHP_BINARY) . ' -S 127.0.0.1:' . $port . ' router.php >' . escapeshellarg("$work/server-$port.log") . ' 2>&1 & echo $!'));
     usleep(700000);
     return $port;
