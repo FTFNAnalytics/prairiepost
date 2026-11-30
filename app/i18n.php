@@ -177,6 +177,21 @@ function pp_date_long(?int $ts = null): string
 }
 
 /**
+ * "Aug 23, 2026" / "23 août 2026" — a stored time as a date in a list, on
+ * the pages every paper shares (the corrections file, the newsletter
+ * archive). English is fmt_date()'s default exactly; French writes the
+ * month out, as the French papers' own templates do.
+ */
+function pp_list_date(?string $dt): string
+{
+    $ts = $dt ? strtotime($dt) : false;
+    if (!$ts) {
+        return '';
+    }
+    return pp_lang() === 'fr' ? pp_date_long($ts) : pp_date('M j, Y', $ts);
+}
+
+/**
  * "6:15 a.m." / "6 h 15".
  * Quebec sets the hour, a hard space, 'h', a hard space, the minutes; the
  * spaces are non-breaking so a clock never wraps mid-value.

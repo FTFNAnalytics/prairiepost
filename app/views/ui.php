@@ -400,15 +400,16 @@ function signup_block(): string
     $html  = '<div class="signup">';
     $html .= '<p class="k">' . e($heading) . '</p>';
     if ($ok) {
+        // Words through pp_t(), in the paper's language.
         $html .= isset($_GET['confirm'])
-            ? '<p>Nearly there — we\'ve emailed you a confirmation link. One click and the next edition lands at 6 a.m.</p>'
-            : '<p>You\'re on the list. The next edition lands at 6 a.m.</p>';
+            ? '<p>' . pp_t('Nearly there — we\'ve emailed you a confirmation link. One click and the next edition lands at 6 a.m.') . '</p>'
+            : '<p>' . pp_t('You\'re on the list. The next edition lands at 6 a.m.') . '</p>';
     } else {
         $html .= '<p>' . e($copy) . '</p>';
         $html .= '<form method="post" action="' . e(url('subscribe')) . '">';
-        $html .= '<input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">';
+        $html .= '<input type="email" name="email" required placeholder="' . pp_t('you@example.com') . '" aria-label="' . pp_t('Email address') . '">';
         $html .= '<input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">';
-        $html .= '<button class="btn" type="submit">Subscribe</button>';
+        $html .= '<button class="btn" type="submit">' . pp_t('Subscribe') . '</button>';
         $html .= '</form>';
     }
     $html .= '</div>';

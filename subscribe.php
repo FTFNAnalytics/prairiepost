@@ -117,7 +117,7 @@ page_header([
 ?>
 
 <div class="pagehead wrap">
-  <span class="pp-meta" style="color:#5A6A5C">Newsletter</span>
+  <span class="pp-meta" style="color:#5A6A5C"><?= pp_t('Newsletter') ?></span>
   <h1><?= e(setting('newsletter_heading', 'The 6 a.m.')) ?></h1>
   <p class="desc"><?= e(setting('newsletter_copy')) ?></p>
   <div class="pp-horizon"></div>
@@ -125,10 +125,10 @@ page_header([
 
 <div class="archive wrap">
   <?php if ($rateLimited): ?>
-  <p class="pp-meta" role="alert" style="color:#9C3B22;margin-bottom:16px">Too many signup attempts from this connection. Please wait fifteen minutes and try again.</p>
+  <p class="pp-meta" role="alert" style="color:#9C3B22;margin-bottom:16px"><?= pp_t('Too many signup attempts from this connection. Please wait fifteen minutes and try again.') ?></p>
   <?php endif; ?>
   <div style="max-width:420px"><?= signup_block() ?></div>
-  <p class="pp-meta" style="margin-top:22px;color:#5A6A5C">One email a day. Unsubscribe any time by replying with the word “stop”.</p>
+  <p class="pp-meta" style="margin-top:22px;color:#5A6A5C"><?= pp_t('One email a day. Unsubscribe any time by replying with the word “stop”.') ?></p>
 </div>
 
 <?php page_footer(); ?>

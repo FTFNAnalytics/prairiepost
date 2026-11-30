@@ -18,11 +18,12 @@ if ($path === 'confirm') {
         db()->prepare("UPDATE subscribers SET status = 'active', confirmed_at = ?, consent_note = 'double opt-in confirmed' WHERE id = ?")
             ->execute([now(), $sub['id']]);
     }
-    page_header(['title' => 'Subscription confirmed']);
-    echo '<div class="wrap pagehead"><h1>' . ($sub ? 'You\'re on the list' : 'That link has expired') . '</h1>';
+    // Words through pp_t(), in the paper's language; stored values through e().
+    page_header(['title' => pp_t('Subscription confirmed')]);
+    echo '<div class="wrap pagehead"><h1>' . ($sub ? pp_t('You\'re on the list') : pp_t('That link has expired')) . '</h1>';
     echo $sub
-        ? '<p class="desc">The next edition of ' . e(setting('newsletter_heading', 'The 6 a.m.')) . ' lands in your inbox at 6 in the morning. Until then, the <a href="/">front page</a> is always open.</p>'
-        : '<p class="desc">The confirmation link didn\'t match a pending subscription. Sign up again from the <a href="' . e(url('subscribe')) . '">newsletter page</a>.</p>';
+        ? '<p class="desc">' . sprintf(pp_t('The next edition of %s lands in your inbox at 6 in the morning. Until then, the <a href="/">front page</a> is always open.'), e(setting('newsletter_heading', 'The 6 a.m.'))) . '</p>'
+        : '<p class="desc">' . sprintf(pp_t('The confirmation link didn\'t match a pending subscription. Sign up again from the <a href="%s">newsletter page</a>.'), e(url('subscribe'))) . '</p>';
     echo '<div class="pp-horizon"></div></div>';
     page_footer();
     exit;
@@ -34,11 +35,11 @@ if ($path === 'unsubscribe') {
     if ($sub) {
         db()->prepare("UPDATE subscribers SET status = 'unsubscribed' WHERE id = ?")->execute([$sub['id']]);
     }
-    page_header(['title' => 'Unsubscribed']);
-    echo '<div class="wrap pagehead"><h1>Done</h1>';
+    page_header(['title' => pp_t('Unsubscribed')]);
+    echo '<div class="wrap pagehead"><h1>' . pp_t('Done') . '</h1>';
     echo '<p class="desc">' . ($sub
-        ? 'That address is off the list, effective now. No follow-up email, no second question. If it was a mistake, the signup form is on the <a href="/">front page</a>.'
-        : 'That link didn\'t match a subscription — nothing was changed.') . '</p>';
+        ? pp_t('That address is off the list, effective now. No follow-up email, no second question. If it was a mistake, the signup form is on the <a href="/">front page</a>.')
+        : pp_t('That link didn\'t match a subscription — nothing was changed.')) . '</p>';
     echo '<div class="pp-horizon"></div></div>';
     page_footer();
     exit;
@@ -53,9 +54,9 @@ if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $path)) {
         exit;
     }
     http_response_code(404);
-    page_header(['title' => 'No edition that day']);
-    echo '<div class="wrap pagehead"><h1>No edition that day</h1>';
-    echo '<div class="empty">Nothing went out on ' . e($path) . '. The <a href="' . e(url('newsletter/')) . '">archive</a> lists every morning that did.</div></div>';
+    page_header(['title' => pp_t('No edition that day')]);
+    echo '<div class="wrap pagehead"><h1>' . pp_t('No edition that day') . '</h1>';
+    echo '<div class="empty">' . sprintf(pp_t('Nothing went out on %s. The <a href="%s">archive</a> lists every morning that did.'), e($path), e(url('newsletter/'))) . '</div></div>';
     page_footer();
     exit;
 }
@@ -64,12 +65,12 @@ if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $path)) {
 $editions = array_filter(newsletters_recent(60), fn ($n) => $n['status'] === 'sent');
 
 page_header([
-    'title' => setting('newsletter_heading', 'The 6 a.m.') . ' — the archive',
+    'title' => sprintf(pp_t('%s — the archive'), setting('newsletter_heading', 'The 6 a.m.')),
     'description' => setting('newsletter_copy'),
 ]);
 ?>
 <div class="pagehead wrap">
-  <span class="pp-meta" style="color:#5A6A5C">Newsletter</span>
+  <span class="pp-meta" style="color:#5A6A5C"><?= pp_t('Newsletter') ?></span>
   <h1><?= e(setting('newsletter_heading', 'The 6 a.m.')) ?></h1>
   <p class="desc"><?= e(setting('newsletter_copy')) ?></p>
   <div class="pp-horizon"></div>
@@ -78,12 +79,12 @@ page_header([
   <div class="frontgrid">
     <div>
       <?php if (!$editions): ?>
-      <div class="empty">No editions in the archive yet — the first one lands the morning after the newsletter is switched on.</div>
+      <div class="empty"><?= pp_t('No editions in the archive yet — the first one lands the morning after the newsletter is switched on.') ?></div>
       <?php else: ?>
       <ul class="river">
         <?php foreach ($editions as $n): ?>
         <li>
-          <time datetime="<?= e($n['edition_date']) ?>"><?= e(fmt_date($n['edition_date'], 'M j, Y')) ?></time>
+          <time datetime="<?= e($n['edition_date']) ?>"><?= e(pp_list_date($n['edition_date'])) ?></time>
           <a href="<?= e(url('newsletter/' . $n['edition_date'])) ?>"><?= e($n['subject']) ?></a>
         </li>
         <?php endforeach; ?>

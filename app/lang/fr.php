@@ -6,6 +6,13 @@
  * listed here renders in English rather than breaking. Editorial copy is never
  * routed through this table; the newsroom writes in its own language.
  *
+ * The pages every paper shares (corrections, search, the newsletter) print
+ * these values as HTML, as the English literals they replaced were printed.
+ * So a value carries no markup its key doesn't, and the same %s and %d
+ * placeholders in the same order (tests/french-pages.test.php checks both).
+ * Spacing is the OQLF's: a no-break space before a colon and inside
+ * guillemets, none before ? ! or ;.
+ *
  * Register: québécois. Courriel rather than e-mail, fin de semaine rather than
  * week-end, clavardage rather than chat — the package is explicit about it
  * ("Un français tenu. Pas d'anglicismes de commodité").
@@ -32,6 +39,7 @@ return [
 
     // --- front page and lists -------------------------------------------
     'Latest'              => 'Dernières',
+    'Breaking'            => 'Dernière heure',
     'Featured'            => 'À la une',
     'Read more'           => 'Lire la suite',
     'More top stories'    => 'Plus d’actualités',
@@ -118,4 +126,72 @@ return [
         => 'Ce lien n’est pas une adresse Web. Il devrait commencer par https://.',
     'Keep your name under 120 characters.' => 'Votre nom doit compter moins de 120 caractères.',
     'Keep this under 255 characters.' => 'Ce champ doit compter moins de 255 caractères.',
+
+    // --- the corrections file (corrections.php) ----------------------------
+    'The corrections file'
+        => 'Les corrections',
+    'Every correction %s has run, in public. When we get it wrong, this is where we say so.'
+        => 'Toutes les corrections publiées par %s, au vu de tous. Quand nous nous trompons, c’est ici que nous le disons.',
+    'The record'
+        => 'Le registre',
+    'When the paper gets something wrong, the story is corrected where it stands and the correction is logged here. If you\'ve caught an error, %s.'
+        => 'Quand le journal se trompe, l’article est corrigé là où il se trouve et la correction est consignée ici. Si vous avez relevé une erreur, %s.',
+    'tell the editors'
+        => 'dites-le à la rédaction',
+    'No corrections on file. That record lasts exactly until the next mistake — and then this page says so.'
+        => 'Aucune correction au registre. Cela durera jusqu’à la prochaine erreur, et cette page le dira.',
+    'first published'
+        => 'publié le',
+
+    // --- search (search.php) and the shared bylines (dateline(), time_label()) ---
+    'Search: %s'
+        => 'Recherche : %s',
+    'A town, a name, a crop…'
+        => 'Une ville, un nom, un sujet…',
+    '%d story matching “%s”.'
+        => '%d article correspondant à « %s ».',
+    '%d stories matching “%s”.'
+        => '%d articles correspondant à « %s ».',
+    'Nothing in the archive matches “%s”. Try a town name, a surname, or a shorter word — the archive searches headlines, ledes and story text.'
+        => 'Rien dans les archives ne correspond à « %s ». Essayez un nom de lieu, un nom de famille ou un mot plus court : la recherche porte sur les titres, les chapeaux et le texte des articles.',
+    'Yesterday'
+        => 'Hier',
+
+    // --- the newsletter pages (newsletter.php, subscribe.php, signup_block()) ---
+    'Subscription confirmed'
+        => 'Abonnement confirmé',
+    'You\'re on the list'
+        => 'C’est confirmé',
+    'That link has expired'
+        => 'Ce lien a expiré',
+    'The next edition of %s lands in your inbox at 6 in the morning. Until then, the <a href="/">front page</a> is always open.'
+        => '%s : la prochaine édition arrive dans votre boîte courriel à 6 h. D’ici là, la <a href="/">une</a> est toujours ouverte.',
+    'The confirmation link didn\'t match a pending subscription. Sign up again from the <a href="%s">newsletter page</a>.'
+        => 'Le lien de confirmation ne correspond à aucun abonnement en attente. Inscrivez-vous de nouveau à partir de la <a href="%s">page de l’infolettre</a>.',
+    'Unsubscribed'
+        => 'Désabonnement',
+    'Done'
+        => 'C’est fait',
+    'That address is off the list, effective now. No follow-up email, no second question. If it was a mistake, the signup form is on the <a href="/">front page</a>.'
+        => 'Cette adresse est retirée de la liste, dès maintenant. Aucun courriel de suivi, aucune autre question. Si c’était une erreur, le formulaire d’inscription se trouve à la <a href="/">une</a>.',
+    'That link didn\'t match a subscription — nothing was changed.'
+        => 'Ce lien ne correspond à aucun abonnement : rien n’a été modifié.',
+    'No edition that day'
+        => 'Aucune édition ce jour-là',
+    'Nothing went out on %s. The <a href="%s">archive</a> lists every morning that did.'
+        => 'Aucune édition n’est partie le %s. Les <a href="%s">archives</a> les recensent toutes.',
+    '%s — the archive'
+        => '%s — les archives',
+    'No editions in the archive yet — the first one lands the morning after the newsletter is switched on.'
+        => 'Aucune édition dans les archives pour l’instant : la première partira le matin suivant la mise en service de l’infolettre.',
+    'Nearly there — we\'ve emailed you a confirmation link. One click and the next edition lands at 6 a.m.'
+        => 'Presque terminé : nous vous avons envoyé un lien de confirmation par courriel. Un clic, et la prochaine édition arrive à 6 h.',
+    'You\'re on the list. The next edition lands at 6 a.m.'
+        => 'C’est fait. La prochaine édition arrive à 6 h.',
+    'you@example.com'
+        => 'vous@example.com',
+    'Too many signup attempts from this connection. Please wait fifteen minutes and try again.'
+        => 'Trop de tentatives d’inscription depuis cette connexion. Veuillez attendre quinze minutes, puis réessayer.',
+    'One email a day. Unsubscribe any time by replying with the word “stop”.'
+        => 'Un courriel par jour. Désabonnez-vous en tout temps en répondant « stop ».',
 ];

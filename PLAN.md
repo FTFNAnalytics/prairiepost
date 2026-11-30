@@ -2,8 +2,19 @@
 
 ## Current state · 27 Nov 2026
 
+**Next papers:** five foundations on Toronto Telegraph's design
+(28 Nov): Citadel Courier, The Easterly, Le Memphré, Les Chutes and
+Borealis Bulletin. All five brand packages were applied the same day,
+and on 30 Nov the owner's answers took all five to launch form, each
+with its inaugural edition. Each waits on its domain (citadelcourier.ca,
+easterly.ca, lememphre.ca, leschutes.com, borealisbulletin.ca, all being
+bought by the owner) and on the roll that carries it
+(`docs/brand-packages.md`). The same change makes the pages every paper
+shares (corrections, search, the newsletter) French on a French paper.
+
 **Live:** 27 sites, which is 26 papers and the CivisMedia hub, at
-schema version 26 since the 26 Nov roll. Steeltown Standard and Toronto
+schema version 29 since the `8421a9a` roll (checked from outside on
+30 Nov: the notes lane and #114's pages answer). Steeltown Standard and Toronto
 Telegraph are in that count; their launch report hasn't reached the
 repository. One foundation
 paper, `terminal-city-times`, waits for its brand package. Twelve more

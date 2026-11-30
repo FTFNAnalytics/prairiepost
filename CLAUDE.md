@@ -267,6 +267,19 @@ holding a capability it should not have.
   - Not rolled: #103 (the search-engine switch) and #108 (icon URLs on
     the hand-written blocks). Their brief is
     `docs/briefs/roll-f07735dd1e3d.md`.
+- **30 Nov (later), checked from outside: the `8421a9a` roll has run.**
+  It carries #111–#115 and #120 (the notes lane). Where a bullet below
+  calls those "not rolled", this one is newer.
+  - `/api/ingest/notes` answers `401 missing bearer token` on Prairie
+    Dispatch, Kermode, Toronto and Portage, so the route reaches PHP on
+    hand-written and generated blocks alike.
+  - `/privacy` answers 200 on Prairie Dispatch and Kermode (#114).
+  - `/ads.txt` answers 404 from PHP (`X-Robots-Tag: noindex`), as
+    designed while no paper sets `ads_txt`. It's not a routing gap.
+  - The roll migrates before it switches traffic, so the schema is 29.
+  - Its report hasn't reached this file. Neither has whether Step G
+    granted the notes scope to a key, and so whether
+    `docs/briefs/hermes-notes-check.md` can run.
 - **30 Nov, checked from outside: the `f07735dd` roll has run.**
   `/favicon.ico` answers 200 on Edmonton and Prairie Dispatch, two of the
   five hand-written blocks only #108 fixes. Its report hasn't reached
@@ -337,6 +350,45 @@ holding a capability it should not have.
   - The roll brief is `docs/briefs/roll-8421a9aee5d6.md`. Its Step G
     grants the key the owner names. After it,
     `docs/briefs/hermes-notes-check.md` is the news agent's one read.
+- **The five new papers are in launch form — the launch PR (30 Nov,
+  #122), not rolled.** The owner's answers settled every open question
+  for Citadel Courier, The Easterly, Le Memphré, Les Chutes and Borealis
+  Bulletin. Each now waits on two things only: its domain, and a roll
+  that puts its tree in the live release. Its runbook says what the
+  launch brief checks in `$REL`.
+  - **Domains:** citadelcourier.ca, easterly.ca, lememphre.ca,
+    leschutes.com and borealisbulletin.ca, with no .com beside any of
+    them. The owner is buying all five; none was registered on 28 Nov.
+    Apex and `www` take A records for the VPS, and no AAAA (PLAN.md 9.2).
+    The packs dropped memphre.ca and chutesquebec.ca.
+  - **Marks:** Citadel takes 04 (the keep and its tower: masthead,
+    newsroom, icons) and 05 (the skyline under its star: footer, no-art
+    lead panel, share card), rebuilt as geometry. Les Chutes keeps 01 in
+    the masthead, puts the gold falls (05, `falls-gold.svg`) on its dark
+    grounds and icons, and 04 on its share card. Le Memphré's serpent
+    stays. Fonts stay as built ("Pick whatever is easy").
+  - **Words:** Citadel's newsletter is "Sign up for our newsletter",
+    Les Chutes' "Le Courant de fond" (French for the owner's "The
+    Undercurrent"), the Easterly's "The Morning Tide". The Easterly and
+    Borealis have no footer line, Borealis's "reporting from" line
+    included. Les Chutes covers eastern Quebec in general. Le Memphré
+    launches in French, bilingual later. L'Estrien is on hold.
+  - **Inaugural editions:** all five have theirs. This round wrote
+    Citadel's (six, English) and Les Chutes' and Le Memphré's (six each,
+    French, signed "Le comité de rédaction" or "La rédaction", with
+    Quebec spacing: a no-break space before a colon, none before ? ! ;).
+  - **The pages every paper shares now speak French on a French paper:**
+    the corrections file, search, the newsletter archive, its signup and
+    the shared byline (`dateline()`, `time_label()`), through `pp_t()`
+    and `pp_list_date()`. The English papers' bytes don't change (the
+    baseline holds them). Le Bleuet Blanc's corrections, search and
+    newsletter pages turn French when this rolls, which is the only
+    change to a live paper. `app/lang/fr.php` values are printed as HTML
+    on those pages, so a value keeps its key's markup and placeholders;
+    `tests/french-pages.test.php` checks both, and every key.
+  - **After the merge:** a roll brief pinned to the merge (it carries
+    #121 too, if merged first), then one DNS-gated launch brief per paper
+    whose domain resolves: vhost, certbot, seed.
 - **25 Nov, checked from outside: thirteen papers call themselves
   prairiedispatch.ca.** On Bison, Brandon, Burrard, Cariboo, Kitchener,
   London, Mississauga, Portage, Red River, Rideau, Steeltown, Surrey and
@@ -511,18 +563,154 @@ holding a capability it should not have.
   `docs/briefs/launch-steeltown-toronto.md` (launch-only from the live
   release, no pin; it checks for a stopped or running roll first, and
   adds `client_max_body_size 10m` to the two new blocks because the
-  live release's template predates it). Only `terminal-city-times`
+  live release's template predates it). `terminal-city-times`
   (DEPLOY-TERMINALCITY.md) remains
   foundation-only, awaiting its brand package. Foundations get
   their six-story inaugural editions at brand-build time, never
   earlier. The wider slate (Rideau siblings, Atlantic papers)
   awaits packages.
+- **Five more foundations, on Toronto Telegraph's design (28 Nov).**
+  - The owner's order: "get the foundations ready unbranded, and I'll
+    get colour packages… Toronto Telegraph is probably our cleanest
+    overall design. I'd replicate that with the new sites, just with
+    their own branding and colours."
+  - The five:
+    - `citadel-courier` (`citadel`, Halifax);
+    - `easterly` (`easterly`, Atlantic Canada, no weather city);
+    - `memphre` (`memphre`, Magog, French; Sherbrooke since its brand
+      build);
+    - `chutes` (`chutes`, Quebec City, French);
+    - `borealis-bulletin` (`borealis`, the North, Whitehorse as a
+      placeholder home; Yellowknife since its brand build).
+  - Each stylesheet is Telegraph's, with every one of its eleven colours
+    turned into a role variable (primary, deep, secondary…) declared
+    once at the top. A colour package sets those values and
+    `palette.json`, and nothing else.
+  - The one deliberate change from Telegraph: the Subscribe button
+    keeps its side padding. Telegraph's `.tg-nav a` rule overrides it
+    on the live site too.
+  - The French two use `pp_t()` and the French date and clock helpers.
+    Their templates compose their own bylines. Since 30 Nov the shared
+    `dateline()` and `time_label()` are French on a French paper too.
+  - The packs had no stories, and no desk is new network-wide. Every
+    wire feed answered with RSS on 28 Nov. All five have their inaugural
+    editions since 30 Nov.
+  - Their domains were unregistered on 28 Nov.
+  - `docs/brand-packages.md` lists what each package carries and each
+    paper's open decisions.
+  - Each runbook (`DEPLOY-CITADEL.md`, `-EASTERLY`, `-MEMPHRE`,
+    `-CHUTES`, `-BOREALIS`) is in launch form since 30 Nov, waiting on
+    the domain and the roll.
+  - `America/Yellowknife` is only an alias in PHP's zone list, so
+    `app/weather.php` points `nt` at America/Edmonton (since the Borealis
+    build), and a Yellowknife paper's palette zone is America/Edmonton.
+- **The Easterly is branded (28 Nov), the first package applied.**
+  - The owner's package held six colours, the E. mark, the logotype and
+    the lockup. `docs/brand-packages.md` maps each colour to where it
+    shows. Oilskin is for print only and never appears on the site.
+  - The mark and logotype are traced SVGs in `assets/sites/easterly/`.
+    The masthead is the package's lockup over a full-width section bar,
+    since seven desks no longer fit beside the logotype.
+  - The package gives links their own colour (Harbour), apart from the
+    dark grounds (North Atlantic). So "a colour package sets the values
+    and nothing else" didn't hold here: the stylesheet paints its dark
+    grounds with `--ea-deep`, not `--ea-primary`. The next packages may
+    need the same, and the brand-packages doc says how to tell.
+  - The chrome gained a breaking strip in the package's red, read only
+    through `pp_breaking_live()`.
+  - The owner's answers (28 Nov): Atlantic time, its own reporting, and
+    the owner is registering easterly.ca.
+  - The inaugural edition is seven launch notes, one per desk, dated by
+    the seeder at launch through the older packs' `$ago` helper.
+  - Launch waits on the domain and the roll (`DEPLOY-EASTERLY.md`). On
+    30 Nov the owner left the newsletter's name to the build, and the
+    footer lost its line.
+- **Les Chutes is branded (28 Nov), the second package applied.**
+  - The package's images disagree with each other: nine different
+    waterfalls, five taglines and two type pairings. The build follows
+    its README, the only text, and the files the README names.
+    `docs/brand-packages.md` lists every choice and the owner's open
+    questions.
+  - Colours are the README's five, with gold kept to accents and the
+    breaking strip. Type is two font roles, `--ch-head` (Newsreader, also
+    the wordmark, as live text) and `--ch-ui` (Inter).
+  - The masthead uses the traced "logo principal" waterfall. The icons
+    used the package's app icon until 30 Nov, and now use the gold falls.
+  - The footprint was the README's, Québec and eastern Quebec, and is
+    eastern Quebec in general since 30 Nov. The wire pull has an
+    Est-du-Québec region of three Radio-Canada feeds.
+  - The domain is leschutes.com, and the edition is written (30 Nov,
+    above).
+- **Citadel Courier is branded (28 Nov), the third package applied.**
+  - The package's images disagree with each other again: nine marks,
+    five taglines, and a guide that sets headings in Inter and labels a
+    shield-castle the primary logo. The build follows the README and
+    the files it names. `docs/brand-packages.md` lists every choice.
+  - Colours are the README's six. Gold is kept to accents, and Courier
+    Red (`--cc-signal`) is the breaking strip. Type is `--cc-head`
+    (Newsreader, also the wordmark as live text) and `--cc-ui` (Inter),
+    the same pair as Les Chutes.
+  - The masthead used the primary logo's traced fort, and the icons the
+    app icon's lighthouse, until the owner chose marks 04 and 05 on
+    30 Nov (above).
+  - The tagline "Halifax • Nova Scotia" and the footer line come from
+    the homepage mock-up. The guide's delivery-company slogans and the
+    article mock-up's "Since 1873" are not used.
+  - The edition is written (30 Nov, above).
+- **Le Memphré is branded (28 Nov), the fourth package applied.**
+  - The package is coherent: brand guidelines (a Word file) and a draft
+    website, with one logo, one palette and one type pairing. Both are
+    in English, and the slate made Le Memphré a French paper. The build
+    keeps it French, with the package's lines translated. The language
+    is the owner's first open question (`docs/brand-packages.md`).
+  - Colours are the guidelines' four. Teal is 3.1:1 on white, so teal
+    text (links, desk chips) uses `--me-link`, the same hue deepened to
+    5.5:1. Teal itself paints bars, rules and the breaking strip. Type is
+    the guidelines' own: `--me-head` (Playfair Display, also the
+    wordmark as live text) and `--me-ui` (Source Sans 3).
+  - The serpent and the logo's three-line wave are traced, in the
+    guidelines' blue-to-teal gradient. On the Dark Blue footer and icons
+    the serpent is reversed, which the guidelines' "do not recolor" may
+    not allow. The owner decides.
+  - The footprint moved with the guidelines, from Magog to Sherbrooke and
+    the Eastern Townships: the weather (ECCC `qc-136`), the copyright
+    line, the desk descriptions and a Sherbrooke wire region. That is
+    all of L'Estrien's territory (`NETWORK-EXPANSION.md`, Still open).
+  - The draft site's stories are not used. A launch carries only notes
+    about the paper (debt item 1).
+  - The owner settled all three on 30 Nov (above): French first, the
+    serpent as built, and lememphre.ca. The edition is written.
+- **Borealis Bulletin is branded (28 Nov), the fifth and last of the five
+  foundations' packages.**
+  - The package shipped code as well as a brand: the stylesheet,
+    templates, chrome, palette, launch pack and runbook, written from the
+    foundation's files. The build reviewed them like a pull request and
+    kept them. `docs/brand-packages.md` lists every change; the main ones
+    follow.
+  - The class prefix is the foundation's `bo-`, because `bb-` already names
+    three other papers' sheets. Every colour is named once at the top of
+    `borealis.css`. The chrome gained the breaking strip (Lichen Copper,
+    through `pp_breaking_live()`), and the footer's year goes through
+    `pp_date()`.
+  - The Polar Compass & Aurora Roundel came as vectors and is used as
+    delivered. It is sky and land only, as the slate asked. The wordmark
+    is live text in Archivo Narrow, and IBM Plex Mono sets the datelines
+    and chips. The share card is the package's.
+  - The package's six desks; `arctic-north` is new network-wide. The home
+    city is Yellowknife (ECCC `nt-24`, clock America/Edmonton).
+  - The six launch notes are the package's, with mailto links to an
+    unregistered domain turned into `/tips`, facts about the North turned
+    into what each desk covers, and dates set at seed time.
+  - Launch waits on the domain and the roll (`DEPLOY-BOREALIS.md`). No
+    .com, no trademark search and no footer line (30 Nov). The network
+    publishes A records only, though the package's runbook asked for
+    AAAA too.
 - **The expansion name slate is in `NETWORK-EXPANSION.md`** (chosen
   23 Nov 2026): twelve mastheads for the North, Atlantic Canada,
   Quebec and Saskatchewan, with their domains, the reasons, the open
-  questions and every rejected name. Nothing is registered or built
-  yet. Read it before proposing names for a new region; record new
-  name decisions there, never only in a chat.
+  questions and every rejected name. Five are built and in launch form
+  (above); none is registered yet. Read it before proposing names for a
+  new region; record new name decisions there, never only in a chat.
 - **Deploys are pinned**: the VPS agent resolves the release branch
   head via the API, requires the exact full SHA from the brief, and
   fetches `upgrade-papers.sh` at that SHA. Rolls are preceded by a
