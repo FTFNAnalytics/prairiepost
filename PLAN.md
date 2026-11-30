@@ -431,7 +431,7 @@ trail). In production, a tip sent through one paper's `/tips` appears on
 that paper's board and no other, its row carries no IP, and no access
 log line records the POST.
 
-**9.11 — The whiteboard's agent lane.** *Built 30 Nov, not rolled. The
+**9.11 — The whiteboard's agent lane.** *Built 30 Nov (#120), not rolled. The
 owner's order: "add an agent lane for the newsroom whiteboard so the
 Hermes ingest key can read and pin notes, mirroring the
 "/api/ingest/notes" lane that PR #95 listed under "Not built"."*

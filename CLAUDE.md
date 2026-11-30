@@ -273,16 +273,39 @@ holding a capability it should not have.
   this file. `/privacy` and `/ads.txt` still 404 on Prairie Dispatch, so
   nothing after #109 is live, and the schema is presumably still 26.
 - **Merged since, not rolled: #111, #112, #114 and #115 (28 Nov),
-  schema 27 and 28.** Another agent merged them: core audit fixes,
-  Sprint 1 (per-paper placement, paper memberships, slug redirects),
-  Sprint 2 (privacy and standards pages, ads.txt, IndexNow, ad
-  disclosure) and Sprint 3 (a view beacon, PostgreSQL search, WebP
-  derivatives, a parallel watch fetch, the newsletter outbox). Neither
-  this file nor any brief recorded them until the notes lane's roll
-  brief, which carries them. Steps 27 and 28 are in
-  `docs/MIGRATION-COMPAT.md`.
-- **The whiteboard's agent lane — MERGED (30 Nov), not rolled (PLAN.md
-  9.11).** The owner's order: "add an agent lane for the newsroom
+  schema 27 and 28.** Another agent merged them:
+  - #111: core audit fixes;
+  - Sprint 1 (#112): per-paper placement, paper memberships and slug
+    redirects;
+  - Sprint 2 (#114): privacy and standards pages, ads.txt, IndexNow, and
+    an AI-use line for articles, off by default;
+  - Sprint 3 (#115): a view beacon, PostgreSQL search, WebP sizes, a
+    parallel watch fetch and the newsletter outbox.
+
+  Neither this file nor any brief recorded them until the notes lane's
+  roll brief, `docs/briefs/roll-8421a9aee5d6.md`, which carries them.
+  Steps 27 and 28 are in `docs/MIGRATION-COMPAT.md`.
+
+  A review of their diff on 30 Nov found:
+  - **No server step:** no cron line, no nginx edit, and no config key
+    without a default.
+  - **One bug, fixed in #120:** #115's WebP sizes ignored a phone photo's
+    EXIF orientation, so they showed it sideways, and were written past
+    `pp_image_clean()`.
+  - **Changes that need the owner's sign-off before the roll,** listed
+    in the brief's "What changes for readers":
+    - "Automated report" bylines now read "Newsroom Staff";
+    - default `/privacy` text names a `contact_email` that mostly can't
+      receive mail;
+    - default `/standards` text claims editorial oversight on invented
+      launch stories;
+    - the AI default model and a 50-a-day call cap;
+    - editors lose raw-HTML ads.
+  - **Still open:** `.htaccess` has none of #114's routes (Apache only),
+    and Settings saves the about, privacy and standards HTML unsanitized,
+    sanitizing only when it renders.
+- **The whiteboard's agent lane — MERGED (30 Nov, #120), not rolled
+  (PLAN.md 9.11).** The owner's order: "add an agent lane for the newsroom
   whiteboard so the Hermes ingest key can read and pin notes". Contract:
   `docs/api-ingest.md` §9.
   - `GET /api/ingest/notes` lists the board of the paper the hostname
@@ -307,7 +330,10 @@ holding a capability it should not have.
     sorts by it, and badges agents' notes.
   - The routes are in `router.php` and `.htaccess` only. They are the
     first ingest routes to rely on the hand-written blocks' `router.php`
-    fallback, which the 30 Nov probe confirmed on Prairie Dispatch.
+    fallback, which the 30 Nov probe confirmed on all 27 hosts.
+  - The roll brief is `docs/briefs/roll-8421a9aee5d6.md`. Its Step G
+    grants the key the owner names. After it,
+    `docs/briefs/hermes-notes-check.md` is the news agent's one read.
 - **25 Nov, checked from outside: thirteen papers call themselves
   prairiedispatch.ca.** On Bison, Brandon, Burrard, Cariboo, Kitchener,
   London, Mississauga, Portage, Red River, Rideau, Steeltown, Surrey and
