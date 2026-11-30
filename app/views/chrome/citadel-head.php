@@ -1,7 +1,7 @@
 <?php
 /* Citadel Courier — masthead chrome. Toronto Telegraph's masthead in the
-   owner's brand package (28 Nov 2026): the fort (mark.svg, traced from
-   the package's primary logo) and the wordmark set in Newsreader over
+   owner's brand package (28 Nov 2026): the keep (mark.svg, the package's
+   mark 04, chosen by the owner on 30 Nov) and the wordmark set in Newsreader over
    the tagline. In scope from page_header(): $siteTitle, $tagline,
    $activeDesk. The breaking strip is the guide's Courier Red and shows
    only while pp_breaking_live() holds (app/freshness.php); its label is
@@ -22,7 +22,7 @@
 <header class="cc-head">
   <div class="in">
     <a class="cc-lock" href="/" aria-label="<?= e($siteTitle) ?> — front page">
-      <img class="mk" src="<?= e(site_asset('mark.svg')) ?>" alt="" width="93" height="55">
+      <img class="mk" src="<?= e(site_asset('mark.svg')) ?>" alt="" width="75" height="55">
       <span class="cc-name"><span class="wm">Citadel Courier</span><span class="sub"><?= e($tagline) ?></span></span>
     </a>
     <nav class="cc-nav" aria-label="<?= e(pp_t('Sections')) ?>">

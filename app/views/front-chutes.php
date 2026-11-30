@@ -55,7 +55,7 @@ $chW = array_pad(explode('|', pp_weather_line()), 2, '');
 </div>
 <?php else: ?>
 <div class="ch-hero ch-hero--noart">
-  <img class="wm" src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="">
+  <img class="wm" src="<?= e(site_asset('falls-gold.svg')) ?>" alt="">
   <div class="pad">
     <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Actualités'))) ?></span>
     <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
@@ -126,8 +126,8 @@ $chW = array_pad(explode('|', pp_weather_line()), 2, '');
       </div>
       <?php endif; ?>
       <div class="ch-subbox">
-        <h3><?= e(setting('newsletter_heading', 'L’infolettre des Chutes')) ?></h3>
-        <p><?= e(setting('newsletter_copy', 'La une des Chutes dans votre boîte courriel chaque matin de semaine : ce que la capitale a décidé, construit et débattu.')) ?></p>
+        <h3><?= e(setting('newsletter_heading', 'Le Courant de fond')) ?></h3>
+        <p><?= e(setting('newsletter_copy', 'La une des Chutes dans votre boîte courriel : ce que l’est du Québec a décidé, construit et débattu.')) ?></p>
         <a class="ch-btn" href="<?= e(url('newsletter/')) ?>"><?= e(pp_t('Subscribe')) ?></a>
       </div>
     </aside>

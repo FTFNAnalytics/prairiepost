@@ -30,7 +30,7 @@ $ccW = array_pad(explode('|', pp_weather_line()), 2, '');
 </div>
 <?php else: ?>
 <div class="cc-hero cc-hero--noart">
-  <img class="wm" src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="">
+  <img class="wm" src="<?= e(site_asset('skyline-reversed.svg')) ?>" alt="">
   <div class="pad">
     <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'News'))) ?></span>
     <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
@@ -101,8 +101,8 @@ $ccW = array_pad(explode('|', pp_weather_line()), 2, '');
       </div>
       <?php endif; ?>
       <div class="cc-subbox">
-        <h3><?= e(setting('newsletter_heading', 'The Noon Gun')) ?></h3>
-        <p><?= e(setting('newsletter_copy', 'The Courier\'s front page in your inbox at midday, when the Citadel fires its gun: what Halifax decided, built and argued about this morning.')) ?></p>
+        <h3><?= e(setting('newsletter_heading', 'Sign up for our newsletter')) ?></h3>
+        <p><?= e(setting('newsletter_copy', 'The Courier\'s front page in your inbox: what Halifax and Nova Scotia decided, built and argued about.')) ?></p>
         <a class="cc-btn" href="<?= e(url('newsletter/')) ?>"><?= e(pp_t('Subscribe')) ?></a>
       </div>
     </aside>

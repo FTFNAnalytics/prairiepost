@@ -14,7 +14,6 @@
         <img src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="" width="54" height="54">
         <span class="bo-name"><span class="top">Borealis</span><span class="mid">Bulletin</span><span class="sub"><?= e(setting('tagline')) ?></span></span>
       </a>
-      <p style="font-size:14px;line-height:1.6;margin-top:10px"><?= e(setting('footer_line', setting('tagline'))) ?></p>
     </div>
     <div>
       <h4><?= e(pp_t('Sections')) ?></h4>

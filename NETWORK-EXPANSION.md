@@ -13,6 +13,14 @@ nothing is registered yet. An earlier brainstorm lived only in a
 chat and was lost when that chat was compacted, so the slate, the reasons
 behind it and the rejected names all live here now.
 
+**30 Nov 2026:** the owner's answers took the five to launch form. Two
+domains changed: Les Chutes is leschutes.com, the exact masthead, and Le
+Memphré is lememphre.ca, the address its brand guidelines use. The owner
+is buying those and the other three, easterly.ca, citadelcourier.ca and
+borealisbulletin.ca, with no .com beside any of them. Les Chutes covers
+eastern Quebec in general, Le Memphré launches in French, and L'Estrien
+is on hold. Each paper's state is in `docs/brand-packages.md`.
+
 ## Where the network has no paper
 
 - **The North** (Yukon, Northwest Territories, Nunavut): none. Turtle
@@ -34,10 +42,10 @@ behind it and the rejected names all live here now.
 | 3 | Citadel Courier | Halifax / Nova Scotia | EN | citadelcourier.ca | citadelcourier.com |
 | 4 | St. John's Signal | St. John's / Newfoundland and Labrador | EN | stjohnssignal.ca | stjohnssignal.com |
 | 5 | Hub City Herald | Moncton / New Brunswick | EN | hubcityherald.ca | hubcityherald.com |
-| 6 | Les Chutes | Quebec City | FR | chutesquebec.ca | chutesquebec.com |
+| 6 | Les Chutes | Quebec City and eastern Quebec | FR | chutesquebec.ca (dropped 30 Nov) | **leschutes.com** (chosen 30 Nov) |
 | 7 | Les Rapides | Montreal | FR | rapides.ca | lesrapides.com |
-| 8 | L'Estrien | Sherbrooke and the Eastern Townships (Estrie) | FR | estrien.ca | lestrien.com |
-| 9 | Le Memphré | Magog / Lake Memphrémagog | FR | memphre.ca | lememphre.com |
+| 8 | L'Estrien (on hold, 30 Nov) | Sherbrooke and the Eastern Townships (Estrie) | FR | estrien.ca | lestrien.com |
+| 9 | Le Memphré | Sherbrooke and the Eastern Townships (since 28 Nov) | FR | **lememphre.ca** (chosen 30 Nov; memphre.ca dropped) | lememphre.com |
 | 10 | Le Trifluvien | Trois-Rivières / Mauricie | FR | trifluvien.ca | trifluvien.com |
 | 11 | Living Skies Ledger | Saskatchewan, province-wide | EN | livingskiesledger.ca | livingskiesledger.com |
 | 12 | Regina Record | Regina | EN | reginarecord.ca | reginarecord.com |
@@ -56,8 +64,8 @@ forms that were free at the same check:
 
 - Matching pairs with the article: theeasterly.ca, lestrien.ca,
   lesrapides.ca, lememphre.ca, letrifluvien.ca and letrifluvien.com.
-- **leschutes.com**, the exact masthead. Worth holding; leschutes.ca and
-  chutes.ca are taken. leschutesquebec.ca and leschutesquebec.com were
+- **leschutes.com**, the exact masthead, which the owner chose on
+  30 Nov; leschutes.ca and chutes.ca are taken. leschutesquebec.ca and leschutesquebec.com were
   free too.
 - stjohnsignal.ca and stjohnsignal.com, the common typo of the St. John's
   domain. Worth holding.
@@ -115,8 +123,8 @@ forms that were free at the same check:
   regional umbrella, or one is the other's alternate. Undecided.
   On 28 Nov the owner's brand guidelines gave Le Memphré the whole
   region, Sherbrooke and the Eastern Townships, and its brand build
-  follows them. Whether L'Estrien is still wanted is the owner's
-  question (`docs/brand-packages.md`).
+  follows them. On 30 Nov the owner put L'Estrien on hold, so Le
+  Memphré covers the region alone for now.
 - **A second Saskatchewan city:** Saskatoon Sentinel was free on 22 Nov.
 - **English-language Montreal:** The Montreal Mercury
   (montrealmercury.ca and .com free on 22 Nov), if one is wanted. The
@@ -172,8 +180,8 @@ registered when checked on 22 or 23 Nov.
   team. Le Diamant: Robert Lepage's theatre.
 - Bare-word domains taken: Le Fjord, Le Rocher, Le Phare, La Marée,
   Le Béluga, Le Rang, Le Perron, Les Forges, Les Cantons, Le Gaspésien.
-  Any could still work with the place added to the domain, as with
-  chutesquebec.ca.
+  Any could still work with the place added to the domain, as
+  chutesquebec.ca did until Les Chutes took leschutes.com.
 
 **Saskatchewan**
 - Grid Road Gazette: the rural-first alternate; free.

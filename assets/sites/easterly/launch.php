@@ -6,7 +6,8 @@
  * before: see DEPLOY-EASTERLY.md.
  *
  * The tagline is the brand package's lockup line; the desk colour is its
- * Harbour. The newsletter name and footer line are still placeholders.
+ * Harbour. The newsletter is The Morning Tide, and the footer carries no
+ * line under the lockup (the owner's answers of 30 Nov 2026).
  *
  * THE INAUGURAL EDITION is seven launch notes, one per desk: the
  * editorial board's opening piece on Opinion and a method note on each
@@ -51,7 +52,6 @@ return [
         'site_title' => 'The Easterly',
         'tagline' => 'News from Atlantic Canada',
         'meta_description' => 'The Easterly covers Atlantic Canada as one region: Nova Scotia, New Brunswick, Prince Edward Island, and Newfoundland and Labrador.',
-        'footer_line' => 'Atlantic Canada, read as one region.',
         'newsletter_heading' => 'The Morning Tide',
         'newsletter_copy' => 'The Easterly\'s front page in your inbox every weekday morning: what the four Atlantic provinces decided, built and argued about.',
         'regions' => json_encode([

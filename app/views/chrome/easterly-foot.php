@@ -12,7 +12,6 @@
         <img class="mk" src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="" width="72" height="61">
         <span class="ea-name"><img class="wm" src="<?= e(site_asset('wordmark-reversed.svg')) ?>" alt="" width="271" height="47"><span class="sub"><?= e(setting('tagline')) ?></span></span>
       </a>
-      <p style="font-size:14px;line-height:1.6;margin-top:10px"><?= e(setting('footer_line', setting('tagline'))) ?></p>
     </div>
     <div>
       <h4><?= e(pp_t('Sections')) ?></h4>

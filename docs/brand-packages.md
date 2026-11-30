@@ -10,17 +10,24 @@ heritage-broadsheet design. All five packages, The Easterly's, Les
 Chutes', Citadel Courier's, Le Memphré's and Borealis Bulletin's,
 arrived and were applied on 28 Nov (below).
 
+**30 Nov 2026.** The owner answered every open question below, chose the
+Citadel Courier and Les Chutes marks, and settled two domains:
+leschutes.com and lememphre.ca. All five now carry their inaugural
+editions, and their runbooks are in launch form. Each waits only on its
+domain and on the roll that puts it in the live release. The answers are
+under each paper, as "The owner's answers, 30 Nov".
+
 | Paper | Slug and template | Covers | Domain | State |
 | --- | --- | --- | --- | --- |
-| Citadel Courier | `citadel-courier`, `citadel` | Halifax and Nova Scotia | citadelcourier.ca | Branded 28 Nov; domain unregistered |
-| The Easterly | `easterly`, `easterly` | Atlantic Canada, region-wide | easterly.ca | Branded 28 Nov; domain unregistered |
-| Le Memphré | `memphre`, `memphre` | Sherbrooke and the Eastern Townships (French) | memphre.ca | Branded 28 Nov; language and domain open |
-| Les Chutes | `chutes`, `chutes` | Quebec City and eastern Quebec (French) | chutesquebec.ca | Branded 28 Nov; domain unregistered |
-| Borealis Bulletin | `borealis-bulletin`, `borealis` | Yukon, NWT and Nunavut, and the Arctic beyond | borealisbulletin.ca | Branded 28 Nov; launch waits on the domain |
+| Citadel Courier | `citadel-courier`, `citadel` | Halifax and Nova Scotia | citadelcourier.ca | Launch form 30 Nov; waits on the domain and the roll |
+| The Easterly | `easterly`, `easterly` | Atlantic Canada, region-wide | easterly.ca | Launch form 30 Nov; waits on the domain and the roll |
+| Le Memphré | `memphre`, `memphre` | Sherbrooke and the Eastern Townships (French) | lememphre.ca | Launch form 30 Nov; waits on the domain and the roll |
+| Les Chutes | `chutes`, `chutes` | Eastern Quebec (French) | leschutes.com | Launch form 30 Nov; waits on the domain and the roll |
+| Borealis Bulletin | `borealis-bulletin`, `borealis` | Yukon, NWT and Nunavut, and the Arctic beyond | borealisbulletin.ca | Launch form 30 Nov; waits on the domain and the roll |
 | Terminal City Times | `terminal-city-times`, `terminalcity` | Vancouver | terminalcitytimes.ca | Foundation; domain registered 22 Sep |
 
-"Unregistered" is from the registries (RDAP) on 28 Nov 2026. Nothing is
-held until it is bought.
+None of the five domains was registered on 28 Nov 2026 (RDAP), and
+nothing is held until it is bought. The owner is buying them.
 
 ## What a brand package carries
 
@@ -80,23 +87,32 @@ README, the package's only text, and the files it names:
   | Nova Scotia Blue (primary) | `#0047B6` | Links, buttons, desk chips, the masthead rule, the fort |
   | Deep Navy | `#003262` | All type; the dark grounds (utility strip, lead panel, subscribe box, footer band) |
   | Pure White | `#FFFFFF` | The page; type on dark grounds |
-  | Light Sea Blue | `#A8D5E2` | Kickers and accents on dark grounds; the reversed fort; the icon's lighthouse; a quarter-tint for soft panels |
+  | Light Sea Blue | `#A8D5E2` | Kickers and accents on dark grounds; the reversed marks; a quarter-tint for soft panels |
   | Gold Accent | `#FDD44F` | Sparingly: the current section's underline, the rule over a card without art, the footer's headings. Never text on white (1.4:1) |
-  | Crimson (Courier) Red | `#D21034` | The breaking strip only, as the guide's "urgency, alerts" |
+  | Crimson (Courier) Red | `#D21034` | The breaking strip, as the guide's "urgency, alerts", and the tower's roof in mark 04 |
+
+  The marks' gold is the mock-ups' ochre, `#C8973E`, as files 04 and 05
+  draw it, not Gold Accent.
 
 - **Type:** the README's first choices: Newsreader for titles and the
   wordmark, Inter for body and interface, the same pair as Les Chutes.
   The guide image sets headings in Inter SemiBold instead. Source
   Serif 4 and Source Sans 3, the README's alternatives, are self-hosted
   too, and would set the Courier apart from Les Chutes.
-- **Mark:** the nine images draw nine different marks. The masthead uses
-  file 01, the README's "primary logo": the fort, lighthouse and
-  newspaper, traced and set in Nova Scotia Blue and Deep Navy (reversed
-  in Light Sea Blue). The guide image labels a castle in a shield
-  "primary logo" instead, and that shield recurs in three images. The
-  icons use file 07, the README's "app icon / favicon": the lighthouse
-  on the wall, its body in Light Sea Blue, because the spec's blue on
-  Deep Navy is 1.6:1 and disappears at 16 px.
+- **Mark:** the nine images draw nine different marks, and on 30 Nov
+  the owner chose two of them, 04 and 05.
+  - Mark 04, the keep and its tower from the homepage mock-up, is the
+    main mark: the masthead, the newsroom and the icons. It is rebuilt as
+    geometry over the drawing, because a trace wobbled: the keep in Nova
+    Scotia Blue (Light Sea Blue reversed), the tower in the mock-ups'
+    gold, its roof in Courier Red. The icons are the reversed keep on
+    Deep Navy.
+  - Mark 05, the skyline under its star from the article mock-up, is the
+    wide mark: the footer lockup, the no-art lead panel and the share
+    card, rebuilt the same way (`skyline.svg`, `skyline-reversed.svg`).
+  - The 28 Nov build used file 01, the README's "primary logo", in the
+    masthead, and file 07's lighthouse for the icons. Neither is used
+    now, nor the guide's shield.
 - **Wordmark:** live text in Newsreader, mixed case as the primary logo
   sets it.
 - **Tagline:** "Halifax • Nova Scotia", the homepage mock-up's line
@@ -106,17 +122,24 @@ README, the package's only text, and the files it names:
   article mock-up's "Since 1873" is untrue; neither is used.
 - **Footprint:** the README's "Halifax and Nova Scotia".
 - **Share card:** the package's banner is a template with an empty
-  panel, so the card is drawn in the network's layout.
-- Still a placeholder: newsletter "The Noon Gun".
+  panel, so the card is drawn in the network's layout: mark 05 over the
+  wordmark.
+- **Newsletter:** "Sign up for our newsletter", no name of its own.
 - Desks unchanged: Halifax, City Hall, Province, Business, Sports,
   Opinion. The mock-ups show three other sets.
 - Weather and clock: Halifax.
-- Decide:
-  - which mark: the fort, or the guide's shield;
-  - the type, the README's or the guide's;
-  - how the Courier and The Easterly divide Nova Scotia;
-  - whether to hold citadelcourier.com;
-  - what the paper reports itself, for the inaugural edition.
+- The owner's answers, 30 Nov:
+  - marks 04 and 05 ("Both look great");
+  - the type as built ("Pick whatever is easy");
+  - the Courier reports on Halifax and Nova Scotia, and overlapping The
+    Easterly is fine;
+  - a newsletter needs no name ("It can just be 'sign up for our
+    newsletter'").
+- The inaugural edition is written: six launch notes, one per desk,
+  dated when the seeder runs. The editorial is "A newspaper for Halifax
+  and Nova Scotia".
+- Not asked again: citadelcourier.com. The pack lists only the .ca, so
+  the launch doesn't wait on it.
 
 **The Easterly.** The package arrived on 28 Nov and is applied. It
 held six colours (`easterly-colours.css`), the E. mark, the logotype and
@@ -139,8 +162,8 @@ the lockup, as PNGs.
   The masthead is the package's lockup: the mark, then the logotype
   over the tagline in Source Serif 4, at the lockup's proportions.
 - Tagline "News from Atlantic Canada", the lockup's line.
-- Still placeholders: newsletter "The Morning Tide", footer line
-  "Atlantic Canada, read as one region."
+- **Newsletter:** "The Morning Tide", the build's name, which the owner
+  left to it on 30 Nov. No footer line: the owner said it needs none.
 - Desks unchanged: News, Politics, Business, Environment, Culture,
   Sports, Opinion.
 - Weather: none, as with Western Wire, since it has no home city.
@@ -150,8 +173,8 @@ the lockup, as PNGs.
   - the owner is registering easterly.ca.
 - The inaugural edition is written: seven launch notes, one per desk,
   dated when the seeder runs.
-- Still open: whether to hold theeasterly.com, and the newsletter's name
-  and footer line.
+- The owner's answers, 30 Nov: no .com, the build picks the newsletter's
+  name, and no footer line.
 
 **Le Memphré.** The package arrived on 28 Nov and is applied. It held
 brand guidelines (a Word file marked "Draft Version · November 2026")
@@ -198,23 +221,21 @@ written in English, and the slate made Le Memphré a French paper:
 - **Not used:** the draft site's stories. They read as news about real
   places (a council decision, rabies in wildlife, an air ambulance), and
   a launch carries only notes about the paper (CLAUDE.md, debt item 1).
-- Still a placeholder: newsletter "L’infolettre du Memphré".
+- **Newsletter:** "L’infolettre du Memphré".
 - Desks unchanged: Actualités, Économie, Environnement, Culture, Sports,
   Idées. The draft site's nav has two sections, Local News and Culture.
 - Weather and clock: Sherbrooke, on Eastern time.
-- Decide:
-  - the language: French, as built, or English, as the package is
-    written. English means `chrome.lang: en` and the package's own
-    words;
-  - the domain: memphre.ca, from the slate, or lememphre.ca, which the
-    package's addresses use (brand@ and info@). Both were free on
-    28 Nov;
-  - the tagline, in whichever language the paper takes;
-  - the serpent on dark grounds: reversed as built, the full-colour
-    logo on a white panel, or no mark there;
-  - whether L'Estrien, slated as Estrie's paper, is still wanted
-    (`NETWORK-EXPANSION.md`);
-  - what the paper reports itself, for the inaugural edition.
+- The owner's answers, 30 Nov:
+  - the paper as built works, and the serpent stays, reversed on dark
+    grounds as built;
+  - French first. A bilingual edition is for later, and isn't designed;
+  - the domain is lememphre.ca, which the package's addresses use. The
+    owner is buying it, and memphre.ca is dropped;
+  - L’Estrien is on hold (`NETWORK-EXPANSION.md`);
+  - the type as built.
+- The inaugural edition is written: six French launch notes, one per
+  desk, dated when the seeder runs. The editorial is "Un journal pour
+  Sherbrooke et les Cantons-de-l’Est".
 
 **Les Chutes.** The package arrived on 28 Nov and is applied. It held a
 README, two logos, a palette sheet, homepage, article and phone mock-ups,
@@ -229,7 +250,7 @@ the package's only text, and the files it names:
   | Bleu profond (marine) | `#002B5C` | All type; the dark grounds (utility strip, lead panel, subscribe box, footer band) |
   | Blanc | `#FFFFFF` | The page; type on dark grounds |
   | Bleu clair (cyan d'eau, glace) | `#A8D8EA` | Kickers and accents on dark grounds; the reversed waterfall; a quarter-tint for soft panels |
-  | Or (accent) | `#D4AF37` | Sparingly, as the guide asks: the current section's underline, the rule over a card without art, the footer's headings, the breaking strip. Never text on white (2.1:1) |
+  | Or (accent) | `#D4AF37` | Sparingly, as the guide asks: the current section's underline, the rule over a card without art, the footer's headings, the breaking strip, and the gold falls (05) on dark grounds and the icons. Never text on white (2.1:1) |
 
   The images themselves draw the mark in other blues (`#1C7BD0`, `#0050A0`).
   The traces use the README's.
@@ -237,37 +258,49 @@ the package's only text, and the files it names:
   wordmark, Inter for body and interface. The guide image names
   Playfair Display and Source Sans 3 instead. All four are self-hosted,
   so either set is a small change.
-- **Mark:** the nine images draw nine different waterfalls. The masthead
-  uses file 01, the README's "logo principal", traced and set in Bleu
-  Québec (reversed in Bleu clair on Bleu profond). The icons use file 07,
-  the README's "icône / favicon", without its "LC" letters.
+- **Mark:** the nine images draw nine different waterfalls, and on 30 Nov
+  the owner chose three of them, 01, 04 and 05.
+  - 01, the README's "logo principal", stays the masthead's mark, traced
+    and set in Bleu Québec (reversed in Bleu clair on Bleu profond).
+  - 05, the gold falls, traced as `falls-gold.svg`, is on the dark
+    grounds: the footer lockup and the no-art lead panel. On Bleu profond
+    it is the favicon, and the icons are drawn from it. It replaces file
+    07, the README's "icône / favicon", which the 28 Nov build used.
+  - 04 is the share card's art, over "Les Chutes" and the tagline.
 - **Wordmark:** live text in Newsreader, since the README asks only for
   "typographie élégante" and the images set it five ways.
-- **Tagline:** "L’actualité de Québec et de l’Est-du-Québec", the
-  homepage mock-up's line, which matches the README. The images offer
-  four others, among them the guide's "Vivre l'essentiel", a tourism
-  line.
-- **Footprint:** the README's "Québec et l'est du Québec". The pack's
-  descriptions say so, and the newsroom's wire pull has an
-  Est-du-Québec region (Radio-Canada's Bas-Saint-Laurent,
-  Gaspésie–Îles-de-la-Madeleine and Côte-Nord feeds, 50 items each on
-  28 Nov).
+- **Tagline:** "L’actualité de l’est du Québec", since the owner made
+  the footprint eastern Quebec in general on 30 Nov. The 28 Nov build
+  used the homepage mock-up's "L’actualité de Québec et de
+  l’Est-du-Québec". The images offer four others, among them the guide's
+  "Vivre l'essentiel", a tourism line. Footer line: "Le journal de l’est
+  du Québec, de la falaise au fleuve."
+- **Footprint:** eastern Quebec in general: the capital and the National
+  Assembly, Lévis and the South Shore, the Bas-Saint-Laurent, Gaspésie
+  and the Côte-Nord. The pack's descriptions say so, and the newsroom's
+  wire pull has an Est-du-Québec region (Radio-Canada's
+  Bas-Saint-Laurent, Gaspésie–Îles-de-la-Madeleine and Côte-Nord feeds,
+  50 items each on 28 Nov).
 - **Share card:** the package's banner is a template with an empty
-  panel, so the card is drawn in the network's layout.
-- Still a placeholder: newsletter "L’infolettre des Chutes".
+  panel, so the card is drawn in the network's layout, with waterfall 04.
+- **Newsletter:** "Le Courant de fond", French for the owner's "The
+  Undercurrent".
 - Desks unchanged: Actualités, Politique, Économie, Culture, Sports,
   Idées. The mock-ups show three other sets, one with an Est-du-Québec
   desk.
 - Weather and clock: Québec.
-- Decide:
-  - which waterfall, if not the "logo principal";
-  - the type, the README's or the guide's;
-  - whether Lévis counts as local, and whether eastern Quebec gets a
-    desk of its own;
-  - the domain: chutesquebec.ca, or leschutes.com, which the guide
-    prints and which was free on 28 Nov;
-  - what the paper reports itself and what it links, for the inaugural
-    edition.
+- The owner's answers, 30 Nov:
+  - waterfalls 01, 04 and 05 ("all look great");
+  - the type as built ("Pick whatever is easy");
+  - eastern Quebec in general, so Lévis is local, and the region needs
+    no desk of its own;
+  - the domain is leschutes.com, which the guide prints. The owner is
+    buying it, and chutesquebec.ca is dropped;
+  - the newsletter is the French for "The Undercurrent".
+- The inaugural edition is written: six French launch notes, one per
+  desk, dated when the seeder runs. The editorial is "Un journal pour
+  l’est du Québec", and every link is to the paper's own `/tips` and
+  `/corrections`.
 
 **Borealis Bulletin.** The package arrived on 28 Nov and is applied. It
 is unlike the other four:
@@ -317,10 +350,10 @@ already self-hosted. What the build changed is listed below.
   Polar Midnight over "Bulletin" in Boreal Pine, Archivo Narrow capitals,
   beside the roundel. It is compact enough that the footer needs no 85%
   rule: it stays inside its column at every width.
-- **Words:** the package's. Tagline "Above the 60th. On the record.",
-  newsletter "The 60th Parallel Brief", and the footer line
-  "Independent northern reporting from Whitehorse, Yellowknife, Iqaluit,
-  and every latitude north of 60°."
+- **Words:** the package's. Tagline "Above the 60th. On the record." and
+  newsletter "The 60th Parallel Brief". Its footer line, "Independent
+  northern reporting from Whitehorse, Yellowknife, Iqaluit, and every
+  latitude north of 60°.", is gone (30 Nov, below).
 - **Desks:** the package's six: Territories (`local-news`), Arctic & North
   (`arctic-north`, new network-wide), Land & Climate (`environment`),
   Economy (`business`), Communities and Opinion.
@@ -351,15 +384,13 @@ already self-hosted. What the build changed is listed below.
 - **Not used:** the three reference photographs, except in local
   mock-ups. The guide's and preview's HTML pages, which carry scripts,
   were read as text only.
-- Decide:
-  - borealisbulletin.com: the package names it beside the .ca. It joins
-    the pack once it is registered and pointed at the VPS;
-  - trademark clearance on the name, which the package's runbook asks
-    for before launch;
-  - the footprint's edges. Nunavik is in Quebec, and Nunatsiavut is in
-    Labrador, which The Easterly covers as part of Atlantic Canada;
-  - the footer line, which says the paper reports from the three
-    capitals. Keep it once that is true.
+- The owner's answers, 30 Nov ("We'll take it live without any of
+  that"):
+  - no .com: borealisbulletin.com stays out of the pack;
+  - no trademark search before launch;
+  - the footprint as the package draws it, Nunavik and Nunatsiavut
+    included, overlap with The Easterly and all;
+  - no reporting line: the footer line and its paragraph are gone.
 
 **Terminal City Times.** The domain is registered. It needs its brand
 package, and one decision: keep its own heritage-broadsheet foundation,

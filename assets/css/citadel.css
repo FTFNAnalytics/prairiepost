@@ -19,7 +19,7 @@ body.t-citadel {
   --cc-ink:       #003262;  /* Deep Navy: all type ("text and structure") */
   --cc-paper:     #FFFFFF;  /* Pure White: the page; type on dark grounds */
   --cc-surface:   #E9F5F8;  /* Light Sea Blue, a quarter on white: soft panels */
-  --cc-primary:   #0047B6;  /* Nova Scotia Blue, the dominant colour: links, buttons, chips, the masthead rule, the fort */
+  --cc-primary:   #0047B6;  /* Nova Scotia Blue, the dominant colour: links, buttons, chips, the masthead rule, the keep and the skyline */
   --cc-deep:      #003262;  /* Deep Navy: the dark grounds (utility strip, lead panel, subscribe box, footer band) */
   --cc-secondary: #003262;  /* hovers and small accents on light grounds */
   --cc-glint:     #A8D5E2;  /* Light Sea Blue: accents on the dark grounds (kickers, separators) */
@@ -54,12 +54,13 @@ body.t-citadel {
 /* ---- masthead ---- */
 .cc-head { background: var(--cc-paper); border-bottom: 4px solid var(--cc-primary); }
 .cc-head .in { max-width: 1140px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-/* The lockup: the fort, then the wordmark set in Newsreader as the
+/* The lockup: the keep (or, in the footer, the skyline), then the wordmark set in Newsreader as the
    primary logo sets it, over the tagline in Inter capitals as the
    homepage mock-up sets its place line. Sizes are in em of .cc-lock's
    font-size, so one value scales the lockup. */
 .cc-lock { display: inline-flex; align-items: center; gap: 1.5em; font-size: 10px; line-height: 1; }
-.cc-lock .mk { display: block; width: 9.3em; height: 5.5em; }
+.cc-lock .mk { display: block; width: 7.5em; height: 5.5em; }   /* the keep, mark 04 (111.6 x 81.8) */
+.cc-foot .cc-lock .mk { width: 8.7em; }                          /* the skyline, mark 05 (89.6 x 56.4) */
 .cc-name { display: flex; flex-direction: column; align-items: flex-start; }
 .cc-name .wm { font-family: var(--cc-head); font-weight: 600; font-size: 4.6em; line-height: .95; letter-spacing: -.012em; color: var(--cc-ink); white-space: nowrap; }
 .cc-name .sub { font-family: var(--cc-ui); font-weight: 600; font-size: 1.2em; line-height: 1.2; letter-spacing: .22em; text-transform: uppercase; color: var(--cc-ink); white-space: nowrap; margin-top: .6em; }

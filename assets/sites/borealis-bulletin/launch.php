@@ -52,7 +52,6 @@ return [
         'site_title' => 'Borealis Bulletin',
         'tagline' => 'Above the 60th. On the record.',
         'meta_description' => 'Borealis Bulletin is an independent newsroom covering Yukon, the Northwest Territories, Nunavut, Inuit Nunangat and the circumpolar North.',
-        'footer_line' => 'Independent northern reporting from Whitehorse, Yellowknife, Iqaluit, and every latitude north of 60°.',
         'newsletter_heading' => 'The 60th Parallel Brief',
         'newsletter_copy' => 'Dispatches from Yukon, NWT, Nunavut and the Arctic every weekday morning: what happened, what it means on the ground, and what is moving north.',
         'regions' => json_encode([

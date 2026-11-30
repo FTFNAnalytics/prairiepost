@@ -56,7 +56,8 @@ body.t-chutes {
    tagline in Inter, as the package's homepage mock-up sets them. Sizes
    are in em of .ch-lock's font-size, so one value scales the lockup. */
 .ch-lock { display: inline-flex; align-items: center; gap: 1.5em; font-size: 10px; line-height: 1; }
-.ch-lock .mk { display: block; width: 7.66em; height: 6em; }
+.ch-lock .mk { display: block; width: 7.66em; height: 6em; }   /* the logo principal, mark 01 */
+.ch-foot .ch-lock .mk { width: 6.98em; }                        /* the gold falls, mark 05 (aspect 1.163) */
 .ch-name { display: flex; flex-direction: column; align-items: flex-start; }
 .ch-name .wm { font-family: var(--ch-head); font-weight: 600; font-size: 4.6em; line-height: .95; letter-spacing: -.012em; color: var(--ch-ink); white-space: nowrap; }
 .ch-name .sub { font-family: var(--ch-ui); font-weight: 500; font-size: 1.45em; line-height: 1.2; color: var(--ch-ink); white-space: nowrap; margin-top: .45em; }
