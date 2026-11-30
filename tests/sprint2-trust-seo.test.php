@@ -2,7 +2,8 @@
 /**
  * Sprint 2 regression suite:
  * 1. Per-site dynamic /ads.txt (404 when empty, text/plain when configured, isolated per paper).
- * 2. Bilingual per-site /privacy (PIPEDA / Quebec Law 25) and /standards pages.
+ * 2. Bilingual per-site /privacy (PIPEDA / Quebec Law 25) and /standards pages;
+ *    Settings stores the About, privacy and standards HTML sanitized.
  * 3. NewsArticle JSON-LD: @type Organization vs Person for author, NewsMediaOrganization policy links.
  * 4. Shared AI & Hermes disclosure partial across default AND bespoke article-*.php templates.
  * 5. Fail-closed IndexNow key verification (/<key>.txt) and publish notifications.
@@ -198,6 +199,54 @@ set_setting('privacy_body', '<p>Custom policy.</p><script>alert(1)</script>', $p
 [$c, $b] = s2_http('GET', '/privacy', [], $work . '/anon', $base, 'paper-a.test');
 ok($c === 200 && str_contains($b, 'Custom policy.') && !str_contains($b, '<script>alert(1)'),
     'custom privacy_body renders sanitized HTML');
+
+// Settings stores the three pages' HTML sanitized too, as story bodies are
+// (CLAUDE.md, Phase 1 invariants): scripts and event handlers posted to the
+// form never reach the settings table. Line endings are CRLF, as a
+// browser sends a textarea.
+$stored = function (string $key) use ($pdo, $paperAId): string {
+    $st = $pdo->prepare('SELECT svalue FROM settings WHERE site_id = ? AND skey = ?');
+    $st->execute([$paperAId, $key]);
+    return (string) $st->fetchColumn();
+};
+[$c] = s2_http('POST', '/admin/settings.php', [
+    'csrf' => $csrf,
+    'about_body' => "<p>About us.</p>\r\n<script>alert(\"about\")</script>\r\n<img src=\"/uploads/team.png\" onerror=\"alert(1)\" alt=\"The newsroom\">",
+    'privacy_body' => "<p onclick=\"alert(2)\">Our own policy.</p>\r\n<svg onload=\"alert(3)\"></svg>",
+    'standards_body' => "<h2>Our standards</h2>\r\n<p><a href=\"javascript:alert(4)\">bad link</a> <a href=\"https://example.org/\" onmouseover=\"alert(5)\">good link</a></p>",
+], $jar, $base, 'paper-a.test');
+$about = $stored('about_body');
+$privacy = $stored('privacy_body');
+$standards = $stored('standards_body');
+$all = $about . $privacy . $standards;
+ok($c === 302, "Settings saves the About, privacy and standards HTML (got $c)");
+ok(stripos($all, '<script') === false && !str_contains($all, 'alert('), 'no <script> is stored, nor any script text');
+ok(preg_match('/\son[a-z]+\s*=/i', $all) === 0, 'no event-handler attribute (onerror=, onclick=, onload=, onmouseover=) is stored');
+ok(stripos($all, 'javascript:') === false && stripos($all, '<svg') === false, 'no javascript: link or <svg> is stored');
+ok(str_contains($about, '<p>About us.</p>') && str_contains($about, '<img src="/uploads/team.png" alt="The newsroom" />')
+    && str_contains($privacy, '<p>Our own policy.</p>') && str_contains($standards, '<h2>Our standards</h2>')
+    && str_contains($standards, '<a href="https://example.org/">good link</a>') && !str_contains($all, "\r"),
+    'what the pages allow is kept, with plain line endings');
+[$c, $b] = s2_http('GET', '/about', [], $work . '/anon', $base, 'paper-a.test');
+ok($c === 200 && str_contains($b, '<p>About us.</p>') && !str_contains($b, 'onerror'), "/about shows the stored text (got $c)");
+
+// Saving the form again as the browser sends it back changes nothing: the
+// stored HTML is already what sanitizing gives, so no change is logged.
+$saves = fn (): int => (int) $pdo->query("SELECT COUNT(*) FROM audit_log WHERE site_id = $paperAId AND action = 'settings.saved'")->fetchColumn();
+$savesBefore = $saves();
+[$c] = s2_http('POST', '/admin/settings.php', ['csrf' => $csrf,
+    'about_body' => str_replace("\n", "\r\n", $about), 'privacy_body' => str_replace("\n", "\r\n", $privacy),
+    'standards_body' => str_replace("\n", "\r\n", $standards)], $jar, $base, 'paper-a.test');
+ok($c === 302 && $saves() === $savesBefore && $stored('about_body') === $about && $stored('privacy_body') === $privacy
+    && $stored('standards_body') === $standards, 'saving the stored HTML again leaves it as it was and logs no change');
+
+// Markup with nothing allowed in it stores nothing, so the page shows its
+// default text rather than an empty body.
+[$c] = s2_http('POST', '/admin/settings.php', ['csrf' => $csrf, 'standards_body' => '<script>alert(6)</script>'], $jar, $base, 'paper-a.test');
+[$c2, $b] = s2_http('GET', '/standards', [], $work . '/anon', $base, 'paper-a.test');
+ok($c === 302 && $stored('standards_body') === '' && $c2 === 200
+    && str_contains($b, 'is committed to accurate, fair, and independent local journalism'),
+    "a body of nothing but a script stores '' and /standards falls back to its default text (got $c, $c2)");
 
 /* =========================================================================
  * 3. JSON-LD Author @type, Newsroom Staff normalization & NewsMediaOrganization
