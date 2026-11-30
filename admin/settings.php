@@ -17,6 +17,10 @@ $textKeys = [
     'ai_model', 'ai_daily_limit', 'ai_disclosure', 'monitor_retention_days',
     'ga4_property_id', 'gsc_site_url',
 ];
+// The About, privacy and standards pages take HTML. It is stored the way it
+// renders, through sanitize_html(), as story bodies are (CLAUDE.md, Phase 1
+// invariants), and the pages sanitize it again when they print it.
+$htmlKeys = ['about_body', 'privacy_body', 'standards_body'];
 $jsonKeys = ['regions', 'markets', 'traffic_items', 'events_items'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -81,6 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($textKeys as $key) {
         if (isset($_POST[$key])) {
             $new = trim((string) $_POST[$key]);
+            if (in_array($key, $htmlKeys, true)) {
+                $new = trim(sanitize_html($new));
+            }
             if ($new !== setting($key)) {
                 $changed[] = $key;
             }

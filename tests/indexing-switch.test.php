@@ -17,6 +17,9 @@
  *   Once a paper is open, a demonstration story put back up is flagged.
  * - Only an administrator, only with the form's token. The main settings
  *   form no longer touches the switch.
+ * - The privacy note beside the button: shown, without refusing, while the
+ *   paper's /privacy shows the network's unapproved default text, naming
+ *   an analytics tag if the paper loads one, and gone once it has its own.
  */
 if (PHP_SAPI !== 'cli') {
     exit(1);
@@ -107,8 +110,13 @@ file_put_contents($stagingConfig, str_replace("'site_url' => ''", "'site_url' =>
 
 $servers = [];
 $serve = function (string $config) use ($root, $work, &$servers): int {
-    $port = 8950 + random_int(0, 300);
-    $servers[] = (int) trim((string) shell_exec('cd ' . escapeshellarg($root) . ' && PP_CONFIG=' . escapeshellarg($config) . ' '
+    // Never a port an earlier server here holds. When the staging server
+    // drew the first server's port it failed to bind, its requests reached
+    // the first server's config, and section 5 opened the Telegraph.
+    do {
+        $port = 8950 + random_int(0, 300);
+    } while (isset($servers[$port]));
+    $servers[$port] = (int) trim((string) shell_exec('cd ' . escapeshellarg($root) . ' && PP_CONFIG=' . escapeshellarg($config) . ' '
         . escapeshellarg(PHP_BINARY) . ' -S 127.0.0.1:' . $port . ' router.php >' . escapeshellarg("$work/server-$port.log") . ' 2>&1 & echo $!'));
     usleep(700000);
     return $port;
@@ -276,5 +284,26 @@ ok($notesOn($kitchener) === '' && $notesOn(0) === '', "a sister paper and the ne
 ok($post === 403 && $notesOn($toronto) === '0', "an editor cannot switch it back (got $post)");
 [$code] = web($port, 'torontotelegraph.ca', 'POST', '/admin/settings.php', ['csrf' => $csrf, 'action' => 'agent_notes_on'], $adaT);
 ok($code === 302 && $notesOn($toronto) === '1' && count($audits($toronto, 'agent_notes.on')) === 1, "on again, audited (got $code)");
+
+/* ---- 7. The privacy note beside the button ------------------------------------ */
+
+// /privacy answers on every paper (#114). Until a paper writes its own text
+// it shows the network's default, which the owner has not approved (PLAN.md
+// 10.5). The note says so without refusing. As served, e() prints the
+// apostrophe as &#039;.
+$privacyNote = 'Its privacy page has no text of its own yet, so it shows the network&#039;s default text, which the owner has not approved';
+[$code, $page, $csrf] = $settings($port, 'torontotelegraph.ca', $adaT);
+ok(str_contains($page, $privacyNote . '.</p>') && !str_contains($page, 'no privacy page')
+   && preg_match($openButton, $page, $b) === 1 && ($b[1] ?? '') === '',
+   "with no privacy text of its own, the panel says the page shows the unapproved default, and Open stays live (got $code)");
+web($port, 'torontotelegraph.ca', 'POST', '/admin/settings.php',
+    ['csrf' => $csrf, 'analytics_code' => '<script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST0000"></script>'], $adaT);
+$page = $settings($port, 'torontotelegraph.ca', $adaT)[1];
+ok(str_contains($page, $privacyNote . ', and this paper loads an analytics tag.</p>'), 'with an analytics tag loaded, the note says that too');
+web($port, 'torontotelegraph.ca', 'POST', '/admin/settings.php',
+    ['csrf' => $csrf, 'privacy_body' => '<p>The Telegraph keeps newsletter addresses and nothing else.</p>'], $adaT);
+$page = $settings($port, 'torontotelegraph.ca', $adaT)[1];
+ok(!str_contains($page, 'Its privacy page has no text of its own') && !str_contains($page, 'no privacy page'),
+   'once the paper has privacy text of its own, the note is gone');
 
 exit($fails ? 1 : 0);
