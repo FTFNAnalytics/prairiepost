@@ -267,6 +267,19 @@ holding a capability it should not have.
   - Not rolled: #103 (the search-engine switch) and #108 (icon URLs on
     the hand-written blocks). Their brief is
     `docs/briefs/roll-f07735dd1e3d.md`.
+- **30 Nov (later), checked from outside: the `8421a9a` roll has run.**
+  It carries #111–#115 and #120 (the notes lane). Where a bullet below
+  calls those "not rolled", this one is newer.
+  - `/api/ingest/notes` answers `401 missing bearer token` on Prairie
+    Dispatch, Kermode, Toronto and Portage, so the route reaches PHP on
+    hand-written and generated blocks alike.
+  - `/privacy` answers 200 on Prairie Dispatch and Kermode (#114).
+  - `/ads.txt` answers 404 from PHP (`X-Robots-Tag: noindex`), as
+    designed while no paper sets `ads_txt`. It's not a routing gap.
+  - The roll migrates before it switches traffic, so the schema is 29.
+  - Its report hasn't reached this file. Neither has whether Step G
+    granted the notes scope to a key, and so whether
+    `docs/briefs/hermes-notes-check.md` can run.
 - **30 Nov, checked from outside: the `f07735dd` roll has run.**
   `/favicon.ico` answers 200 on Edmonton and Prairie Dispatch, two of the
   five hand-written blocks only #108 fixes. Its report hasn't reached
