@@ -20,6 +20,8 @@
  *   untouched; an edit that changes nothing writes nothing. No DELETE.
  * - The switches: a paper's own, and the network's, each answer 403.
  * - The hourly limit: 120 pins and edits per key on each paper by default.
+ * - Six identical pins sent at once, to a server with six workers, pin one
+ *   note: the duplicate check runs under the paper's lock.
  * - Reads write nothing.
  */
 if (PHP_SAPI !== 'cli') {
@@ -391,7 +393,57 @@ ok($code === 201, "the limit is per paper: the same key still pins on the other 
 [$code] = api($port, 'POST', '/api/ingest/notes', $writer2, ['body' => 'Another key on this paper']);
 ok($code === 201, "…and per key: another key still pins here (got $code)");
 
-/* ---- 13. Reads write nothing, and nothing answered 5xx ----------------------------- */
+/* ---- 13. Identical pins sent at once pin one note ------------------------------------ */
+// A server with several workers, so the requests really overlap, and a key
+// with no writes yet this hour.
+$racer = $mint('notes-racer', 'prairiedispatch', 'write');
+$racePort = $port + 100;
+$cmd = 'PHP_CLI_SERVER_WORKERS=6 PP_CONFIG=' . escapeshellarg($config) . ' ' . escapeshellarg(PHP_BINARY)
+     . ' -S 127.0.0.1:' . $racePort . ' router.php >' . escapeshellarg("$work/race-server.log") . ' 2>&1 & echo $!';
+$racePid = (int) trim((string) shell_exec('cd ' . escapeshellarg($root) . ' && ' . $cmd));
+register_shutdown_function(function () use ($racePid) {
+    if ($racePid) {
+        shell_exec('pkill -TERM -P ' . $racePid . ' 2>/dev/null');
+        @posix_kill($racePid, 15);
+    }
+});
+usleep(900000);
+$raceBody = json_encode(['body' => 'Six desks heard the same rumour at once', 'source_url' => 'https://example.test/race']);
+$mh = curl_multi_init();
+$handles = [];
+for ($i = 0; $i < 6; $i++) {
+    $ch = curl_init('http://127.0.0.1:' . $racePort . '/api/ingest/notes');
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $raceBody,
+        CURLOPT_HTTPHEADER => ['Host: paper.test', 'Authorization: Bearer ' . $racer, 'Content-Type: application/json']]);
+    curl_multi_add_handle($mh, $ch);
+    $handles[] = $ch;
+}
+do {
+    $status = curl_multi_exec($mh, $running);
+    if ($running) {
+        curl_multi_select($mh, 1.0);
+    }
+} while ($running && $status === CURLM_OK);
+$race = [];
+foreach ($handles as $ch) {
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $codes[] = $code;
+    $race[] = [$code, json_decode((string) curl_multi_getcontent($ch), true)];
+    curl_multi_remove_handle($mh, $ch);
+    curl_close($ch);
+}
+curl_multi_close($mh);
+$won = array_values(array_filter($race, static fn (array $r): bool => $r[0] === 201));
+$lost = array_values(array_filter($race, static fn (array $r): bool => $r[0] === 409));
+$wonId = (int) ($won[0][1]['id'] ?? 0);
+ok(count($won) === 1 && count($lost) === 5, 'six identical pins at once: one 201 and five 409 (got ' . implode(',', array_column($race, 0)) . ')');
+ok($wonId > 0 && array_unique(array_map(static fn (array $r): int => (int) ($r[1]['id'] ?? 0), $lost)) === [$wonId],
+   'every 409 names the one note that landed');
+ok(scalar("SELECT COUNT(*) FROM whiteboard_notes WHERE site_id = ? AND source_url = 'https://example.test/race'", [$A]) === 1,
+   'one row on the board');
+
+/* ---- 14. Reads write nothing, and nothing answered 5xx ----------------------------- */
 $auditsBefore = $audits();
 api($port, 'GET', '/api/ingest/notes', $readOnly);
 api($port, 'GET', '/api/ingest/notes?q=arena', $readOnly);
