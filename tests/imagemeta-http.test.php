@@ -160,4 +160,52 @@ file_put_contents($file, $cut);
 ok(!isset($j['url']) && str_contains((string) ($j['error'] ?? ''), 'embedded metadata'),
     'admin upload: a photo that cannot be walked is refused and says why');
 
+/* --- The WebP sizes stored beside a photo: upright, and clean -------------------- */
+
+if (!function_exists('imagewebp')) {
+    echo "SKIP the WebP-size checks: this GD cannot write WebP, so no sizes are made\n";
+    exit($fails ? 1 : 0);
+}
+// A 1600×1200 phone photo stored turned (EXIF orientation 6). Upright it is
+// 1200×1600, and the red block stored at its top left shows at its top right.
+$big = imagecreatetruecolor(1600, 1200);
+imagefilledrectangle($big, 0, 0, 1599, 1199, imagecolorallocate($big, 30, 60, 200));
+imagefilledrectangle($big, 0, 0, 299, 299, imagecolorallocate($big, 230, 20, 20));
+$bigPhoto = after_app0(render('imagejpeg', $big, null, 90),
+    seg(0xE1, "Exif\0\0" . camera_exif(6)) . seg(0xE1, "http://ns.adobe.com/xap/1.0/\0" . xmp_gps()));
+$red = function (GdImage $im, int $x, int $y): bool {
+    $c = imagecolorsforindex($im, imagecolorat($im, $x, $y));
+    return $c['red'] > 180 && $c['green'] < 90 && $c['blue'] < 90;
+};
+$file = "$work/IMG_0099.jpg";
+file_put_contents($file, $bigPhoto);
+$routes = [
+    'ingest-media' => fn (): array => req($port, '/api/ingest-media', ['token' => $token, 'raw' => $bigPhoto, 'ctype' => 'image/jpeg']),
+    'admin upload' => fn (): array => req($port, '/admin/upload.php', ['jar' => $jar,
+        'form' => ['csrf' => $csrf, 'file' => new CURLFile($file, 'image/jpeg', 'IMG_0099.jpg')]]),
+];
+foreach ($routes as $route => $send) {
+    [$code, $j] = $send();
+    $path = (string) ($j['path'] ?? $j['url'] ?? '');
+    $stored[] = $path;
+    ok(in_array($code, [200, 201], true) && $path !== '', "$route: the large photo is stored (got $code)");
+    foreach ([480 => 640, 960 => 1280] as $w => $h) {
+        $sizePath = preg_replace('/\.[a-z]+$/', '', $path) . "-{$w}w.webp";
+        $stored[] = $sizePath;
+        $bytes = is_file($root . $sizePath) ? (string) file_get_contents($root . $sizePath) : '';
+        $im = $bytes !== '' ? @imagecreatefromstring($bytes) : false;
+        ok($im !== false, "$route: the {$w}w WebP size is written beside it");
+        if ($im === false) {
+            continue;
+        }
+        ok(imagesx($im) === $w && imagesy($im) === $h,
+           "$route: the {$w}w size is upright, {$w}×{$h} (got " . imagesx($im) . '×' . imagesy($im) . ')');
+        ok($red($im, $w - 12, 12) && !$red($im, 12, 12), "$route: the {$w}w size is turned clockwise, not mirrored or turned back");
+        $kept = pp_image_strip_metadata($bytes, 'image/webp');
+        ok($kept !== null && $kept['removed'] === [] && $kept['orientation'] === 1
+           && !str_contains($bytes, 'EXIF') && !str_contains($bytes, 'XMP ') && carries_nothing($bytes),
+           "$route: the {$w}w size carries no location, camera, time or orientation tag");
+    }
+}
+
 exit($fails ? 1 : 0);

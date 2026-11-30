@@ -212,6 +212,41 @@ if (isset($j['path'])) {
     $storedFiles[] = (string) $j['path'];
 }
 
+/* ---- the whiteboard grant, set on a key that already exists ----------------- */
+[$code, $page] = web($hubPort, 'GET', '/admin/api-keys.php', [], $jar);
+ok(str_contains($page, 'aria-label="Whiteboard access for ui-minted"') && str_contains($page, '<option value="" selected>none</option>'),
+   'the key row shows its whiteboard access, none to start');
+preg_match('/name="csrf" value="([0-9a-f]+)"/', $page, $m);
+$csrf = $m[1] ?? $csrf;
+$notesRow = function () use ($freshDb): array {
+    $s = $freshDb()->prepare("SELECT notes_scope, token_hash FROM ingest_agents WHERE name = 'ui-minted'");
+    $s->execute();
+    $r = $s->fetch();
+    $s->closeCursor();
+    return $r ?: [];
+};
+[$code] = web($hubPort, 'POST', '/admin/api-keys.php', ['csrf' => $csrf, 'action' => 'notes_scope', 'id' => (int) $mintedRow['id'], 'notes_scope' => 'write'], $jar);
+$r = $notesRow();
+ok($code === 302 && ($r['notes_scope'] ?? '') === 'write' && ($r['token_hash'] ?? '') === $mintedRow['token_hash'],
+   "granting read + pin changes the grant and keeps the token (got $code)");
+$s = $freshDb()->prepare("SELECT target, detail FROM audit_log WHERE action = 'apikey.notes_scope' ORDER BY id DESC LIMIT 1");
+$s->execute();
+$a = $s->fetch();
+$s->closeCursor();
+ok($a && $a['target'] === 'ui-minted' && $a['detail'] === 'none → write', 'the change is audited (got ' . json_encode($a) . ')');
+[$code] = web($hubPort, 'POST', '/admin/api-keys.php', ['csrf' => $csrf, 'action' => 'notes_scope', 'id' => (int) $mintedRow['id'], 'notes_scope' => 'admin'], $jar);
+ok(($notesRow()['notes_scope'] ?? '') === 'write', 'a value that is not a grant changes nothing');
+[$code] = web($hubPort, 'POST', '/admin/api-keys.php', ['action' => 'notes_scope', 'id' => (int) $mintedRow['id'], 'notes_scope' => ''], $jar);
+ok(($notesRow()['notes_scope'] ?? '') === 'write', "without the form's CSRF token nothing changes (got $code)");
+[$code] = web($hubPort, 'POST', '/admin/api-keys.php', ['csrf' => $csrf, 'action' => 'notes_scope', 'id' => (int) $mintedRow['id'], 'notes_scope' => ''], $jar);
+ok(($notesRow()['notes_scope'] ?? 'x') === '', 'and it can be taken away again');
+[$code, $page] = web($hubPort, 'POST', '/admin/api-keys.php',
+    ['csrf' => $csrf, 'action' => 'create', 'name' => 'ui-minted-reader', 'sites' => ['prairiedispatch'], 'desks' => '', 'notes_scope' => 'read'], $jar);
+$s = $freshDb()->prepare("SELECT notes_scope FROM ingest_agents WHERE name = 'ui-minted-reader'");
+$s->execute();
+ok($code === 200 && $s->fetchColumn() === 'read', "a key minted with the read grant stores it (got $code)");
+$s->closeCursor();
+
 [$code, $page] = web($hubPort, 'GET', '/admin/api-keys.php', [], $jar);
 preg_match('/name="csrf" value="([0-9a-f]+)"/', $page, $m);
 $csrf = $m[1] ?? $csrf;
@@ -220,6 +255,28 @@ $csrf = $m[1] ?? $csrf;
 ok($code === 302, "revoking answers with a redirect (got $code)");
 [$code] = api($port, '/api/ingest-media', $minted, ['raw' => $png, 'ctype' => 'image/png']);
 ok($code === 401, "the revoked UI key answers 401 on its next request (got $code)");
+
+/* ---- the network's switch for the whiteboard lane, on the hub's Settings ---- */
+[$code, $page] = web($hubPort, 'GET', '/admin/settings.php', [], $jar);
+ok($code === 200 && str_contains($page, 'id="agent-notes"'), "the hub's Settings has the agent-notes panel (got $code)");
+preg_match('/name="csrf" value="([0-9a-f]+)"/', $page, $m);
+$csrf = $m[1] ?? $csrf;
+$network = function () use ($freshDb): string {
+    $s = $freshDb()->prepare("SELECT svalue FROM settings WHERE site_id = 0 AND skey = 'agent_notes_enabled'");
+    $s->execute();
+    $v = (string) $s->fetchColumn();
+    $s->closeCursor();
+    return $v;
+};
+[$code] = web($hubPort, 'POST', '/admin/settings.php', ['csrf' => $csrf, 'action' => 'agent_notes_off'], $jar);
+$s = $freshDb()->prepare("SELECT site_id, detail FROM audit_log WHERE action = 'agent_notes.off' ORDER BY id DESC LIMIT 1");
+$s->execute();
+$a = $s->fetch();
+$s->closeCursor();
+ok($code === 302 && $network() === '0' && $a && $a['detail'] === 'the whole network',
+   "off on the hub is the network's setting, audited (got $code " . json_encode($a) . ')');
+[$code] = web($hubPort, 'POST', '/admin/settings.php', ['csrf' => $csrf, 'action' => 'agent_notes_on'], $jar);
+ok($code === 302 && $network() === '1', "and back on (got $code)");
 
 /* ---- the page does not exist off the hub, or below admin ------------------ */
 $jarPaper = $work . '/jar-admin-paper';

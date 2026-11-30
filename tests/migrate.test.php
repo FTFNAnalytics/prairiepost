@@ -108,6 +108,8 @@ $pdo->exec('DROP TABLE newsletter_deliveries');
 if ($engine === 'pgsql') {
     $pdo->exec('DROP INDEX IF EXISTS idx_posts_search_fts');
 }
+// Step 29's: the whiteboard grant (its two whiteboard_notes columns went with step 26's table).
+$pdo->exec('ALTER TABLE ingest_agents DROP COLUMN notes_scope');
 $pdo->prepare("UPDATE settings SET svalue = '18' WHERE site_id = 0 AND skey = 'schema_version'")->execute();
 $pdo->prepare('INSERT INTO posts (title, slug, body, status, author_id, created_at, updated_at) VALUES (?,?,?,?,?,?,?)')
     ->execute(['Upgrade survivor', 'upgrade-survivor-' . bin2hex(random_bytes(3)), '<p>x</p>', 'published', 1, date('Y-m-d H:i:s'), date('Y-m-d H:i:s')]);
@@ -171,6 +173,7 @@ $p2->exec('DROP TABLE newsletter_deliveries');
 if ($engine === 'pgsql') {
     $p2->exec('DROP INDEX IF EXISTS idx_posts_search_fts');
 }
+$p2->exec('ALTER TABLE ingest_agents DROP COLUMN notes_scope');
 $p2->prepare("UPDATE settings SET svalue = '18' WHERE site_id = 0 AND skey = 'schema_version'")->execute();
 $p2->exec('DELETE FROM schema_migrations');
 $p2->exec('INSERT INTO schema_migrations (version, name, checksum, status, started_at, finished_at) '

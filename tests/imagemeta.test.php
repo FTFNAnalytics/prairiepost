@@ -268,4 +268,27 @@ ok($code === 0 && str_contains($out, '0 carried embedded metadata') && $hashes()
 [, , $code] = $tool('--nonsense');
 ok($code === 64, 'tool: an unknown argument is a usage error');
 
+/* --- The orientation the cleaner keeps, and pixels turned upright by it -------- */
+
+foreach ([1, 3, 6, 8] as $o) {
+    $kept = pp_image_strip_metadata(after_app0(render('imagejpeg', picture(), null, 90), seg(0xE1, "Exif\0\0" . camera_exif($o))), 'image/jpeg');
+    ok(($kept['orientation'] ?? null) === $o, "the cleaner reports the orientation it keeps: $o");
+}
+ok((pp_image_strip_metadata(render('imagepng', picture()), 'image/png')['orientation'] ?? null) === 1, 'a file with no orientation reports 1');
+// A 6×4 picture, red at its stored top left and green at its top right. For
+// each EXIF orientation: where the two land, upright, and the upright size.
+$expect = [
+    1 => [[0, 0], [5, 0], 6, 4], 2 => [[5, 0], [0, 0], 6, 4], 3 => [[5, 3], [0, 3], 6, 4], 4 => [[0, 3], [5, 3], 6, 4],
+    5 => [[0, 0], [0, 5], 4, 6], 6 => [[3, 0], [3, 5], 4, 6], 7 => [[3, 5], [3, 0], 4, 6], 8 => [[0, 5], [0, 0], 4, 6],
+];
+foreach ($expect as $o => [[$rx, $ry], [$gx, $gy], $w, $h]) {
+    $im = imagecreatetruecolor(6, 4);
+    imagefilledrectangle($im, 0, 0, 5, 3, imagecolorallocate($im, 0, 0, 255));
+    imagesetpixel($im, 0, 0, imagecolorallocate($im, 255, 0, 0));
+    imagesetpixel($im, 5, 0, imagecolorallocate($im, 0, 255, 0));
+    $up = pp_image_upright($im, $o);
+    ok(imagesx($up) === $w && imagesy($up) === $h && imagecolorat($up, $rx, $ry) === 0xFF0000 && imagecolorat($up, $gx, $gy) === 0x00FF00,
+       "orientation $o: upright {$w}×{$h}, the stored top left at ($rx,$ry), the stored top right at ($gx,$gy)");
+}
+
 exit($fails ? 1 : 0);

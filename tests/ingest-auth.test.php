@@ -3,7 +3,7 @@
  * Every ingest endpoint against every kind of credential, over real HTTP on
  * a disposable database.
  *
- * Eight endpoints answer the ingest bearer token. Each must fail closed for
+ * Ten endpoints answer the ingest bearer token. Each must fail closed for
  * a token that is missing, unknown or revoked, and each must give a
  * draft-only token its documented answer (docs/api-ingest.md):
  * /api/ingest-media stores the upload, /api/ingest files a draft whatever
@@ -73,15 +73,15 @@ $siteId = (int) $pdo->query("SELECT id FROM sites WHERE slug = 'prairiedispatch'
 $pdo->prepare('INSERT INTO settings (site_id, skey, svalue) VALUES (?, ?, ?)')
     ->execute([$siteId, 'wire_desks', 'local-news']);
 
-$mint = function (string $name, string $sites, string $desks, int $enabled, int $draftOnly, string $lookup = '', int $update = 0, string $read = '', int $editDrafts = 0) use ($pdo): string {
+$mint = function (string $name, string $sites, string $desks, int $enabled, int $draftOnly, string $lookup = '', int $update = 0, string $read = '', int $editDrafts = 0, string $notes = '') use ($pdo): string {
     $t = 'hermes_' . bin2hex(random_bytes(28));
-    $pdo->prepare('INSERT INTO ingest_agents (name, token_hash, sites, desks, enabled, draft_only, lookup_scope, update_published, read_scope, edit_drafts, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-        ->execute([$name, hash('sha256', $t), $sites, $desks, $enabled, $draftOnly, $lookup, $update, $read, $editDrafts, now()]);
+    $pdo->prepare('INSERT INTO ingest_agents (name, token_hash, sites, desks, enabled, draft_only, lookup_scope, update_published, read_scope, edit_drafts, notes_scope, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+        ->execute([$name, hash('sha256', $t), $sites, $desks, $enabled, $draftOnly, $lookup, $update, $read, $editDrafts, $notes, now()]);
     return $t;
 };
 // The standard token holds every grant, so in every refusal below the
 // credential is the only thing wrong with the call.
-$standard         = $mint('authtest-standard', 'prairiedispatch', '', 1, 0, 'all', 1, 'all', 1);
+$standard         = $mint('authtest-standard', 'prairiedispatch', '', 1, 0, 'all', 1, 'all', 1, 'write');
 $draftOnly        = $mint('authtest-draft-only', 'prairiedispatch', '', 1, 1);
 $revoked          = $mint('authtest-revoked', 'prairiedispatch', '', 0, 0);
 $revokedDraftOnly = $mint('authtest-revoked-draft-only', 'prairiedispatch', '', 0, 1);
@@ -190,6 +190,7 @@ $art = '';
 $waitSlug = '';
 $waitId = 0;
 $plainId = 0;
+$noteId = 0;
 $filing = fn (array $over): array => array_merge([
     'site' => 'prairiedispatch', 'desk' => 'environment',
     'lede' => 'A lede long enough to pass the gate.',
@@ -262,6 +263,24 @@ $endpoints = [
         'send' => fn (?string $authorization) => api($port, 'GET', '/api/ingest/stories?site=prairiedispatch', $authorization,
             null, 'application/json', ['Host: paper.test']),
     ],
+    // The whiteboard: GET lists it, POST pins a note (the call below). One
+    // paper per request, the one the hostname serves.
+    '/api/ingest/notes' => [
+        'file' => 'ingest-notes.php', 'method' => 'POST', 'other_method' => 'DELETE',
+        'method_error' => 'GET to read the board, POST to pin one note',
+        'send' => fn (?string $authorization) => api($port, 'POST', '/api/ingest/notes', $authorization,
+            ['body' => 'Pinned by the auth suite', 'source_url' => 'https://example.test/auth-suite'],
+            'application/json', ['Host: paper.test']),
+    ],
+    // Edits a note the key pinned, at a path carrying its id. DELETE does
+    // not exist for an agent.
+    '/api/ingest/notes/{ref}' => [
+        'file' => 'ingest-note.php', 'method' => 'PATCH', 'other_method' => 'DELETE',
+        'path' => '/api/ingest/notes/1',
+        'method_error' => 'PATCH one of your own notes, at /api/ingest/notes/{id}; agents cannot delete notes',
+        'send' => fn (?string $authorization) => api($port, 'PATCH', '/api/ingest/notes/' . (int) $GLOBALS['noteId'], $authorization,
+            ['status' => 'checking'], 'application/json', ['Host: paper.test']),
+    ],
 ];
 
 // What the tree routes. router.php and .htaccess are two of the three homes
@@ -331,6 +350,10 @@ $otherWaitSlug = (string) ($j['slug'] ?? '');
 ok($code === 201 && is_array($j) && ($j['status'] ?? '') === 'draft' && !isset($j['awaiting_image']), "setup: an unflagged draft exists (got $code)");
 $plainSlug = (string) ($j['slug'] ?? '');
 $plainId = (int) ($j['id'] ?? 0);
+[$code, $j] = api($port, 'POST', '/api/ingest/notes', "Bearer $standard", ['body' => 'A note for the auth suite to edit'],
+    'application/json', ['Host: paper.test']);
+ok($code === 201 && is_array($j) && ($j['note']['editable'] ?? false) === true, "setup: the standard token pins a note of its own (got $code)");
+$noteId = (int) ($j['id'] ?? 0);
 
 /* ---- 2. The method is checked before the token, on every endpoint ---------- */
 foreach ($endpoints as $route => $e) {
@@ -506,6 +529,27 @@ $draftOnlyAnswer = [
         $p = one('SELECT image, image_alt, status FROM posts WHERE id = ?', [$plainId]);
         ok($p && $p['image'] === '' && $p['image_alt'] === '' && $p['status'] === 'draft', 'the refused draft edit changed nothing');
     },
+    // The whiteboard is its own grant: refused before anything is read, and
+    // nothing is pinned.
+    '/api/ingest/notes' => function () use (&$endpoints, $draftOnly, $json): void {
+        [$code, $j, $raw, $type] = $endpoints['/api/ingest/notes']['send']("Bearer $draftOnly");
+        ok($code === 403 && $type === $json && $j === [
+            'ok' => false,
+            'error' => 'this token has no notes permission',
+            'reason' => 'the whiteboard lane is granted per key (notes_scope read|write); without it this surface answers nothing',
+        ], "/api/ingest/notes refuses a token without the grant: 403 {ok, error, reason} (got $code " . json_encode($j) . ')');
+        ok(scalar("SELECT COUNT(*) FROM whiteboard_notes WHERE body = 'Pinned by the auth suite'") === 0, 'the refusal pinned nothing');
+    },
+    '/api/ingest/notes/{ref}' => function () use (&$endpoints, $draftOnly, &$noteId, $json): void {
+        [$code, $j, , $type] = $endpoints['/api/ingest/notes/{ref}']['send']("Bearer $draftOnly");
+        ok($code === 403 && $type === $json && $j === [
+            'ok' => false,
+            'error' => 'this token has no notes permission',
+            'reason' => 'the whiteboard lane is granted per key (notes_scope read|write); without it this surface answers nothing',
+        ], "/api/ingest/notes/{ref} refuses a token without the grant: 403 {ok, error, reason} (got $code " . json_encode($j) . ')');
+        $n = one('SELECT status FROM whiteboard_notes WHERE id = ?', [$noteId]);
+        ok($n && $n['status'] === 'unverified', 'the refused note edit changed nothing');
+    },
 ];
 foreach ($endpoints as $route => $e) {
     ok(isset($draftOnlyAnswer[$route]), "$route has a draft-only answer written down in this file");
@@ -626,6 +670,14 @@ $titles = is_array($j) ? array_column((array) ($j['stories'] ?? []), 'title') : 
 ok($code === 200 && $type === $json && ($j['ok'] ?? false) === true && in_array('Retitled by the auth suite', $titles, true)
    && in_array('An ordinary newsroom draft', $titles, true),
    "a standard token with the read grant lists the paper's stories, published and draft alike (got $code " . json_encode($titles) . ')');
+
+[$code, $j, , $type] = $endpoints['/api/ingest/notes']['send']("Bearer $standard");
+ok($code === 201 && $type === $json && is_array($j) && ($j['note']['origin'] ?? '') === 'agent' && ($j['note']['posted_by'] ?? '') === 'authtest-standard',
+   "a standard token with the notes grant pins a note, signed with its name (got $code " . json_encode($j) . ')');
+
+[$code, $j, , $type] = $endpoints['/api/ingest/notes/{ref}']['send']("Bearer $standard");
+ok($code === 200 && $type === $json && is_array($j) && ($j['updated'] ?? null) === ['status'] && ($j['note']['status'] ?? '') === 'checking',
+   "a standard token with the notes grant moves its own note's status (got $code " . json_encode($j) . ')');
 
 /* ---- 7. Invariants ---------------------------------------------------------- */
 ok(scalar("SELECT COUNT(*) FROM posts WHERE filed_by IN ('authtest-revoked', 'authtest-revoked-draft-only')") === 0,
