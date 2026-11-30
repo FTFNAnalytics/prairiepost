@@ -267,6 +267,73 @@ holding a capability it should not have.
   - Not rolled: #103 (the search-engine switch) and #108 (icon URLs on
     the hand-written blocks). Their brief is
     `docs/briefs/roll-f07735dd1e3d.md`.
+- **30 Nov, checked from outside: the `f07735dd` roll has run.**
+  `/favicon.ico` answers 200 on Edmonton and Prairie Dispatch, two of the
+  five hand-written blocks only #108 fixes. Its report hasn't reached
+  this file. `/privacy` and `/ads.txt` still 404 on Prairie Dispatch, so
+  nothing after #109 is live, and the schema is presumably still 26.
+- **Merged since, not rolled: #111, #112, #114 and #115 (28 Nov),
+  schema 27 and 28.** Another agent merged them:
+  - #111: core audit fixes;
+  - Sprint 1 (#112): per-paper placement, paper memberships and slug
+    redirects;
+  - Sprint 2 (#114): privacy and standards pages, ads.txt, IndexNow, and
+    an AI-use line for articles, off by default;
+  - Sprint 3 (#115): a view beacon, PostgreSQL search, WebP sizes, a
+    parallel watch fetch and the newsletter outbox.
+
+  Neither this file nor any brief recorded them until the notes lane's
+  roll brief, `docs/briefs/roll-8421a9aee5d6.md`, which carries them.
+  Steps 27 and 28 are in `docs/MIGRATION-COMPAT.md`.
+
+  A review of their diff on 30 Nov found:
+  - **No server step:** no cron line, no nginx edit, and no config key
+    without a default.
+  - **One bug, fixed in #120:** #115's WebP sizes ignored a phone photo's
+    EXIF orientation, so they showed it sideways, and were written past
+    `pp_image_clean()`.
+  - **Changes that need the owner's sign-off before the roll,** listed
+    in the brief's "What changes for readers":
+    - "Automated report" bylines now read "Newsroom Staff";
+    - default `/privacy` text names a `contact_email` that mostly can't
+      receive mail;
+    - default `/standards` text claims editorial oversight on invented
+      launch stories;
+    - the AI default model and a 50-a-day call cap;
+    - editors lose raw-HTML ads.
+  - **Still open:** `.htaccess` has none of #114's routes (Apache only),
+    and Settings saves the about, privacy and standards HTML unsanitized,
+    sanitizing only when it renders.
+- **The whiteboard's agent lane — MERGED (30 Nov, #120), not rolled
+  (PLAN.md 9.11).** The owner's order: "add an agent lane for the newsroom
+  whiteboard so the Hermes ingest key can read and pin notes". Contract:
+  `docs/api-ingest.md` §9.
+  - `GET /api/ingest/notes` lists the board of the paper the hostname
+    serves. `POST` pins a note, and a live note with the same
+    `source_url` or text answers 409 with its id. `PATCH
+    /api/ingest/notes/{id}` changes the text, status or follow-up date
+    of a note this key pinned, and 403s on any other. No DELETE.
+  - The grant is `ingest_agents.notes_scope` ('' none, `read`, `write`).
+    No existing key has it. It can be set on an existing key without a
+    new token: the "Whiteboard" select in the key's row on the hub's API
+    keys page, or `php tools/make-agent.php notes --name <key> --scope
+    write`.
+  - Off switches: `agent_notes_enabled` on a paper (its Settings) and on
+    site 0 (the hub's). Both default on.
+  - The answers never carry a tipster's name or contact, nor staff
+    names: `posted_by` is returned only on an agent's own notes. Never
+    widen that.
+  - 120 note writes per key per paper an hour
+    (`PP_INGEST_NOTE_LIMIT_PER_HOUR`).
+  - Schema step 29: `notes_scope`, `whiteboard_notes.agent_id` and
+    `whiteboard_notes.follow_up_date`. The board shows the follow-up date,
+    sorts by it, and badges agents' notes.
+  - The routes are in `router.php` and `.htaccess` only. They are the
+    first ingest routes to rely on the hand-written blocks' `router.php`
+    fallback, which the 30 Nov probe confirmed on all 27 hosts.
+  - The roll brief is `docs/briefs/roll-8421a9aee5d6.md`. Its Step G
+    grants the key the owner names. After it,
+    `docs/briefs/hermes-notes-check.md` is the news agent's one read.
 - **25 Nov, checked from outside: thirteen papers call themselves
   prairiedispatch.ca.** On Bison, Brandon, Burrard, Cariboo, Kitchener,
   London, Mississauga, Portage, Red River, Rideau, Steeltown, Surrey and

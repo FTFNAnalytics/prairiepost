@@ -48,7 +48,8 @@ const PP_IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 /**
  * Strip embedded metadata from an image's bytes. Returns
  * ['bytes' => the cleaned file, 'removed' => labels of what was taken
- * out], or null when the bytes are not a well-formed file of $mime.
+ * out, 'orientation' => the EXIF orientation the cleaned file keeps, 1 when
+ * none], or null when the bytes are not a well-formed file of $mime.
  */
 function pp_image_strip_metadata(string $bytes, string $mime): ?array
 {
@@ -281,7 +282,7 @@ function pp_jpeg_strip(string $b): ?array
         $at = isset($parts[1]) && str_starts_with($parts[1], "\xFF\xE0") ? 2 : 1;
         array_splice($parts, $at, 0, [$app1]);
     }
-    return ['bytes' => implode('', $parts), 'removed' => $removed];
+    return ['bytes' => implode('', $parts), 'removed' => $removed, 'orientation' => $orientation ?? 1];
 }
 
 /* --- PNG ------------------------------------------------------------------ */
@@ -344,7 +345,7 @@ function pp_png_strip(string $b): ?array
         $exif = pack('N', strlen($tiff)) . 'eXIf' . $tiff . pack('N', crc32('eXIf' . $tiff));
         array_splice($chunks, 1, 0, [$exif]);   // after IHDR, before any image data
     }
-    return ['bytes' => "\x89PNG\r\n\x1a\n" . implode('', $chunks), 'removed' => $removed];
+    return ['bytes' => "\x89PNG\r\n\x1a\n" . implode('', $chunks), 'removed' => $removed, 'orientation' => $orientation ?? 1];
 }
 
 /* --- WebP ----------------------------------------------------------------- */
@@ -418,7 +419,8 @@ function pp_webp_strip(string $b): ?array
         // The simple format cannot carry metadata, or an orientation.
         $body = implode('', array_column($chunks, 1));
     }
-    return ['bytes' => 'RIFF' . pack('V', 4 + strlen($body)) . 'WEBP' . $body, 'removed' => $removed];
+    return ['bytes' => 'RIFF' . pack('V', 4 + strlen($body)) . 'WEBP' . $body, 'removed' => $removed,
+            'orientation' => $chunks[0][0] === 'VP8X' ? ($orientation ?? 1) : 1];
 }
 
 /* --- GIF ------------------------------------------------------------------ */
@@ -502,5 +504,5 @@ function pp_gif_strip(string $b): ?array
     if ($pos < $n) {
         $removed[] = 'data after the end of the image';
     }
-    return ['bytes' => $out, 'removed' => $removed];
+    return ['bytes' => $out, 'removed' => $removed, 'orientation' => 1];
 }

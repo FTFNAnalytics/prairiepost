@@ -3,7 +3,7 @@
  * The ingest endpoints' shared ground: who is calling, what they may do,
  * and how they are answered.
  *
- * Eight endpoints answer the ingest bearer token —
+ * Ten endpoints answer the ingest bearer token —
  *
  *   POST /api/ingest          ingest.php          file one story
  *   POST /api/ingest-media    ingest-media.php    upload a featured image
@@ -19,6 +19,10 @@
  *   PATCH /api/ingest/drafts/{ref}  ingest-drafts.php  edit an existing
  *                                                 DRAFT: cover, text,
  *                                                 tags, sources, SEO
+ *   GET|POST /api/ingest/notes  ingest-notes.php  read the paper's
+ *                                                 whiteboard; pin a note
+ *   PATCH /api/ingest/notes/{id}  ingest-note.php  edit a note this key
+ *                                                 pinned
  *
  * — and each used to carry its own copy of the token check, its own reading
  * of the token's papers, desks and draft_only flag, and its own JSON
@@ -31,8 +35,8 @@
  *   pp_ingest_respond()          the one JSON emitter
  *   pp_ingest_audit()            the one audit row: bounded, and unable to
  *                                change an answer
- *   pp_ingest_hourly_limit()     how many filings, uploads or edits a token
- *                                may make in a rolling hour
+ *   pp_ingest_hourly_limit()     how many filings, uploads, edits or note
+ *                                writes a token may make in a rolling hour
  *
  * What stays in each endpoint is what is its own: the method it accepts,
  * its payload rules, the order of its checks and the wording of its
@@ -40,7 +44,7 @@
  * credential rules and fails when an endpoint exists that it has no row
  * for.
  *
- * Loaded by those four files only — not from app/bootstrap.php, so no page
+ * Loaded by the ingest endpoints only — not from app/bootstrap.php, so no page
  * request pays for it. Two neighbours deliberately do not use it, because
  * they authenticate differently: monitor-ingest.php (one network token held
  * in the hub's settings; it has its own emitter, named pp_ingest_out, which
@@ -66,11 +70,12 @@ const PP_INGEST_HOURLY_LIMITS = [
     'story' => ['PP_INGEST_STORY_LIMIT_PER_HOUR', 200],   // POST /api/ingest
     'media' => ['PP_INGEST_MEDIA_LIMIT_PER_HOUR', 200],   // POST /api/ingest-media
     'edit'  => ['PP_INGEST_EDIT_LIMIT_PER_HOUR', 120],    // the update lane and the draft lane, each
+    'note'  => ['PP_INGEST_NOTE_LIMIT_PER_HOUR', 120],    // whiteboard pins and edits together, on each paper
 ];
 
 /**
- * How many filings, uploads or edits ('story', 'media', 'edit') one token
- * may make in a rolling hour. In order:
+ * How many filings, uploads, edits or note writes ('story', 'media',
+ * 'edit', 'note') one token may make in a rolling hour. In order:
  *
  *   - the lane's environment variable (PP_INGEST_MEDIA_LIMIT_PER_HOUR …),
  *     as PHP-FPM passes it from the pool's env[] or nginx's fastcgi_param;
@@ -135,13 +140,17 @@ function pp_ingest_limit_value(mixed $raw): ?int
  *                story in the editorial queue too: drafts, review and
  *                scheduled, whoever made them). Like lookup, stated as
  *                the GRANTED value so a misread fails closed.
+ *   notes        the token's whiteboard grant: '' (none — the default),
+ *                'read' (list the paper's board) or 'write' (list it, pin
+ *                notes, and edit the notes this token pinned). Stated as
+ *                the GRANTED value so a misread fails closed.
  *
  * may_publish is read from the token row and nowhere else: a request can
  * neither claim the capability nor shed the restriction. It is stated
  * positively so that code which misreads it fails closed — a key that is
  * missing or misspelt is not `true`.
  *
- * @return array{id: int, name: string, sites: list<string>, desks: list<string>, may_publish: bool, lookup: string, may_update_published: bool, read: string, may_edit_drafts: bool}
+ * @return array{id: int, name: string, sites: list<string>, desks: list<string>, may_publish: bool, lookup: string, may_update_published: bool, read: string, may_edit_drafts: bool, notes: string}
  */
 function pp_ingest_authenticate(): array
 {
@@ -168,6 +177,7 @@ function pp_ingest_authenticate(): array
         'may_update_published' => (int) ($row['update_published'] ?? 0) === 1,
         'read' => in_array((string) ($row['read_scope'] ?? ''), ['published', 'all'], true) ? (string) $row['read_scope'] : '',
         'may_edit_drafts' => (int) ($row['edit_drafts'] ?? 0) === 1,
+        'notes' => in_array((string) ($row['notes_scope'] ?? ''), ['read', 'write'], true) ? (string) $row['notes_scope'] : '',
     ];
 }
 

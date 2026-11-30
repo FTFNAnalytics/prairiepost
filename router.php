@@ -109,6 +109,8 @@ $map = [
     '/api/ingest/update/' => '/ingest-update.php',
     '/api/ingest/stories'  => '/ingest-stories.php',
     '/api/ingest/stories/' => '/ingest-stories.php',
+    '/api/ingest/notes'  => '/ingest-notes.php',
+    '/api/ingest/notes/' => '/ingest-notes.php',
     '/api/ingest-media'  => '/ingest-media.php',
     '/api/ingest-media/' => '/ingest-media.php',
     '/api/ingest-queue'    => '/ingest-queue.php',
@@ -135,10 +137,14 @@ if (preg_match('#^/([a-f0-9]{32})\.txt$#', $path, $m)) {
     echo "Not found\n";
     return true;
 }
-// The one ingest route with a parameter in its path: the draft's reference.
-// ingest-drafts.php reads the reference from the request line itself.
+// The two ingest routes with a parameter in their path: a draft's reference
+// and a whiteboard note's id. Each endpoint reads it from the request line.
 if (preg_match('#^/api/ingest/drafts/[^/]+/?$#', $path)) {
     require __DIR__ . '/ingest-drafts.php';
+    return true;
+}
+if (preg_match('#^/api/ingest/notes/[^/]+/?$#', $path)) {
+    require __DIR__ . '/ingest-note.php';
     return true;
 }
 if ($path !== '/' && is_file(__DIR__ . $path)) {

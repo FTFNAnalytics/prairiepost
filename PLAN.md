@@ -426,9 +426,8 @@ beside the time of a tip the database stores without one. Only certbot's
 plain-HTTP redirect servers, which the roll leaves alone, still log a
 typed `http://…/tips` visit as a 301. No tip ever reaches them.
 
-Not built: Calgary's agent lane, `/api/ingest/notes`. Letting Hermes pin
-notes needs a new grant on the ingest surface, which widens only by the
-owner's order.
+Calgary's agent lane, `/api/ingest/notes`, was built on the owner's
+order of 30 Nov (9.11).
 
 *Acceptance:* `tests/whiteboard.test.php` passes (the token, the
 honeypot, the cap, site scoping of every read and write, escaping, the
@@ -436,6 +435,44 @@ draft that leaves the tipster out, author refusal, CSRF and the audit
 trail). In production, a tip sent through one paper's `/tips` appears on
 that paper's board and no other, its row carries no IP, and no access
 log line records the POST.
+
+**9.11 — The whiteboard's agent lane.** *Built 30 Nov (#120), not rolled. The
+owner's order: "add an agent lane for the newsroom whiteboard so the
+Hermes ingest key can read and pin notes, mirroring the
+"/api/ingest/notes" lane that PR #95 listed under "Not built"."*
+
+An ingest key holding the new notes grant (`ingest_agents.notes_scope`:
+`read` or `write`) reads the board of the paper whose domain it calls,
+pins leads, rumours, facts and tips of its own, and changes the text,
+status and follow-up date of the notes it pinned. It never touches the
+newsroom's notes or readers' tips, and never deletes. The contract is
+`docs/api-ingest.md` §9:
+
+- `GET /api/ingest/notes` lists the board, with `status`, `note_type`,
+  `q`, `since`, `limit` and a cursor;
+- `POST /api/ingest/notes` pins a note. A live note with the same
+  `source_url` or the same text answers `409` with its id;
+- `PATCH /api/ingest/notes/{id}` edits a note this key pinned, and
+  answers `403` for any other note;
+- 120 note writes per key per paper an hour, and a switch on each
+  paper's Settings and on the hub's, on by default;
+- the answers never carry a tipster's name or contact, nor staff names.
+
+Every note can now carry a follow-up date, set on the board or by the
+agent, and the board sorts by it. Agents' notes wear an "Agent" badge,
+and the newsroom keeps full edit, delete and draft on them. Schema step
+29 adds the grant and two nullable note columns, forward only. No
+existing key gains the grant: a hub administrator sets it on the key's
+row on the API keys page, or the server runs `tools/make-agent.php
+notes`. The routes live in `router.php` and `.htaccess` only, since the
+hand-written blocks fall back to `router.php`.
+
+*Acceptance:* `tests/ingest-notes.test.php` passes (methods, auth,
+grants, per-paper scope, privacy, the duplicate guard, ownership of
+edits, filters, the switches and the rate limit), with the new rows in
+`tests/ingest-auth.test.php`. In production, every domain answers
+`/api/ingest/notes` with a JSON `401` without a key, and `200` with
+the granted key on its own paper.
 
 ## Phase 10 — The reader's paper (proposed 25 Nov; nothing started)
 

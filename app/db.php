@@ -65,6 +65,7 @@ function pp_schema_ddl(string $driver): array
             update_published INTEGER NOT NULL DEFAULT 0,
             read_scope VARCHAR(10) NOT NULL DEFAULT '',
             edit_drafts INTEGER NOT NULL DEFAULT 0,
+            notes_scope VARCHAR(10) NOT NULL DEFAULT '',
             created_at $dt NOT NULL,
             last_used_at $dt
         )$suffix",
@@ -338,6 +339,8 @@ function pp_schema_ddl(string $driver): array
             contact VARCHAR(255) NOT NULL DEFAULT '',
             user_id INTEGER,
             post_id INTEGER,
+            agent_id INTEGER,
+            follow_up_date DATE,
             created_at $dt NOT NULL,
             updated_at $dt NOT NULL
         )$suffix",
@@ -1695,6 +1698,28 @@ function pp_migrations(): array
             }
 
             $pdo->exec("UPDATE settings SET svalue = '28' WHERE site_id = 0 AND skey = 'schema_version'");
+        },
+
+        29 => function (PDO $pdo, string $driver): void {
+            // The whiteboard's agent lane (owner-ordered, 30 Nov 2026): an
+            // ingest key may read its paper's board and pin notes of its
+            // own (GET/POST /api/ingest/notes, PATCH /api/ingest/notes/{id}).
+            //
+            // ingest_agents.notes_scope is the grant behind it: '' none (the
+            // default), 'read' list the board, 'write' list it, pin notes and
+            // edit the notes the key pinned. No existing key gains it.
+            //
+            // whiteboard_notes.agent_id is the key that pinned a note whose
+            // origin is 'agent' — the lane lets a key edit only those. NULL
+            // on every existing note.
+            //
+            // whiteboard_notes.follow_up_date is an optional check-back date,
+            // set by the newsroom or the agent, shown and sortable on the
+            // board. NULL on every existing note.
+            $pdo->exec("ALTER TABLE ingest_agents ADD COLUMN notes_scope VARCHAR(10) NOT NULL DEFAULT ''");
+            $pdo->exec('ALTER TABLE whiteboard_notes ADD COLUMN agent_id INTEGER');
+            $pdo->exec('ALTER TABLE whiteboard_notes ADD COLUMN follow_up_date DATE');
+            $pdo->exec("UPDATE settings SET svalue = '29' WHERE site_id = 0 AND skey = 'schema_version'");
         },
 
     ];

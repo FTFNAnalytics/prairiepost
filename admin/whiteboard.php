@@ -2,9 +2,11 @@
 /**
  * The whiteboard: this paper's private board (app/whiteboard.php).
  * Reader tips from the /tips form land here as unverified tips; the
- * newsroom pins its own leads, rumours and facts beside them. Editors and
- * administrators only, because a tipster's contact appears on this page
- * and nowhere else.
+ * newsroom pins its own leads, rumours and facts beside them, and so can
+ * the newsroom's agent, through /api/ingest/notes (its notes carry an
+ * Agent badge; staff edit, delete and draft them like any other). Editors
+ * and administrators only, because a tipster's contact appears on this
+ * page and nowhere else.
  */
 require dirname(__DIR__) . '/app/bootstrap.php';
 require __DIR__ . '/_layout.php';
@@ -15,16 +17,18 @@ $type = (string) ($_GET['type'] ?? '');
 $status = (string) ($_GET['status'] ?? '');
 $type = isset(PP_WB_TYPES[$type]) ? $type : '';
 $status = isset(PP_WB_STATUSES[$status]) ? $status : '';
-$here = static fn (string $t, string $s): string => 'whiteboard.php' . (($q = http_build_query(array_filter(['type' => $t, 'status' => $s]))) !== '' ? "?$q" : '');
+$sort = ($_GET['sort'] ?? '') === 'follow_up' ? 'follow_up' : '';
+$here = static fn (string $t, string $s, string $o = ''): string => 'whiteboard.php'
+    . (($q = http_build_query(array_filter(['type' => $t, 'status' => $s, 'sort' => $o]))) !== '' ? "?$q" : '');
 
 $formError = '';
-$form = ['body' => '', 'source_url' => '', 'note_type' => 'lead', 'status' => 'unverified'];
+$form = ['body' => '', 'source_url' => '', 'note_type' => 'lead', 'status' => 'unverified', 'follow_up_date' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $action = (string) ($_POST['action'] ?? '');
     $id = (int) ($_POST['id'] ?? 0);
-    $back = $here((string) ($_POST['f_type'] ?? ''), (string) ($_POST['f_status'] ?? ''));
+    $back = $here((string) ($_POST['f_type'] ?? ''), (string) ($_POST['f_status'] ?? ''), ($_POST['f_sort'] ?? '') === 'follow_up' ? 'follow_up' : '');
 
     if ($action === 'add') {
         [$newId, $formError] = pp_wb_add($siteId, $user, $_POST);
@@ -70,11 +74,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$notes = pp_wb_notes($siteId, $type, $status);
+$notes = pp_wb_notes($siteId, $type, $status, 200, $sort);
+$today = pp_date('Y-m-d');
 $waiting = pp_wb_waiting($siteId);
 $editId = (int) ($_GET['edit'] ?? 0);
 $chip = ['tip' => 'chip--scheduled', 'lead' => 'chip--published', 'rumour' => 'chip--in_review', 'fact' => 'chip--draft'];
-$keep = '<input type="hidden" name="f_type" value="' . e($type) . '"><input type="hidden" name="f_status" value="' . e($status) . '">';
+$keep = '<input type="hidden" name="f_type" value="' . e($type) . '"><input type="hidden" name="f_status" value="' . e($status) . '">'
+      . '<input type="hidden" name="f_sort" value="' . e($sort) . '">';
 $options = static function (array $choices, string $picked): string {
     $html = '';
     foreach ($choices as $value => $label) {
@@ -118,6 +124,12 @@ flash_show();
         </div>
       </div>
     </div>
+    <div class="formgrid">
+      <div>
+        <label for="wb-follow">Follow up by <span class="help" style="display:inline">optional</span></label>
+        <input id="wb-follow" type="date" name="follow_up_date" value="<?= e($form['follow_up_date']) ?>">
+      </div>
+    </div>
     <p style="margin-top:16px"><button class="btn" type="submit">Pin note</button></p>
   </form>
 </div>
@@ -125,6 +137,7 @@ flash_show();
 <form method="get" class="wb-filters" action="whiteboard.php">
   <select name="type" aria-label="Type"><option value="">All types</option><?= $options(PP_WB_TYPES, $type) ?></select>
   <select name="status" aria-label="Status"><option value="">All statuses</option><?= $options(PP_WB_STATUSES, $status) ?></select>
+  <select name="sort" aria-label="Order"><?= $options(['' => 'Newest first', 'follow_up' => 'Follow-up date, soonest first'], $sort) ?></select>
   <button class="btn btn--ghost btn--small" type="submit">Filter</button>
   <span class="help" style="margin:0"><?= count($notes) ?> note<?= count($notes) === 1 ? '' : 's' ?></span>
 </form>
@@ -133,7 +146,8 @@ flash_show();
   <?php if (!$notes): ?>
   <p><?= $type || $status ? 'No notes match these filters.' : 'The whiteboard is empty. Reader tips and the newsroom\'s notes will gather here.' ?></p>
   <?php endif; ?>
-  <?php foreach ($notes as $n): $nid = (int) $n['id']; $reader = $n['origin'] === 'reader'; ?>
+  <?php foreach ($notes as $n): $nid = (int) $n['id']; $reader = $n['origin'] === 'reader'; $agentNote = $n['origin'] === 'agent';
+      $follow = (string) ($n['follow_up_date'] ?? '') !== '' ? substr((string) $n['follow_up_date'], 0, 10) : ''; ?>
   <div class="newsitem wb-note<?= $n['status'] === 'debunked' ? ' is-used' : '' ?>" id="note-<?= $nid ?>">
     <div class="t">
       <?php if ($editId === $nid): ?>
@@ -151,11 +165,14 @@ flash_show();
             <div><label for="wb-edit-status-<?= $nid ?>">Status</label><select id="wb-edit-status-<?= $nid ?>" name="status"><?= $options(PP_WB_STATUSES, (string) $n['status']) ?></select></div>
           </div>
         </div>
+        <div class="formgrid">
+          <div><label for="wb-edit-follow-<?= $nid ?>">Follow up by</label><input id="wb-edit-follow-<?= $nid ?>" type="date" name="follow_up_date" value="<?= e($follow) ?>"></div>
+        </div>
         <p style="margin-top:12px"><button class="btn btn--small" type="submit">Save</button>
-          <a class="btn btn--ghost btn--small" href="<?= e($here($type, $status)) ?>#note-<?= $nid ?>">Cancel</a></p>
+          <a class="btn btn--ghost btn--small" href="<?= e($here($type, $status, $sort)) ?>#note-<?= $nid ?>">Cancel</a></p>
       </form>
       <?php else: ?>
-      <span class="chip <?= e($chip[$n['note_type']] ?? 'chip--draft') ?>"><?= e(PP_WB_TYPES[$n['note_type']] ?? $n['note_type']) ?></span>
+      <span class="chip <?= e($chip[$n['note_type']] ?? 'chip--draft') ?>"><?= e(PP_WB_TYPES[$n['note_type']] ?? $n['note_type']) ?></span><?php if ($agentNote): ?><span class="chip chip--agent" title="Pinned through the ingest API">Agent</span><?php endif; ?>
       <div class="wb-body"><?= nl2br(e((string) $n['body'])) ?></div>
       <?php if ((string) $n['source_url'] !== ''): ?>
       <a class="wb-link" href="<?= e((string) $n['source_url']) ?>" target="_blank" rel="noopener noreferrer nofollow"><?= e((string) $n['source_url']) ?></a>
@@ -169,7 +186,10 @@ flash_show();
         <span class="wb-private__note">Private: never copied into a draft.</span>
       </div>
       <?php endif; ?>
-      <span class="src"><?= $reader ? 'Sent through the tips page' : 'Pinned by ' . e((string) $n['posted_by']) ?> · <?= e(fmt_date((string) $n['created_at'], 'M j, Y g:i a')) ?></span>
+      <?php if ($follow !== ''): $due = $follow <= $today && !in_array($n['status'], ['confirmed', 'debunked'], true); ?>
+      <span class="wb-follow<?= $due ? ' wb-follow--due' : '' ?>">Follow up by <?= e(fmt_date($follow . ' 12:00:00', 'M j, Y')) ?><?= $due ? ' · due' : '' ?></span>
+      <?php endif; ?>
+      <span class="src"><?= $reader ? 'Sent through the tips page' : ($agentNote ? 'Pinned by the agent ' : 'Pinned by ') . e((string) $n['posted_by']) ?> · <?= e(fmt_date((string) $n['created_at'], 'M j, Y g:i a')) ?></span>
       <?php endif; ?>
     </div>
     <?php if ($editId !== $nid): ?>
@@ -187,7 +207,7 @@ flash_show();
         <button class="btn btn--ghost btn--small" type="submit">Turn into draft</button>
       </form>
       <?php endif; ?>
-      <a class="btn btn--ghost btn--small" href="<?= e($here($type, $status)) ?><?= $type || $status ? '&amp;' : '?' ?>edit=<?= $nid ?>#note-<?= $nid ?>">Edit</a>
+      <a class="btn btn--ghost btn--small" href="<?= e($here($type, $status, $sort)) ?><?= $type || $status || $sort ? '&amp;' : '?' ?>edit=<?= $nid ?>#note-<?= $nid ?>">Edit</a>
       <form method="post" class="inline" onsubmit="return confirm('Delete this note for good?')"><?= csrf_field() ?><?= $keep ?>
         <input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= $nid ?>">
         <button class="btn btn--danger btn--small" type="submit">Delete</button>

@@ -691,6 +691,12 @@ function pp_store_image_bytes(string $bytes, string $baseName): array
  * Emit responsive WebP derivatives (480w and 960w) beside a stored raster
  * upload when PHP GD supports WebP and the source image is wider than the
  * target width. Non-fatal: returns the list of generated filesystem paths.
+ *
+ * The stored file is already clean and keeps only its EXIF orientation.
+ * GD ignores that tag, and a WebP size carries no EXIF, so the pixels are
+ * turned upright first (pp_image_upright()); otherwise a phone photo shows
+ * sideways wherever srcset picks a size. Each size is written through
+ * pp_image_clean(), as every image under /uploads is.
  */
 function pp_generate_image_derivatives(string $filePath, string $mime): array
 {
@@ -708,6 +714,7 @@ function pp_generate_image_derivatives(string $filePath, string $mime): array
     if (!$src) {
         return [];
     }
+    $src = pp_image_upright($src, (int) (pp_image_strip_metadata($raw, $mime)['orientation'] ?? 1));
     $origW = imagesx($src);
     $origH = imagesy($src);
     if ($origW <= 480 || $origH <= 0) {
@@ -733,7 +740,11 @@ function pp_generate_image_derivatives(string $filePath, string $mime): array
         imagefilledrectangle($dst, 0, 0, $targetW, $targetH, $transparent);
         if (imagecopyresampled($dst, $src, 0, 0, 0, 0, $targetW, $targetH, $origW, $origH)) {
             $outPath = $dir . '/' . $stem . '-' . $targetW . 'w.webp';
-            if (@imagewebp($dst, $outPath, 82)) {
+            ob_start();
+            $encoded = @imagewebp($dst, null, 82);
+            $webp = (string) ob_get_clean();
+            [$clean] = $encoded && $webp !== '' ? pp_image_clean($webp, 'image/webp') : [null];
+            if ($clean !== null && file_put_contents($outPath, $clean) !== false) {
                 $created[] = $outPath;
             }
         }
@@ -741,6 +752,34 @@ function pp_generate_image_derivatives(string $filePath, string $mime): array
     }
     imagedestroy($src);
     return $created;
+}
+
+/**
+ * Apply an EXIF orientation (2–8) to GD pixels, so the picture is upright
+ * with no tag to read: 2 and 4 mirror, 3 turns half round, 6 and 8 turn a
+ * quarter (6 clockwise), and 5 and 7 turn a quarter and mirror. GD's
+ * imagerotate() turns counter-clockwise. 1, or anything else, is left alone.
+ */
+function pp_image_upright(GdImage $img, int $orientation): GdImage
+{
+    $turn = static function (GdImage $i, int $degrees): GdImage {
+        $r = imagerotate($i, $degrees, 0);
+        if ($r === false) {
+            return $i;
+        }
+        imagedestroy($i);
+        return $r;
+    };
+    switch ($orientation) {
+        case 2: imageflip($img, IMG_FLIP_HORIZONTAL); break;
+        case 3: $img = $turn($img, 180); break;
+        case 4: imageflip($img, IMG_FLIP_VERTICAL); break;
+        case 5: $img = $turn($img, 90); imageflip($img, IMG_FLIP_VERTICAL); break;
+        case 6: $img = $turn($img, 270); break;
+        case 7: $img = $turn($img, 270); imageflip($img, IMG_FLIP_VERTICAL); break;
+        case 8: $img = $turn($img, 90); break;
+    }
+    return $img;
 }
 
 /**

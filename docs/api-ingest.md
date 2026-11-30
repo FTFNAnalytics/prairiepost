@@ -544,20 +544,137 @@ grant, set at minting: `edit_drafts` (`tools/make-agent.php
 - Rate limit: 120 draft edits per key in any rolling hour, counted apart
   from its updates (`429`; see "Hourly limits" below).
 
+## 9. The newsroom whiteboard: `GET`/`POST /api/ingest/notes`, `PATCH /api/ingest/notes/{id}`
+
+Every paper's newsroom keeps a private board (`/admin/whiteboard.php`)
+of reader tips, leads, rumours and facts, each with a status. Since
+30 Nov 2026 an agent can read its paper's board and pin notes of its
+own. **Separate grant**, `notes_scope`:
+
+- `read` lists the board;
+- `write` lists it, pins notes and edits the notes this key pinned.
+
+Set it when minting (`tools/make-agent.php create … --notes write`, or
+the "Whiteboard" select on the hub key form). An existing key can be
+given it too, without a new token: change "Whiteboard" in the key's row
+on the hub's API keys page, or run `php tools/make-agent.php notes
+--name <key> --scope write`. A key without the grant is refused `403`
+before anything is read.
+
+    # Read the board: newest first, 50 by default, at most 200 per page
+    curl "https://<paper-domain>/api/ingest/notes?status=unverified&limit=50" \
+      -H "Authorization: Bearer $KEY"
+
+    → 200 {"ok":true,"site":"<site-slug>","notes":[
+             {"id":412,"body":"Council moved the harbour vote to Dec 9.",
+              "source_url":"https://city.example/agenda/4411","note_type":"lead",
+              "status":"unverified","origin":"agent","posted_by":"<key-name>",
+              "follow_up_date":"2026-12-09","editable":true,
+              "created_at":"2026-11-30 09:12:04","updated_at":"2026-11-30 09:12:04"},
+             {"id":409,"body":"The pool on Fourth closes at noon all week.",
+              "source_url":"","note_type":"tip","status":"unverified",
+              "origin":"reader","posted_by":null,"follow_up_date":null,
+              "editable":false,"created_at":"…","updated_at":"…"}],
+           "next":"c_409"}
+
+    # Pin a note
+    curl -X POST https://<paper-domain>/api/ingest/notes \
+      -H "Authorization: Bearer $KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "body": "Council moved the harbour vote to Dec 9.",
+        "source_url": "https://city.example/agenda/4411",
+        "note_type": "lead",
+        "status": "unverified",
+        "follow_up_date": "2026-12-09"
+      }'
+
+    → 201 {"ok":true,"id":412,"note":{…the note, as in the list…}}
+    → 409 {"ok":false,"error":"a note with that source_url is already on this board",
+           "id":398,"matched":"source_url"}
+
+    # Change a note this key pinned
+    curl -X PATCH https://<paper-domain>/api/ingest/notes/412 \
+      -H "Authorization: Bearer $KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"status":"confirmed","follow_up_date":null}'
+
+    → 200 {"ok":true,"id":412,"updated":["status","follow_up_date"],"note":{…}}
+    → 403 {"ok":false,"error":"this note is not yours to edit","reason":"…"}
+
+- **One paper per request:** the paper this hostname serves, and the
+  key must hold it. `site` (a query parameter on `GET`, a body field on
+  `POST` and `PATCH`) is optional, and must name that same paper.
+  Anything else is the three-word `403 {"ok":false,"error":"out of
+  scope"}`. Notes have no desk, so a desk-bound key reaches the whole
+  board of a paper it holds.
+- **Filters (list):**
+  - `status`: `unverified`, `checking`, `confirmed`, `debunked`, or
+    `all` (the default);
+  - `note_type`: `tip`, `lead`, `rumour`, `fact`, or `all` (the
+    default);
+  - `q`: text in the note or its `source_url`, at most 200 characters.
+    It is matched as written (`%` and `_` are ordinary characters),
+    ignoring case (on SQLite, for unaccented letters only);
+  - `since`: a date or date-time; notes pinned or changed at or after
+    it, on the network clock that `created_at` and `updated_at` use;
+  - `limit` (1–200) and `cursor`: pass the previous page's `next` until
+    it is absent.
+- **What a note shows:** `origin` is `reader` (the paper's `/tips`
+  form), `staff` (the newsroom) or `agent`. `posted_by` is the pinning
+  key's name on an agent's note, and `null` on every other note: a
+  tipster's name and contact never leave the board, and neither do
+  staff names, user ids or the draft a note became. `editable` says
+  whether this key may `PATCH` the note.
+- **Pins** (grant `write`): `body` is required, at most 4,000
+  characters. `source_url` is optional, an absolute `http://` or
+  `https://` address of at most 1,000 characters. `note_type` defaults
+  to `lead`, `status` to `unverified`, and `follow_up_date` (the day
+  someone should check back, `YYYY-MM-DD`) to none. Any other field is
+  `422`. The note lands with `origin: "agent"` and the key's name as
+  `posted_by`.
+- **Duplicates:** a pin is refused `409`, and nothing is pinned, when a
+  note on this paper's board that is not `debunked` has the same
+  `source_url` or exactly the same text. The answer carries that note's
+  `id` and what matched (`source_url` or `body`). A debunked note
+  blocks nothing, so a story can come back. Two identical pins sent at
+  once pin one note.
+- **Edits** (grant `write`) reach only notes this key pinned. They
+  change `body`, `status` and `follow_up_date` (`null` clears it);
+  `note_type`, `source_url` and any other field are `422`. The
+  newsroom's notes, readers' tips and another key's notes are `403`. A
+  note on another paper, or no note, is `404`. An edit that changes
+  nothing answers `200` with `updated: []` and writes nothing, so a
+  retry is safe.
+- **No delete.** `DELETE` is `405`. The newsroom keeps full edit,
+  delete and turn-into-a-draft on every note, an agent's included; the
+  board marks an agent's notes with an "Agent" badge.
+- **The switch:** a paper's administrators can turn the lane off in
+  Settings ("Agent notes"), and the hub's for the whole network. It is
+  on by default. Off is `403 {"ok":false,"error":"agent notes are
+  switched off on this paper"}`, and nothing is read or written.
+- **Writes:** a pin or an edit writes the note, one audit row naming
+  the key and the fields (never the text), and `last_used_at`. The list
+  writes nothing, not even `last_used_at`.
+- Rate limit: 120 note writes (pins and edits together) per key per
+  paper in any rolling hour (`429`; see "Hourly limits" below).
+
 ## Hourly limits
 
-Each key has three hourly limits, counted over the last 60 minutes, not
-per clock hour. Since 26 Nov 2026:
+Each key has hourly limits, counted over the last 60 minutes, not per
+clock hour. Since 26 Nov 2026 (notes since 30 Nov):
 
 | Lane | Default | Counted from | Set on the server by |
 | --- | --- | --- | --- |
 | filings, `POST /api/ingest` | 200 | the stories the key filed, on every paper | `PP_INGEST_STORY_LIMIT_PER_HOUR`; a paper's `ingest_hourly_limit` setting first |
 | uploads, `POST /api/ingest-media` | 200 | the key's upload audit rows | `PP_INGEST_MEDIA_LIMIT_PER_HOUR` |
 | edits, `POST /api/ingest/update` and `PATCH /api/ingest/drafts/{ref}` | 120 each | the key's audit rows for that lane | `PP_INGEST_EDIT_LIMIT_PER_HOUR` |
+| notes, `POST /api/ingest/notes` and `PATCH /api/ingest/notes/{id}` | 120, per paper | the key's pin and note-edit audit rows on that paper | `PP_INGEST_NOTE_LIMIT_PER_HOUR` |
 
 Over a limit, the answer is `429 {"ok":false,"error":"rate limit: at most
 200 uploads per hour for this token"}`, naming the limit in force. Publish,
-lookup, the story reader and the image queue have no hourly limit.
+lookup, the story reader, the image queue and the board's list have no
+hourly limit.
 
 ## Responses you must handle
 
@@ -566,9 +683,10 @@ lookup, the story reader and the image queue have no hourly limit.
 | 201 | Created (draft). `slug` and `id` identify it in the newsroom. |
 | 200 + `duplicate` | This exact story was already filed; nothing new was created. |
 | 401 | Missing, unknown or revoked key. |
-| 403 | The key is not scoped to that site or desk — or the key is draft-only: on `/api/ingest-publish` the body carries `status: "draft"` and `reason` and the story is untouched; on `/api/ingest-queue` the body carries `reason` and no stories. On `/api/ingest/lookup`, `/api/ingest/update`, `/api/ingest/stories` and `/api/ingest/drafts/{ref}`: the key lacks that endpoint's grant, or the request is out of scope (`"out of scope"`, revealing nothing). |
-| 404 | `/api/ingest/update`, `/api/ingest/drafts/{ref}` and `/api/ingest/stories`: no story with that reference on that paper and desk that this key may see (absent and out-of-reach answer alike). |
-| 409 | `/api/ingest-publish`: the story is not waiting (already published, unflagged, or changed state mid-request) — fetch the queue again. `/api/ingest`: the `source_story_id` was already filed with different content — the stored article is untouched; corrections go through the newsroom. `/api/ingest/update` and `/api/ingest/drafts/{ref}`: the story is not in that lane's status, is carried by another paper, changed mid-request, or no longer matches your `if_version` — the body carries the current `status` (no version: re-read via `/api/ingest/stories`); nothing was written. |
+| 403 | The key is not scoped to that site or desk — or the key is draft-only: on `/api/ingest-publish` the body carries `status: "draft"` and `reason` and the story is untouched; on `/api/ingest-queue` the body carries `reason` and no stories. On `/api/ingest/lookup`, `/api/ingest/update`, `/api/ingest/stories`, `/api/ingest/drafts/{ref}` and `/api/ingest/notes`: the key lacks that endpoint's grant, or the request is out of scope (`"out of scope"`, revealing nothing). `/api/ingest/notes` also answers 403 while the lane is switched off on the paper, and `PATCH /api/ingest/notes/{id}` on a note this key did not pin. |
+| 404 | `/api/ingest/update`, `/api/ingest/drafts/{ref}` and `/api/ingest/stories`: no story with that reference on that paper and desk that this key may see (absent and out-of-reach answer alike). `PATCH /api/ingest/notes/{id}`: no note with that id on this paper. |
+| 405 | The method is not one the endpoint takes. `/api/ingest/notes` takes `GET` and `POST`, and `/api/ingest/notes/{id}` only `PATCH`: agents never delete notes. |
+| 409 | `/api/ingest-publish`: the story is not waiting (already published, unflagged, or changed state mid-request) — fetch the queue again. `/api/ingest`: the `source_story_id` was already filed with different content — the stored article is untouched; corrections go through the newsroom. `/api/ingest/update` and `/api/ingest/drafts/{ref}`: the story is not in that lane's status, is carried by another paper, changed mid-request, or no longer matches your `if_version` — the body carries the current `status` (no version: re-read via `/api/ingest/stories`); nothing was written. `POST /api/ingest/notes`: a live note already has that `source_url` or that text — the body carries its `id` and `matched`; nothing was pinned. |
 | 413 | `/api/ingest-media`: over the upload limit; JSON with `max_bytes`. A non-JSON 413 is nginx's own limit — report it. |
 | 422 | The payload broke a rule; `error` says which. Fix and resend. On the edit lanes this includes a missing `if_version` and any field that is not editable there. |
 | 429 | Hourly rate limit; the error names the limit. Wait and resend. |
@@ -585,7 +703,13 @@ lookup, the story reader and the image queue have no hourly limit.
   block carries `client_max_body_size 10m` (§1). The bare `.php`
   endpoints answer everywhere regardless (`ingest-drafts.php` reads its
   ref from the request path, so it answers only at its route).
-- The eight endpoints share one token check: `pp_ingest_authenticate()`
+- Since the `117c158` roll converted the hand-written blocks
+  (`pp_front_controller()`), a path no block names reaches
+  `router.php`. The notes routes (§9) are the first to rely on that:
+  they live in `router.php` and `.htaccess` only, and need no routes
+  pass. `ingest-note.php` reads its note id from the request path, like
+  `ingest-drafts.php`.
+- The ten endpoints share one token check: `pp_ingest_authenticate()`
   in `app/ingest.php` turns the bearer key into an agent (id, name,
   papers, desks, whether it may publish), and
   `pp_ingest_require_publish()` is the 403 a draft-only key gets. A new
