@@ -287,3 +287,7 @@ footer.adminfoot a{color:inherit}
   background:var(--color-accent-2-100);color:var(--color-accent-2-800);overflow-wrap:anywhere}
 .wb-note .t .wb-private a{font-family:inherit;font-size:inherit;font-weight:600;line-height:inherit;color:inherit;text-decoration:underline}
 .wb-note .wb-private__note{display:block;font-size:12px;font-style:italic}
+/* A note an agent pinned through /api/ingest/notes, and any note's check-back date */
+.chip--agent{background:var(--color-neutral-800);color:var(--color-neutral-100);margin-left:6px}
+.wb-note .wb-follow{display:block;margin-top:6px;font-size:13px;color:var(--color-neutral-800)}
+.wb-note .wb-follow--due{font-weight:600;color:var(--color-accent-2-800)}

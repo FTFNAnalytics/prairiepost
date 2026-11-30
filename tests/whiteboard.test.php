@@ -265,6 +265,38 @@ ok(array_column($log, 'action') === ['whiteboard.add', 'whiteboard.status', 'whi
    'each staff action is audited: ' . implode(', ', array_column($log, 'action')));
 ok(!str_contains(json_encode($log), 'Mayor') && !str_contains(json_encode($log), 'statement'), 'the audit trail names notes, never their words');
 
+/* --- Agent notes and follow-up dates on the board ------------------------------ */
+// An agent's note arrives through /api/ingest/notes (tests/ingest-notes.test.php);
+// here it is the row that lane writes.
+$pdo->prepare('INSERT INTO whiteboard_notes (site_id, body, note_type, status, origin, posted_by, contact, agent_id, follow_up_date, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    ->execute([$A, 'Agent: the council agenda posts the rezoning item', 'lead', 'checking', 'agent', 'hermes-wb', '', 7, '2026-12-01', now(), now()]);
+$agentNote = (int) $pdo->query("SELECT id FROM whiteboard_notes WHERE posted_by = 'hermes-wb'")->fetchColumn();
+[$code] = web($port, 'paper.test', 'POST', '/admin/whiteboard.php',
+    ['csrf' => $csrf, 'action' => 'add', 'body' => 'Call the clerk back about the minutes', 'source_url' => '', 'note_type' => 'lead', 'status' => 'unverified',
+     'follow_up_date' => '2026-12-05'], $edJar);
+$later = $pdo->query("SELECT * FROM whiteboard_notes WHERE body LIKE 'Call the clerk%'")->fetch();
+ok($code === 302 && $later && substr((string) $later['follow_up_date'], 0, 10) === '2026-12-05', "an editor pins a note with a follow-up date (got $code)");
+web($port, 'paper.test', 'POST', '/admin/whiteboard.php',
+    ['csrf' => $csrf, 'action' => 'add', 'body' => 'An impossible date', 'note_type' => 'lead', 'status' => 'unverified', 'follow_up_date' => '2026-02-30'], $edJar);
+ok($count("body = 'An impossible date'") === 0, 'an impossible follow-up date is refused');
+[$code, $page] = web($port, 'paper.test', 'GET', '/admin/whiteboard.php?sort=follow_up', [], $edJar);
+ok($code === 200 && str_contains($page, 'chip--agent') && str_contains($page, 'Pinned by the agent hermes-wb'),
+   "an agent's note carries the Agent badge and the key's name (got $code)");
+ok(str_contains($page, 'Follow up by Dec 1, 2026') && str_contains($page, 'Follow up by Dec 5, 2026'), 'follow-up dates show');
+$p1 = strpos($page, 'council agenda posts the rezoning');
+$p2 = strpos($page, 'Call the clerk back');
+$p3 = strpos($page, 'The bridge on 9th');
+ok($p1 !== false && $p2 !== false && $p3 !== false && $p1 < $p2 && $p2 < $p3, 'sorted by follow-up date: soonest first, notes without one after');
+ok(substr_count($page, 'chip--agent') === 1, 'only the agent\'s note carries the badge');
+[$code] = web($port, 'paper.test', 'POST', '/admin/whiteboard.php',
+    ['csrf' => $csrf, 'action' => 'edit', 'id' => $agentNote, 'body' => 'Agent: the council agenda posts the rezoning item (checked)', 'source_url' => '',
+     'note_type' => 'lead', 'status' => 'confirmed', 'follow_up_date' => ''], $edJar);
+$edited = pp_wb_note($A, $agentNote);
+ok($code === 302 && $edited['status'] === 'confirmed' && $edited['origin'] === 'agent' && (int) $edited['agent_id'] === 7 && $edited['follow_up_date'] === null,
+   "the newsroom edits an agent's note like any other, and it stays the agent's (got $code)");
+[$code] = web($port, 'paper.test', 'POST', '/admin/whiteboard.php', ['csrf' => $csrf, 'action' => 'delete', 'id' => $agentNote], $edJar);
+ok($code === 302 && pp_wb_note($A, $agentNote) === null, "…and deletes it (got $code)");
+
 /* --- The templates ------------------------------------------------------------ */
 
 $mailtos = [];

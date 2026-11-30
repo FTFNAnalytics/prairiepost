@@ -53,6 +53,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         redirect('settings.php');
     }
+    // The whiteboard's agent lane (/api/ingest/notes): on unless switched
+    // off. A paper's switch is its own; the hub's switch is the network's,
+    // stored on site 0, and off there means off on every paper.
+    if (in_array($_POST['action'] ?? '', ['agent_notes_on', 'agent_notes_off'], true)) {
+        $on = $_POST['action'] === 'agent_notes_on';
+        $scope = pp_is_hub() ? 0 : current_site_id();
+        if ((pp_setting_for_site($scope, 'agent_notes_enabled', '1') !== '0') !== $on) {
+            set_setting('agent_notes_enabled', $on ? '1' : '0', $scope);
+            pp_audit($on ? 'agent_notes.on' : 'agent_notes.off', 'settings', pp_is_hub() ? 'the whole network' : (string) setting('site_title'));
+        }
+        flash_set($on
+            ? (pp_is_hub() ? 'Agent notes are on across the network, wherever a paper has not switched them off.' : 'Agent notes are on: a key with the notes grant can read and pin to this whiteboard.')
+            : (pp_is_hub() ? 'Agent notes are off on every paper. The lane answers 403 network-wide.' : 'Agent notes are off for this paper. The lane answers 403 here.'));
+        redirect('settings.php#agent-notes');
+    }
     if (($_POST['action'] ?? '') === 'indexing_off') {
         if (pp_indexing_enabled()) {
             set_setting('indexing_enabled', '0');
@@ -261,6 +276,26 @@ $ixName = (string) setting('site_title');
   </p>
   <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="action" value="new_indexnow_key">
     <button class="btn btn--ghost btn--small" type="submit"><?= $inKey !== '' ? 'Rotate IndexNow key' : 'Generate IndexNow key' ?></button></form>
+</div>
+
+<?php
+$anNetwork = pp_setting_for_site(0, 'agent_notes_enabled', '1') !== '0';
+$anHere = pp_is_hub() ? $anNetwork : pp_setting_for_site(current_site_id(), 'agent_notes_enabled', '1') !== '0';
+?>
+<div class="panel" id="agent-notes">
+  <h2>Agent notes on the whiteboard</h2>
+  <p style="margin:0 0 10px"><span class="chip <?= $anHere ? 'chip--ok' : 'chip--draft' ?>"><?= $anHere ? 'On' : 'Off' ?></span>
+    <?php if (pp_is_hub()): ?>
+    The network-wide switch for <span class="mono">/api/ingest/notes</span>. When it is on, each paper's own switch decides.
+    When it is off, the lane answers 403 on every paper.
+    <?php else: ?>
+    An ingest key holding the notes grant can read this paper's whiteboard and pin notes of its own through
+    <span class="mono">/api/ingest/notes</span>. Its notes carry an Agent badge. It never sees a tipster's name or contact,
+    and it cannot touch the newsroom's notes or readers' tips. Off: the lane answers 403 here.
+    <?php if (!$anNetwork): ?><strong>It is switched off network-wide from the control room</strong>, whatever this switch says.<?php endif; ?>
+    <?php endif; ?></p>
+  <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="action" value="<?= $anHere ? 'agent_notes_off' : 'agent_notes_on' ?>">
+    <button class="btn btn--ghost" type="submit"><?= $anHere ? 'Switch agent notes off' : 'Switch agent notes on' ?></button></form>
 </div>
 
 <form method="post">

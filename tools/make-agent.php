@@ -7,8 +7,9 @@
  *   php tools/make-agent.php create --name hermes-bleuet \
  *       --sites bleuet-blanc [--desks actualites,economie] [--draft-only]
  *       [--lookup own|all] [--update-published] [--read published|all]
- *       [--edit-drafts]
+ *       [--edit-drafts] [--notes read|write]
  *   php tools/make-agent.php list
+ *   php tools/make-agent.php notes --name hermes-bleuet --scope none|read|write
  *   php tools/make-agent.php revoke --name hermes-bleuet
  *   php tools/make-agent.php enable --name hermes-bleuet
  *
@@ -48,6 +49,14 @@
  * editors included. Omitted means no reading: the endpoint refuses the
  * token. Strict like --lookup: any other value mints nothing.
  *
+ * --notes grants the whiteboard lane, /api/ingest/notes
+ * (ingest_agents.notes_scope): 'read' lists the papers' boards, 'write'
+ * lists them, pins notes and edits the notes the token pinned. It never
+ * shows a tipster's name or contact, and never touches the newsroom's
+ * notes or readers' tips. Omitted means none. Unlike every other grant it
+ * can be changed on an existing token, with the `notes` subcommand, so a
+ * token already in an agent's hands needs no re-minting.
+ *
  * --draft-only mints a credential that can file but never publish
  * (ingest_agents.draft_only = 1): the paper's wire_desks exception and
  * the publish_on_image flag are withheld for it server-side, and
@@ -70,8 +79,8 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 
 $cmd = $argv[1] ?? '';
 
-const PP_AGENT_USAGE = 'Usage: php tools/make-agent.php create --name <n> --sites <a,b> [--desks <c,d>] [--draft-only] [--lookup own|all] [--update-published] [--read published|all] [--edit-drafts]'
-    . ' | list | revoke --name <n> | enable --name <n>';
+const PP_AGENT_USAGE = 'Usage: php tools/make-agent.php create --name <n> --sites <a,b> [--desks <c,d>] [--draft-only] [--lookup own|all] [--update-published] [--read published|all] [--edit-drafts] [--notes read|write]'
+    . ' | list | revoke --name <n> | enable --name <n> | notes --name <n> --scope none|read|write';
 
 /** Stop having changed nothing: the reason on stderr, a non-zero exit. */
 function pp_agent_refuse(string $message): never
@@ -87,10 +96,11 @@ function pp_agent_refuse(string $message): never
 // subcommand it was given to is an error too, never a silent no-op. All of
 // this runs before the database is opened, so a refusal writes nothing.
 $allowed = [
-    'create' => ['name', 'sites', 'desks', 'draft-only', 'lookup', 'update-published', 'read', 'edit-drafts'],
+    'create' => ['name', 'sites', 'desks', 'draft-only', 'lookup', 'update-published', 'read', 'edit-drafts', 'notes'],
     'list'   => [],
     'revoke' => ['name'],
     'enable' => ['name'],
+    'notes'  => ['name', 'scope'],
 ];
 // getopt() stops at the first non-option (the subcommand), so parse by hand.
 $opt = [];
@@ -106,10 +116,10 @@ if (isset($allowed[$cmd])) {
         } elseif ($arg === '--edit-drafts') {
             $key = 'edit-drafts';
             $value = true;
-        } elseif (preg_match('/^--(name|sites|desks|lookup|read)=(.*)$/s', $arg, $m)) {
+        } elseif (preg_match('/^--(name|sites|desks|lookup|read|notes|scope)=(.*)$/s', $arg, $m)) {
             $key = $m[1];
             $value = $m[2];
-        } elseif (preg_match('/^--(name|sites|desks|lookup|read)$/', $arg, $m)) {
+        } elseif (preg_match('/^--(name|sites|desks|lookup|read|notes|scope)$/', $arg, $m)) {
             $key = $m[1];
             if (!isset($argv[$i + 1])) {
                 pp_agent_refuse("--{$key} needs a value.");
@@ -198,10 +208,14 @@ switch ($cmd) {
         if (!in_array($read, ['', 'published', 'all'], true)) {
             pp_agent_refuse("--read takes exactly 'published' or 'all' (got '{$read}').");
         }
+        $notes = (string) ($opt['notes'] ?? '');
+        if (!in_array($notes, ['', 'read', 'write'], true)) {
+            pp_agent_refuse("--notes takes exactly 'read' or 'write' (got '{$notes}').");
+        }
         $token = 'hermes_' . bin2hex(random_bytes(28));
-        $pdo->prepare('INSERT INTO ingest_agents (name, token_hash, sites, desks, enabled, draft_only, lookup_scope, update_published, read_scope, edit_drafts, created_at)
-            VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)')
-            ->execute([$name, hash('sha256', $token), implode(',', $sites), implode(',', $desks), $draftOnly, $lookup, $updatePublished, $read, $editDrafts, now()]);
+        $pdo->prepare('INSERT INTO ingest_agents (name, token_hash, sites, desks, enabled, draft_only, lookup_scope, update_published, read_scope, edit_drafts, notes_scope, created_at)
+            VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?)')
+            ->execute([$name, hash('sha256', $token), implode(',', $sites), implode(',', $desks), $draftOnly, $lookup, $updatePublished, $read, $editDrafts, $notes, now()]);
         echo "Agent:  {$name}\n";
         echo 'Sites:  ' . implode(', ', $sites) . "\n";
         echo 'Desks:  ' . ($desks ? implode(', ', $desks) : '(any existing desk)') . "\n";
@@ -215,6 +229,9 @@ switch ($cmd) {
         echo 'Update: ' . ($updatePublished
             ? 'YES — /api/ingest/update may edit the text, cover, tags, sources, SEO description and desk of PUBLISHED stories in its scope'
             : 'no — published stories stay the newsroom\'s') . "\n";
+        echo 'Notes:  ' . ($notes === 'write'
+            ? 'read and pin — /api/ingest/notes lists its papers\' whiteboards, pins notes and edits the notes it pinned'
+            : ($notes === 'read' ? 'read — /api/ingest/notes lists its papers\' whiteboards' : 'none — /api/ingest/notes refuses this token')) . "\n";
         echo 'Drafts: ' . ($editDrafts
             ? 'YES — PATCH /api/ingest/drafts/{ref} may edit the text, cover, tags, sources and SEO description of DRAFTS in its scope (never publishes)'
             : 'no — drafts stay the newsroom\'s') . "\n";
@@ -226,9 +243,9 @@ switch ($cmd) {
         break;
 
     case 'list':
-        foreach ($pdo->query('SELECT name, sites, desks, enabled, draft_only, lookup_scope, update_published, read_scope, edit_drafts, created_at, last_used_at FROM ingest_agents ORDER BY name') as $a) {
+        foreach ($pdo->query('SELECT name, sites, desks, enabled, draft_only, lookup_scope, update_published, read_scope, edit_drafts, notes_scope, created_at, last_used_at FROM ingest_agents ORDER BY name') as $a) {
             printf(
-                "%-24s %-9s %-10s lookup=%-4s update=%-3s drafts=%-3s read=%-9s sites=%s desks=%s created=%s last_used=%s\n",
+                "%-24s %-9s %-10s lookup=%-4s update=%-3s drafts=%-3s read=%-9s notes=%-5s sites=%s desks=%s created=%s last_used=%s\n",
                 $a['name'],
                 $a['enabled'] ? 'active' : 'REVOKED',
                 (int) $a['draft_only'] === 1 ? 'draft-only' : 'standard',
@@ -236,6 +253,7 @@ switch ($cmd) {
                 (int) ($a['update_published'] ?? 0) === 1 ? 'yes' : 'no',
                 (int) ($a['edit_drafts'] ?? 0) === 1 ? 'yes' : 'no',
                 (string) ($a['read_scope'] ?? '') !== '' ? $a['read_scope'] : 'none',
+                (string) ($a['notes_scope'] ?? '') !== '' ? $a['notes_scope'] : 'none',
                 $a['sites'],
                 $a['desks'] !== '' ? $a['desks'] : '(any)',
                 substr((string) $a['created_at'], 0, 10),
@@ -253,6 +271,20 @@ switch ($cmd) {
         echo $cmd === 'enable'
             ? "Agent '{$name}' re-enabled — its existing token works again.\n"
             : "Agent '{$name}' revoked — its token now answers 401, effective immediately.\n";
+        break;
+
+    case 'notes':
+        // The one grant that changes on an existing token (see above).
+        $name = slugify((string) ($opt['name'] ?? ''));
+        $scope = (string) ($opt['scope'] ?? '');
+        if (!in_array($scope, ['none', 'read', 'write'], true)) {
+            pp_agent_refuse("--scope takes exactly 'none', 'read' or 'write' (got '{$scope}').");
+        }
+        $agent = pp_agent_by_name($pdo, $name);
+        $pdo->prepare('UPDATE ingest_agents SET notes_scope = ? WHERE id = ?')
+            ->execute([$scope === 'none' ? '' : $scope, (int) $agent['id']]);
+        echo "Agent '{$name}' whiteboard access: " . ($scope === 'write' ? 'read and pin' : ($scope === 'read' ? 'read only' : 'none'))
+            . " — effective on its next request. Its token is unchanged.\n";
         break;
 
     default:

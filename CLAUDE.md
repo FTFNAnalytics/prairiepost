@@ -267,6 +267,47 @@ holding a capability it should not have.
   - Not rolled: #103 (the search-engine switch) and #108 (icon URLs on
     the hand-written blocks). Their brief is
     `docs/briefs/roll-f07735dd1e3d.md`.
+- **30 Nov, checked from outside: the `f07735dd` roll has run.**
+  `/favicon.ico` answers 200 on Edmonton and Prairie Dispatch, two of the
+  five hand-written blocks only #108 fixes. Its report hasn't reached
+  this file. `/privacy` and `/ads.txt` still 404 on Prairie Dispatch, so
+  nothing after #109 is live, and the schema is presumably still 26.
+- **Merged since, not rolled: #111, #112, #114 and #115 (28 Nov),
+  schema 27 and 28.** Another agent merged them: core audit fixes,
+  Sprint 1 (per-paper placement, paper memberships, slug redirects),
+  Sprint 2 (privacy and standards pages, ads.txt, IndexNow, ad
+  disclosure) and Sprint 3 (a view beacon, PostgreSQL search, WebP
+  derivatives, a parallel watch fetch, the newsletter outbox). Neither
+  this file nor any brief recorded them until the notes lane's roll
+  brief, which carries them. Steps 27 and 28 are in
+  `docs/MIGRATION-COMPAT.md`.
+- **The whiteboard's agent lane — MERGED (30 Nov), not rolled (PLAN.md
+  9.11).** The owner's order: "add an agent lane for the newsroom
+  whiteboard so the Hermes ingest key can read and pin notes". Contract:
+  `docs/api-ingest.md` §9.
+  - `GET /api/ingest/notes` lists the board of the paper the hostname
+    serves. `POST` pins a note, and a live note with the same
+    `source_url` or text answers 409 with its id. `PATCH
+    /api/ingest/notes/{id}` changes the text, status or follow-up date
+    of a note this key pinned, and 403s on any other. No DELETE.
+  - The grant is `ingest_agents.notes_scope` ('' none, `read`, `write`).
+    No existing key has it. It can be set on an existing key without a
+    new token: the "Whiteboard" select in the key's row on the hub's API
+    keys page, or `php tools/make-agent.php notes --name <key> --scope
+    write`.
+  - Off switches: `agent_notes_enabled` on a paper (its Settings) and on
+    site 0 (the hub's). Both default on.
+  - The answers never carry a tipster's name or contact, nor staff
+    names: `posted_by` is returned only on an agent's own notes. Never
+    widen that.
+  - 120 note writes per key per paper an hour
+    (`PP_INGEST_NOTE_LIMIT_PER_HOUR`).
+  - Schema step 29: `notes_scope`, `whiteboard_notes.agent_id` and
+    `whiteboard_notes.follow_up_date`. The board shows the follow-up date,
+    sorts by it, and badges agents' notes.
+  - The routes are in `router.php` and `.htaccess` only. They are the
+    first ingest routes to rely on the hand-written blocks' `router.php`
+    fallback, which the 30 Nov probe confirmed on Prairie Dispatch.
 - **25 Nov, checked from outside: thirteen papers call themselves
   prairiedispatch.ca.** On Bison, Brandon, Burrard, Cariboo, Kitchener,
   London, Mississauga, Portage, Red River, Rideau, Steeltown, Surrey and

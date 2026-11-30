@@ -20,6 +20,16 @@
  * Nothing on a whiteboard is public. Editors and administrators open it;
  * authors don't. A tipster's name and contact never leave the board:
  * turning a tip into a draft copies the tip, not the person.
+ *
+ * An agent can pin too (since 30 Nov 2026). An ingest key holding the
+ * notes grant reads its paper's board and pins notes of its own through
+ * /api/ingest/notes (app/ingest-notes.php). Those notes carry origin
+ * 'agent', the key's name as posted_by and its id as agent_id. The key
+ * may later change their text, status and follow-up date, and nothing
+ * else on the board. The API never returns a tipster's name or contact.
+ *
+ * Any note can carry a follow-up date: the day someone should check back.
+ * The board can sort by it.
  */
 
 const PP_WB_TYPES = ['tip' => 'Reader tip', 'lead' => 'Lead', 'rumour' => 'Rumour', 'fact' => 'Fact'];
@@ -70,10 +80,30 @@ function pp_wb_url(mixed $value): ?string
     return $u;
 }
 
+/**
+ * A follow-up date: '' (none given), the date as YYYY-MM-DD when it is a
+ * real calendar date, or null when it is not.
+ */
+function pp_wb_date(mixed $value): ?string
+{
+    $d = trim(is_string($value) ? $value : '');
+    if ($d === '') {
+        return '';
+    }
+    if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $d, $m) !== 1 || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+        return null;
+    }
+    return $d;
+}
+
 /* --- The board ------------------------------------------------------------ */
 
-/** A site's notes, newest first, optionally filtered by type and status. */
-function pp_wb_notes(int $siteId, string $type = '', string $status = '', int $limit = 200): array
+/**
+ * A site's notes, optionally filtered by type and status: newest first, or
+ * with $sort 'follow_up', soonest follow-up date first and notes without
+ * one after them.
+ */
+function pp_wb_notes(int $siteId, string $type = '', string $status = '', int $limit = 200, string $sort = ''): array
 {
     $sql = 'SELECT * FROM whiteboard_notes WHERE site_id = ?';
     $args = [$siteId];
@@ -85,7 +115,10 @@ function pp_wb_notes(int $siteId, string $type = '', string $status = '', int $l
         $sql .= ' AND status = ?';
         $args[] = $status;
     }
-    $sql .= ' ORDER BY id DESC LIMIT ' . max(1, min($limit, 500));
+    $sql .= $sort === 'follow_up'
+        ? ' ORDER BY CASE WHEN follow_up_date IS NULL THEN 1 ELSE 0 END, follow_up_date, id DESC'
+        : ' ORDER BY id DESC';
+    $sql .= ' LIMIT ' . max(1, min($limit, 500));
     $stmt = db()->prepare($sql);
     $stmt->execute($args);
     return $stmt->fetchAll();
@@ -115,6 +148,7 @@ function pp_wb_fields(array $in): array
 {
     $body = pp_wb_text($in['body'] ?? '');
     $url = pp_wb_url($in['source_url'] ?? '');
+    $follow = pp_wb_date($in['follow_up_date'] ?? '');
     // A missing field takes its default; anything that is not a string is refused.
     $type = $in['note_type'] ?? 'lead';
     $status = $in['status'] ?? 'unverified';
@@ -126,9 +160,11 @@ function pp_wb_fields(array $in): array
         $url === null                        => 'The source link must be a full web address starting with http:// or https://.',
         !isset(PP_WB_TYPES[$type])           => 'Pick a type for the note.',
         !isset(PP_WB_STATUSES[$status])      => 'Pick a status for the note.',
+        $follow === null                     => 'The follow-up date must be a real date.',
         default                              => '',
     };
-    return [['body' => $body, 'source_url' => (string) $url, 'note_type' => $type, 'status' => $status], $error];
+    return [['body' => $body, 'source_url' => (string) $url, 'note_type' => $type, 'status' => $status,
+             'follow_up_date' => $follow !== null && $follow !== '' ? $follow : null], $error];
 }
 
 /** Pin a staff note. Returns [id, error]: id 0 with an error when nothing was written. */
@@ -138,22 +174,22 @@ function pp_wb_add(int $siteId, array $user, array $in): array
     if ($error !== '') {
         return [0, $error];
     }
-    db()->prepare('INSERT INTO whiteboard_notes (site_id, body, source_url, note_type, status, origin, posted_by, contact, user_id, created_at, updated_at)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    db()->prepare('INSERT INTO whiteboard_notes (site_id, body, source_url, note_type, status, origin, posted_by, contact, user_id, follow_up_date, created_at, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
         ->execute([$siteId, $f['body'], $f['source_url'], $f['note_type'], $f['status'], 'staff',
-                   mb_substr((string) ($user['name'] ?? ''), 0, 120), '', (int) ($user['id'] ?? 0) ?: null, now(), now()]);
+                   mb_substr((string) ($user['name'] ?? ''), 0, 120), '', (int) ($user['id'] ?? 0) ?: null, $f['follow_up_date'], now(), now()]);
     return [pp_last_id('whiteboard_notes'), ''];
 }
 
-/** Rewrite a note's text, link, type and status. A reader's name and contact are never editable. */
+/** Rewrite a note's text, link, type, status and follow-up date. A reader's name and contact are never editable. */
 function pp_wb_edit(int $siteId, int $id, array $in): string
 {
     [$f, $error] = pp_wb_fields($in);
     if ($error !== '') {
         return $error;
     }
-    $stmt = db()->prepare('UPDATE whiteboard_notes SET body = ?, source_url = ?, note_type = ?, status = ?, updated_at = ? WHERE id = ? AND site_id = ?');
-    $stmt->execute([$f['body'], $f['source_url'], $f['note_type'], $f['status'], now(), $id, $siteId]);
+    $stmt = db()->prepare('UPDATE whiteboard_notes SET body = ?, source_url = ?, note_type = ?, status = ?, follow_up_date = ?, updated_at = ? WHERE id = ? AND site_id = ?');
+    $stmt->execute([$f['body'], $f['source_url'], $f['note_type'], $f['status'], $f['follow_up_date'], now(), $id, $siteId]);
     return $stmt->rowCount() > 0 ? '' : 'That note is no longer on the board.';
 }
 

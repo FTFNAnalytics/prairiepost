@@ -16,6 +16,11 @@
  * "draft-only" (ingest_agents.draft_only) loses even that exception and
  * the publish_on_image lane: it can file and upload, never publish —
  * the credential an external evidence feed holds (NEWS1).
+ *
+ * The whiteboard grant (notes_scope, /api/ingest/notes) is the one grant
+ * that can also be changed on an existing key, so a key already in an
+ * agent's hands can be given its papers' boards without being re-minted.
+ * The change is audited.
  */
 require dirname(__DIR__) . '/app/bootstrap.php';
 require __DIR__ . '/_layout.php';
@@ -79,17 +84,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!in_array($read, ['', 'published', 'all'], true)) {
             $read = '';
         }
+        // The whiteboard grant is a closed list too: anything else mints none.
+        $notes = (string) ($_POST['notes_scope'] ?? '');
+        if (!in_array($notes, ['', 'read', 'write'], true)) {
+            $notes = '';
+        }
         $token = 'hermes_' . bin2hex(random_bytes(28));
-        db()->prepare('INSERT INTO ingest_agents (name, token_hash, sites, desks, enabled, draft_only, lookup_scope, update_published, read_scope, edit_drafts, created_at)
-            VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)')
-            ->execute([$name, hash('sha256', $token), implode(',', $picked), implode(',', $desks), $draftOnly, $lookup, $updatePublished, $read, $editDrafts, now()]);
+        db()->prepare('INSERT INTO ingest_agents (name, token_hash, sites, desks, enabled, draft_only, lookup_scope, update_published, read_scope, edit_drafts, notes_scope, created_at)
+            VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?)')
+            ->execute([$name, hash('sha256', $token), implode(',', $picked), implode(',', $desks), $draftOnly, $lookup, $updatePublished, $read, $editDrafts, $notes, now()]);
         pp_audit('apikey.created', $name, 'sites: ' . implode(', ', $picked) . ($desks ? ' · desks: ' . implode(', ', $desks) : '')
             . ($draftOnly ? ' · draft-only' : '') . ($lookup !== '' ? ' · lookup: ' . $lookup : '')
             . ($updatePublished ? ' · may update published stories' : '') . ($editDrafts ? ' · may edit drafts' : '')
-            . ($read !== '' ? ' · reads: ' . $read : ''));
+            . ($read !== '' ? ' · reads: ' . $read : '') . ($notes !== '' ? ' · whiteboard: ' . $notes : ''));
         // No redirect on purpose: the raw key exists only in this response.
         $freshToken = $token;
         $freshName = $name;
+    }
+
+    if ($action === 'notes_scope') {
+        $id = (int) ($_POST['id'] ?? 0);
+        $notes = (string) ($_POST['notes_scope'] ?? '');
+        $stmt = db()->prepare('SELECT * FROM ingest_agents WHERE id = ?');
+        $stmt->execute([$id]);
+        if (in_array($notes, ['', 'read', 'write'], true) && ($row = $stmt->fetch())) {
+            $was = (string) ($row['notes_scope'] ?? '');
+            if ($was !== $notes) {
+                db()->prepare('UPDATE ingest_agents SET notes_scope = ? WHERE id = ?')->execute([$notes, $id]);
+                pp_audit('apikey.notes_scope', (string) $row['name'], ($was !== '' ? $was : 'none') . ' → ' . ($notes !== '' ? $notes : 'none'));
+            }
+            flash_set("'{$row['name']}' whiteboard access: " . ($notes === 'write' ? 'read and pin' : ($notes === 'read' ? 'read only' : 'none')) . ', from its next request.');
+        }
+        redirect('api-keys.php');
     }
 
     if ($action === 'revoke' || $action === 'enable') {
@@ -153,6 +179,15 @@ flash_show();
       </label>
     </div>
     <div class="formrow">
+      <label>Whiteboard (<code>/api/ingest/notes</code>)
+        <select name="notes_scope">
+          <option value="">None — the notes endpoints refuse this key (default)</option>
+          <option value="read">Read — list its papers' whiteboards (never a tipster's name or contact)</option>
+          <option value="write">Read and pin — list them, pin notes, and edit the notes this key pinned</option>
+        </select>
+      </label>
+    </div>
+    <div class="formrow">
       <label>Story lookup (<code>POST /api/ingest/lookup</code>, read-only)
         <select name="lookup_scope">
           <option value="">None — the lookup endpoint refuses this key (default)</option>
@@ -177,7 +212,7 @@ flash_show();
   <h2>Existing keys</h2>
   <?php if (!$keys): ?><p class="pagesub">No keys yet.</p><?php else: ?>
   <table class="tbl">
-    <tr><th>Name</th><th>Papers</th><th>Desks</th><th>Publishes</th><th>Lookup</th><th>Reads</th><th>Updates live</th><th>Edits drafts</th><th>Status</th><th>Created</th><th>Last used</th><th></th></tr>
+    <tr><th>Name</th><th>Papers</th><th>Desks</th><th>Publishes</th><th>Lookup</th><th>Reads</th><th>Updates live</th><th>Edits drafts</th><th>Whiteboard</th><th>Status</th><th>Created</th><th>Last used</th><th></th></tr>
     <?php foreach ($keys as $k): ?>
     <tr>
       <td><?= e($k['name']) ?></td>
@@ -188,6 +223,18 @@ flash_show();
       <td><?= e((string) ($k['read_scope'] ?? '') !== '' ? (string) $k['read_scope'] : 'none') ?></td>
       <td><?= (int) ($k['update_published'] ?? 0) === 1 ? '<strong>yes</strong>' : 'no' ?></td>
       <td><?= (int) ($k['edit_drafts'] ?? 0) === 1 ? '<strong>yes</strong>' : 'no' ?></td>
+      <td>
+        <form method="post" class="inline"><?= csrf_field() ?>
+          <input type="hidden" name="id" value="<?= (int) $k['id'] ?>"><input type="hidden" name="action" value="notes_scope">
+          <?php $ns = (string) ($k['notes_scope'] ?? ''); ?>
+          <select name="notes_scope" aria-label="Whiteboard access for <?= e($k['name']) ?>" onchange="this.form.submit()">
+            <option value=""<?= $ns === '' ? ' selected' : '' ?>>none</option>
+            <option value="read"<?= $ns === 'read' ? ' selected' : '' ?>>read</option>
+            <option value="write"<?= $ns === 'write' ? ' selected' : '' ?>>read + pin</option>
+          </select>
+          <noscript><button class="btn btn--ghost btn--small" type="submit">Set</button></noscript>
+        </form>
+      </td>
       <td><?= (int) $k['enabled'] === 1 ? 'active' : '<strong>revoked</strong>' ?></td>
       <td><?= e(substr((string) $k['created_at'], 0, 10)) ?></td>
       <td><?= e($k['last_used_at'] ? substr((string) $k['last_used_at'], 0, 16) : 'never') ?></td>
