@@ -1,4 +1,4 @@
-# Brief — roll the network to 871ccd573b90: the five new papers' code, the shared pages in French, and #121
+# Brief — roll the network to e73f99ec90c9: six new papers' code, the shared pages in French, and #121
 
 **For: the VPS agent** (root SSH; server work only). Written 30 Nov 2026.
 
@@ -6,8 +6,8 @@
 > the end, lists everything a reader or an editor will notice. The one
 > change on a live paper's pages is Le Bleuet Blanc's search,
 > corrections and newsletter pages, which turn French. This roll
-> launches none of the five new papers: each gets its own brief once its
-> domain points at the VPS.
+> launches none of the six new papers: `launch-six-papers.md` does, once each
+> paper's domain points at the VPS.
 
 Production is on `8421a9aee5d6`, schema 29. Its report never reached the
 repository. On 30 Nov, from outside, `GET /api/ingest/notes` answered
@@ -15,7 +15,7 @@ repository. On 30 Nov, from outside, `GET /api/ingest/notes` answered
 Portage, and `/privacy` answered 200. Only that roll does both. A3 checks
 this on the box.
 
-This roll takes the network to `871ccd573b90`. It is **code-only**: no
+This roll takes the network to `e73f99ec90c9`. It is **code-only**: no
 schema step, no cron line, no config key and no nginx edit. The schema
 stays at 29, so the old release remains a real fallback (the upgrader's
 closing text says how). It carries:
@@ -25,6 +25,7 @@ closing text says how). It carries:
 | #121 | `.htaccess` routes for #114's pages (Apache only); Settings stores the About, privacy and standards HTML sanitized; the Search engines panel's privacy note; the IndexNow key file answered by a script of its own, `indexnow-key.php` | yes |
 | #122 | the pages every paper shares (search, corrections, the newsletter and its signup, the bylines on shared lists) in a French paper's language. On the live network that is Le Bleuet Blanc | yes |
 | #110, #113, #116–#119, via #122 | five new papers in launch form: Citadel Courier, The Easterly, Le Memphré, Les Chutes and Borealis Bulletin. Their templates, stylesheets, marks and launch packs | **no**: no block names their hosts, and nothing seeds them |
+| #124 | Terminal City Times on Toronto Telegraph's design, with its six-story launch pack. Its old heritage foundation has been in every release since September, never launched | **no**: the same |
 
 Do not enable indexing. Every front stays `noindex`. Leave every
 `indexing_enabled` as it is.
@@ -32,12 +33,12 @@ Do not enable indexing. Every front stays `noindex`. Leave every
 ## The pin
 
 ```
-871ccd573b900b84b55f9b5034bc5a72813c9032
+e73f99ec90c95814fd5ed76ba04e70c533198420
 ```
 
-It is the merge of #122, made after #121's. The commit after it adds this
-brief and nothing that is served. The release directory prefix is
-`871ccd573b90`.
+It is the merge of #124, which followed #121's and #122's. The commit
+after it adds this brief and nothing that is served. The release
+directory prefix is `e73f99ec90c9`.
 
 The upgrader at this pin, and only this hash:
 
@@ -63,8 +64,8 @@ rule names `.txt`), and `router.php` now hands it to `indexnow-key.php`.
   publish stories, don't use any token stored on the box, and don't
   mint, revoke, re-mint or re-grant a key.
 - **Launch nothing.** No `make-vhost.sh`, no certbot and no
-  `seed-launch.php` for any paper, the five new ones above all. Each
-  gets its own DNS-gated brief.
+  `seed-launch.php` for any paper, the six new ones above all. They
+  launch from `launch-six-papers.md`, after this roll.
 - **No manual database edits.** Don't run `tools/migrate.php --apply`.
   The read-only queries below go through `php -r` with the app's own
   connection, and write nothing.
@@ -84,12 +85,12 @@ rule names `.txt`), and `router.php` now hands it to `indexnow-key.php`.
   failure; the upgrader exiting non-zero or printing `FATAL`; any STOP
   below. On a stop, leave the box as it is, report exactly, and wait.
 
-Work in `/root/roll-871ccd573b90/` (`mkdir -m 700`). Save every output
+Work in `/root/roll-e73f99ec90c9/` (`mkdir -m 700`). Save every output
 you're asked to report there as you go. Define these functions once in
 your shell. The first five are `roll-8421a9aee5d6.md`'s, unchanged;
 `shared` and `unlaunched` are new.
 
-    W=/root/roll-871ccd573b90
+    W=/root/roll-e73f99ec90c9
 
     get() {  # $1: host; the rest: curl's own arguments. Connects to this box, never to DNS.
       local h="$1"; shift
@@ -165,9 +166,9 @@ your shell. The first five are `roll-8421a9aee5d6.md`'s, unchanged;
       done < "$W/before.tsv"
     }
 
-    unlaunched() {  # $1: release root — the five new papers: blocks naming their hosts, and rows the seeder would write
-      printf 'blocks=%s ' "$(grep -lE 'server_name[^;]*(citadelcourier\.ca|easterly\.ca|lememphre\.ca|leschutes\.com|borealisbulletin\.ca)' /etc/nginx/sites-enabled/* 2>/dev/null | wc -l)"
-      (cd "$1" && php -r 'require "app/bootstrap.php"; $n = function (string $sql, array $a): int { $s = db()->prepare($sql); $s->execute($a); return (int) $s->fetchColumn(); }; printf("sites=%d domains=%d\n", $n("SELECT COUNT(*) FROM sites WHERE slug IN (?,?,?,?,?)", ["citadel-courier", "easterly", "memphre", "chutes", "borealis-bulletin"]), $n("SELECT COUNT(*) FROM domains WHERE hostname IN (?,?,?,?,?,?,?,?,?,?)", ["citadelcourier.ca", "www.citadelcourier.ca", "easterly.ca", "www.easterly.ca", "lememphre.ca", "www.lememphre.ca", "leschutes.com", "www.leschutes.com", "borealisbulletin.ca", "www.borealisbulletin.ca"]));')
+    unlaunched() {  # $1: release root — the six new papers: blocks naming their hosts, and rows the seeder would write
+      printf 'blocks=%s ' "$(grep -lE 'server_name[^;]*(citadelcourier\.ca|easterly\.ca|lememphre\.ca|leschutes\.com|borealisbulletin\.ca|terminalcitytimes\.ca)' /etc/nginx/sites-enabled/* 2>/dev/null | wc -l)"
+      (cd "$1" && php -r 'require "app/bootstrap.php"; $n = function (string $sql, array $a): int { $s = db()->prepare($sql); $s->execute($a); return (int) $s->fetchColumn(); }; printf("sites=%d domains=%d\n", $n("SELECT COUNT(*) FROM sites WHERE slug IN (?,?,?,?,?,?)", ["citadel-courier", "easterly", "memphre", "chutes", "borealis-bulletin", "terminal-city-times"]), $n("SELECT COUNT(*) FROM domains WHERE hostname IN (?,?,?,?,?,?,?,?,?,?,?,?)", ["citadelcourier.ca", "www.citadelcourier.ca", "easterly.ca", "www.easterly.ca", "lememphre.ca", "www.lememphre.ca", "leschutes.com", "www.leschutes.com", "borealisbulletin.ca", "www.borealisbulletin.ca", "terminalcitytimes.ca", "www.terminalcitytimes.ca"]));')
     }
 
 ## Step A — Before anything changes (read-only; report before Step B)
@@ -192,10 +193,10 @@ A3. **Releases in service.** For every file in `/etc/nginx/sites-enabled/`:
     characters in the directory name), ask GitHub whether the pin
     descends from it:
 
-        curl -fsSL "https://api.github.com/repos/FTFNAnalytics/prairiepost/compare/<those 12 characters>...871ccd573b900b84b55f9b5034bc5a72813c9032" \
+        curl -fsSL "https://api.github.com/repos/FTFNAnalytics/prairiepost/compare/<those 12 characters>...e73f99ec90c95814fd5ed76ba04e70c533198420" \
           | php -r '$c = json_decode(stream_get_contents(STDIN), true); echo ($c["status"] ?? "?"), " ahead_by=", ($c["ahead_by"] ?? "?"), " behind_by=", ($c["behind_by"] ?? "?"), "\n";'
 
-    Expect `ahead ahead_by=35 behind_by=0` from `8421a9aee5d6`.
+    Expect `ahead ahead_by=37 behind_by=0` from `8421a9aee5d6`.
     `identical`: production is already on this commit, STOP and say so.
     From any other release, STOP: an older one is below schema 29, and
     `roll-8421a9aee5d6.md` carries the checks its migration needs. So
@@ -210,7 +211,7 @@ A4. **No stopped roll.** In each root from A3: if `.pp-roll-baseline`
 A5. **The pin, and the upgrader at the pin.** The pin must be an
     ancestor of (or equal to) the release branch's head:
 
-        PIN=871ccd573b900b84b55f9b5034bc5a72813c9032
+        PIN=e73f99ec90c95814fd5ed76ba04e70c533198420
         HEAD=$(curl -fsSL https://api.github.com/repos/FTFNAnalytics/prairiepost/branches/claude%2Fmaster-dashboard-control-room-nr3mp4 \
           | php -r 'echo json_decode(stream_get_contents(STDIN), true)["commit"]["sha"] ?? "";')
         curl -fsSL "https://api.github.com/repos/FTFNAnalytics/prairiepost/compare/$PIN...$HEAD" \
@@ -287,7 +288,7 @@ A11. **The shared pages, before.** Run `shared "$W/shared-before.tsv"`
     `text/plain`. An empty column means the page printed no kicker and
     heading in the shape `shared` reads: report the domain and carry on.
 
-A12. **The five new papers are not launched.**
+A12. **The six new papers are not launched.**
 
         unlaunched "$REL"
 
@@ -311,7 +312,7 @@ What you should see, in order:
 - The titles and stylesheet sets are captured.
 - `extracted tree … it is the pinned commit`.
 - The preflight passes: `recovery point: <set id> (fresh, ok)`.
-- New directories `/var/www/prairiepost-871ccd573b90-shared` and
+- New directories `/var/www/prairiepost-e73f99ec90c9-shared` and
   `-civismedia` are built.
 - No block edit lines.
 - `stored schema version after the step: 29 (unchanged)`, or, if the
@@ -322,8 +323,9 @@ What you should see, in order:
 - nginx is tested and reloaded.
 - Every domain is verified against the saved baseline: 200, its own
   title, and the same stylesheet set. This was checked before the
-  brief was written: against `8421a9aee5d6`'s code, no front of the 28
-  this repository renders changes at all (the baseline below).
+  brief was written: against `8421a9aee5d6`'s code, no served paper's
+  front changes at all (the baseline below). The one front that changes
+  is Terminal City's, which no block serves.
 - `Done`, then `Old release directories stay on disk. Rollback for any
   release group:` and the `cp <vhost>.bak.<stamp> <vhost>` lines.
   Because the schema didn't move, `8421a9aee5d6` is a real fallback.
@@ -341,7 +343,7 @@ release by itself. Don't repoint anything yourself.
 
 ## After the roll
 
-`$NEW` is the papers' new root, `/var/www/prairiepost-871ccd573b90-shared`,
+`$NEW` is the papers' new root, `/var/www/prairiepost-e73f99ec90c9-shared`,
 and `$HUBNEW` the hub's (`-civismedia`). Take both from the enabled
 blocks after `Done`, as in A3. There is no Step C: nothing needs a cron
 line, a package, a file edit or a key.
@@ -356,7 +358,7 @@ D2. **Schema.** `cd "$NEW" && php tools/migrate.php --status` must show
     `state:   ready (stored version 29, target 29)`.
 
 D3. **Everything points at the new release.** Every enabled prairiepost
-    block's root names `/var/www/prairiepost-871ccd573b90-<label>`. Every
+    block's root names `/var/www/prairiepost-e73f99ec90c9-<label>`. Every
     file in `/etc/cron.d` that names a prairiepost release names the new
     one, and none is left `.paused`.
 
@@ -408,23 +410,26 @@ D9. **The new code is in place,** in both roots:
 
         for r in "$NEW" "$HUBNEW"; do
           printf '%s' "$(basename "$r")"
-          for f in indexnow-key.php front-citadel front-easterly front-memphre front-chutes front-borealis; do
+          for f in indexnow-key.php front-citadel front-easterly front-memphre front-chutes front-borealis front-terminalcity; do
             case "$f" in *.php) p="$r/$f" ;; *) p="$r/app/views/$f.php" ;; esac
             printf ' %s=%s' "${f%.php}" "$(test -f "$p" && echo yes || echo no)"
           done
           printf ' pp_list_date=%s' "$(grep -c 'function pp_list_date' "$r/app/i18n.php")"
-          for s in citadel-courier easterly memphre chutes borealis-bulletin; do
+          printf ' tc-telegraph=%s' "$(grep -c 'class="tc-hero' "$r/app/views/front-terminalcity.php")"
+          for s in citadel-courier easterly memphre chutes borealis-bulletin terminal-city-times; do
             printf ' %s=%s' "$s" "$(test -f "$r/assets/sites/$s/launch.php" && php -r '$p = require $argv[1]; echo count($p["stories"]);' "$r/assets/sites/$s/launch.php" || echo none)"
           done
           printf ' schema=%s\n' "$(grep -oE "PP_SCHEMA_VERSION', [0-9]+" "$r/app/bootstrap.php" | grep -oE '[0-9]+$')"
         done
 
-    Expect, for both roots, every file `yes`, `pp_list_date=1`, the
-    launch packs at `citadel-courier=6 easterly=7 memphre=6 chutes=6
-    borealis-bulletin=6`, and `schema=29`. The packs' counts are what
-    each paper's launch brief will seed; this roll seeds none of them.
+    Expect, for both roots, every file `yes`, `pp_list_date=1`,
+    `tc-telegraph=2` (Terminal City's Telegraph build; its old heritage
+    front reads `0`), the launch packs at `citadel-courier=6 easterly=7
+    memphre=6 chutes=6 borealis-bulletin=6 terminal-city-times=6`, and
+    `schema=29`. The packs' counts are what `launch-six-papers.md` will
+    seed; this roll seeds none of them.
 
-D10. **The five new papers are still not launched.** Run
+D10. **The six new papers are still not launched.** Run
     `unlaunched "$NEW"`. Expect `blocks=0 sites=0 domains=0`, as A12.
 
 ## If something fails
@@ -438,9 +443,9 @@ D10. **The five new papers are still not launched.** Run
 
 ## Out of scope
 
-- Any launch: a vhost, a certificate or a seed for any paper, the five
-  new ones above all. Their launch briefs come once each domain points
-  at the VPS.
+- Any launch: a vhost, a certificate or a seed for any paper, the six
+  new ones above all. `launch-six-papers.md` launches them, after this
+  roll's report.
 - Any edit to `config.php` or `app/config.site.php`, in any release.
 - Minting, revoking, re-minting or re-granting ingest keys, and any use
   of a stored token.
@@ -476,21 +481,23 @@ D10. **The five new papers are still not launched.** Run
   shared lists read "Par La rédaction · 6 h 15", "Hier" or "23 août".
   Its own front, sections and articles are unchanged. Against
   `8421a9aee5d6`, `tools/baseline.sh` rendered all 164 of its pages on
-  28 sites from the pin's tree and found one changed: Le Bleuet Blanc's
-  search page.
+  28 sites from the pin's tree and found three changed: Le Bleuet
+  Blanc's search page, and Terminal City's front and search page, which
+  no block serves until its launch.
 - **The newsroom** (#121): Settings now strips scripts and event
   handlers from the About, privacy and standards HTML when it saves it,
   as the story editor does. While a paper has no privacy text of its
   own, the Search engines panel says its privacy page "shows the
   network's default text, which the owner has not approved".
-- **The five new papers** are in the release and serve nothing. Each
-  launches with its own brief once the owner's domain points at the
-  VPS: `DEPLOY-CITADEL.md`, `-EASTERLY`, `-MEMPHRE`, `-CHUTES` and
-  `-BOREALIS` say what each brief checks.
+- **The six new papers** are in the release and serve nothing.
+  `launch-six-papers.md` launches each once its domain points at the
+  VPS; `DEPLOY-TERMINALCITY.md`, `-CITADEL`, `-EASTERLY`, `-MEMPHRE`,
+  `-CHUTES` and `-BOREALIS` say what it checks for each.
 
 ## How this brief was checked
 
-On 30 Nov, before it was merged, on nginx 1.24.0 and php-fpm 8.3.6 over
+On 30 Nov (re-checked for the `e73f99ec90c9` pin on 1 Dec), on nginx
+1.24.0 and php-fpm 8.3.6 over
 verified TLS (a local CA). The release trees were built from
 `8421a9aee5d6` and from the pin with `git archive`. The database was a
 schema-29 SQLite one, seeded by `8421a9aee5d6`'s own tools with the
@@ -517,15 +524,21 @@ hosts in the same format instead. The upgrader is the file the
     key answered 404;
   - `unlaunched` printed `blocks=0 sites=0 domains=0`, and the schema
     stayed at 29;
-  - D9's command printed every file `yes`, `pp_list_date=1`, the five
-    counts 6, 7, 6, 6 and 6, and `schema=29` for the pin's tree. For
-    `8421a9aee5d6`'s tree it printed `no`, `0` and `none`, so the check
-    tells the two apart.
+  - D9's command printed every file `yes`, `pp_list_date=1`,
+    `tc-telegraph=2`, the six counts 6, 7, 6, 6, 6 and 6, and `schema=29`
+    for the pin's tree. For `8421a9aee5d6`'s tree it printed `no` (but
+    `front-terminalcity=yes`, the heritage file), `pp_list_date=0`,
+    `tc-telegraph=0`, `none` and `terminal-city-times=0`, so the check
+    tells the two apart;
+  - `unlaunched` read `sites=6 domains=12` once the six were seeded on a
+    copy of the database, so it sees a launch.
 
 - **The render baseline,** `tools/baseline.sh 8421a9aee5d6…` from the
-  pin's tree: 164 pages across 28 sites, exit 10, one page changed,
-  `bleuet-blanc_search_q_council.html`. Every other front, section,
-  article, search and corrections page is byte-identical.
+  pin's tree: 164 pages across 28 sites, exit 10, three pages changed:
+  `bleuet-blanc_search_q_council.html`, and Terminal City's
+  `terminal-city-times_.html` and `terminal-city-times_search_q_council.html`
+  (its Telegraph design; no block serves it). Every other front,
+  section, article, search and corrections page is byte-identical.
 
 Outside this harness, on the live network on 30 Nov, the notes lane
 answered `401 missing bearer token`, and `/ads.txt` 404'd from the

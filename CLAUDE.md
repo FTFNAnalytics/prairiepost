@@ -319,7 +319,7 @@ holding a capability it should not have.
     HTML unsanitized, sanitizing only when it rendered. The same PR
     replaced the Search engines panel's "The network has no privacy page
     yet" with a note shown while the paper has no `privacy_body`.
-    Code-only. Merged 30 Nov; it rides `roll-871ccd573b90.md`.
+    Code-only. Merged 30 Nov; it rides `roll-e73f99ec90c9.md`.
 - **The whiteboard's agent lane — MERGED (30 Nov, #120), not rolled
   (PLAN.md 9.11).** The owner's order: "add an agent lane for the newsroom
   whiteboard so the Hermes ingest key can read and pin notes". Contract:
@@ -400,13 +400,21 @@ holding a capability it should not have.
     change to a live paper. `app/lang/fr.php` values are printed as HTML
     on those pages, so a value keeps its key's markup and placeholders;
     `tests/french-pages.test.php` checks both, and every key.
-  - **Merged 30 Nov (`871ccd5`, after #121's merge).** The roll brief is
-    `docs/briefs/roll-871ccd573b90.md`: code-only from `8421a9aee5d6`
-    at schema 29, so the old release stays a fallback. Its D8 checks that
-    Le Bleuet Blanc's shared pages turn French and no other paper's
-    change, and D10 that none of the five is launched. After it, one
-    DNS-gated launch brief per paper whose domain resolves: vhost,
-    certbot, seed.
+  - **Merged 30 Nov (`871ccd5`, after #121's merge); Terminal City
+    followed on 1 Dec (#124, `e73f99e`).** Two VPS briefs, in order:
+    - `docs/briefs/roll-e73f99ec90c9.md`: code-only from `8421a9aee5d6`
+      at schema 29, so the old release stays a fallback. Its D8 checks
+      that Le Bleuet Blanc's shared pages turn French and no other
+      paper's change, D9 that the six papers' launch form is in both
+      roots, and D10 that none of them is launched.
+    - `docs/briefs/launch-six-papers.md`: launch-only, after the roll's
+      report. A9 gates each paper on its own DNS (both names, this box's
+      IPv4 only, no AAAA) and skips the rest, so it can run again as
+      domains arrive. Per paper: a generated block, certbot, the seed,
+      and `papercheck`, whose canonical row STOPs on the flagship's
+      address.
+    - On 1 Dec five of the domains were registered and parked at
+      Hostinger (`2.57.91.91`), and `borealisbulletin.ca` did not exist.
 - **25 Nov, checked from outside: thirteen papers call themselves
   prairiedispatch.ca.** On Bison, Brandon, Burrard, Cariboo, Kitchener,
   London, Mississauga, Portage, Red River, Rideau, Steeltown, Surrey and
