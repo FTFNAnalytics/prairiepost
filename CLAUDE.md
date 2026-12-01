@@ -9,11 +9,13 @@ row in the shared database, a front template in `app/views/`, assets in
 `tools/seed-launch.php`, and a `DEPLOY-<NAME>.md` runbook.
 
 **The release branch is `claude/master-dashboard-control-room-nr3mp4`.**
-It is *not* the repository's default branch — GitHub still defaults to
-`claude/prairie-post-news-site-hiffgl`, which is a dead line (no
-CivisMedia hub, no Sudbury). The release branch is the string hardcoded
-in `tools/vps/upgrade-papers.sh`; that script is the only thing that
-defines what production runs.
+It is now the repository's default branch too: on 1 Dec 2026
+`gh api repos/FTFNAnalytics/prairiepost --jq .default_branch` returned
+it. The old default, `claude/prairie-post-news-site-hiffgl`, is a dead
+line (no CivisMedia hub, no Sudbury). GitHub's setting still decides
+nothing about production: the release branch is the string hardcoded
+in `tools/vps/upgrade-papers.sh`, and that script is the only thing
+that defines what production runs.
 
 **The VPS does not pull.** `upgrade-papers.sh` resolves the release
 branch's head, extracts it to an immutable release directory
@@ -217,9 +219,13 @@ must never be `git pull`ed or rsynced into.
   fails to serve its own masthead afterwards. Prefer it over any
   hand-written deployment sequence, and pass `PP_BRANCH` to pin a deploy
   to a line other than the branch head.
-- **The default branch is not what production runs.** Confirm which
-  branch and commit a release directory was built from — the directory
-  name carries the short SHA — before writing or following a runbook.
+- **Confirm what a release was built from.** GitHub's default branch is
+  the release branch (checked 1 Dec 2026), but its head is not
+  necessarily what production runs: a release directory holds the commit
+  its roll extracted, and merged work waits for the next roll. Confirm
+  which branch and commit a release directory was built from — the
+  directory name carries the short SHA — before writing or following a
+  runbook.
 
 ## The two agents — never conflate them
 
@@ -1230,9 +1236,10 @@ it.
    slugs in one namespace in the same register, and the seeder's failure
    mode is a silent `story exists, skipped`. Scope it per site or have
    the seeder prefix automatically.
-7. **[OPEN — the owner's switch, PLAN.md 0.3.]** **GitHub's default
-   branch is the dead line.** Repoint it to the release branch so the
-   trunk that is visible is the trunk that ships.
+7. **[PAID — PLAN.md 0.3: GitHub's default branch is the release
+   branch, checked on 1 Dec 2026.]** **GitHub's default branch is the
+   dead line.** Repoint it to the release branch so the trunk that is
+   visible is the trunk that ships.
 
 ## Phase 1 security invariants (do not regress)
 
