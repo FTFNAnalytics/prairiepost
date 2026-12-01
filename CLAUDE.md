@@ -350,6 +350,20 @@ holding a capability it should not have.
   - The roll brief is `docs/briefs/roll-8421a9aee5d6.md`. Its Step G
     grants the key the owner names. After it,
     `docs/briefs/hermes-notes-check.md` is the news agent's one read.
+- **Terminal City Times joins the launch (1 Dec).** The owner: "Move it
+  to the Toronto Telegraph design style … Let's get all of these live
+  this morning."
+  - Its templates and `terminalcity.css` are Telegraph's layout, built
+    from Citadel Courier's, in Terminal City's own identity: brick red,
+    ink, cream stock and aged gold; Newsreader and Archivo; the station
+    roundel, still a placeholder. No brand package came.
+  - Six launch notes, like the others'. No `contact_email`.
+  - Its code has been in every release since September, so the launch
+    brief must check that `$REL` carries the Telegraph build
+    (`class="tc-hero` in `front-terminalcity.php`, six stories), not the
+    old empty heritage front.
+  - The domain was parked at Hostinger (`2.57.91.91`) on 1 Dec. The owner
+    is pointing it at the VPS.
 - **The five new papers are in launch form — the launch PR (30 Nov,
   #122), not rolled.** The owner's answers settled every open question
   for Citadel Courier, The Easterly, Le Memphré, Les Chutes and Borealis
@@ -568,10 +582,10 @@ holding a capability it should not have.
   release, no pin; it checks for a stopped or running roll first, and
   adds `client_max_body_size 10m` to the two new blocks because the
   live release's template predates it). `terminal-city-times`
-  (DEPLOY-TERMINALCITY.md) remains
-  foundation-only, awaiting its brand package. Foundations get
-  their six-story inaugural editions at brand-build time, never
-  earlier. The wider slate (Rideau siblings, Atlantic papers)
+  (DEPLOY-TERMINALCITY.md) was foundation-only until 1 Dec, when the
+  owner moved it to Toronto Telegraph's design (see "Terminal City Times
+  joins the launch", above). Foundations get their six-story inaugural
+  editions at brand-build time, never earlier. The wider slate (Rideau siblings, Atlantic papers)
   awaits packages.
 - **Five more foundations, on Toronto Telegraph's design (28 Nov).**
   - The owner's order: "get the foundations ready unbranded, and I'll
