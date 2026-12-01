@@ -16,8 +16,8 @@ shares (corrections, search, the newsletter) French on a French paper.
 schema version 29 since the `8421a9a` roll (checked from outside on
 30 Nov: the notes lane and #114's pages answer). Steeltown Standard and Toronto
 Telegraph are in that count; their launch report hasn't reached the
-repository. One foundation
-paper, `terminal-city-times`, waits for its brand package. Twelve more
+repository. Terminal City Times moved to Toronto Telegraph's design on 1 Dec, with
+its own six-story edition, and launches with the five above. Twelve more
 mastheads are named in `NETWORK-EXPANSION.md`; none is registered or
 built.
 

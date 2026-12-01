@@ -5,8 +5,9 @@
 Telegraph's design: the same layout, type and page furniture, in a
 placeholder slate colour scheme with a monogram roundel for a mark. Each
 has a launch pack with its domains, desks and wire feeds, and no stories.
-Terminal City Times has been a foundation since 22 Sep, in its own
-heritage-broadsheet design. All five packages, The Easterly's, Les
+Terminal City Times was a foundation from 22 Sep, in its own
+heritage-broadsheet design, and on 1 Dec the owner moved it to the
+Telegraph layout too, in its own identity (below). All five packages, The Easterly's, Les
 Chutes', Citadel Courier's, Le Memphré's and Borealis Bulletin's,
 arrived and were applied on 28 Nov (below).
 
@@ -24,7 +25,7 @@ under each paper, as "The owner's answers, 30 Nov".
 | Le Memphré | `memphre`, `memphre` | Sherbrooke and the Eastern Townships (French) | lememphre.ca | Launch form 30 Nov; waits on the domain and the roll |
 | Les Chutes | `chutes`, `chutes` | Eastern Quebec (French) | leschutes.com | Launch form 30 Nov; waits on the domain and the roll |
 | Borealis Bulletin | `borealis-bulletin`, `borealis` | Yukon, NWT and Nunavut, and the Arctic beyond | borealisbulletin.ca | Launch form 30 Nov; waits on the domain and the roll |
-| Terminal City Times | `terminal-city-times`, `terminalcity` | Vancouver | terminalcitytimes.ca | Foundation; domain registered 22 Sep |
+| Terminal City Times | `terminal-city-times`, `terminalcity` | Vancouver | terminalcitytimes.ca | Telegraph design and launch form 1 Dec; waits on the domain's A record and the roll |
 
 None of the five domains was registered on 28 Nov 2026 (RDAP), and
 nothing is held until it is bought. The owner is buying them.
@@ -392,9 +393,27 @@ already self-hosted. What the build changed is listed below.
     included, overlap with The Easterly and all;
   - no reporting line: the footer line and its paragraph are gone.
 
-**Terminal City Times.** The domain is registered. It needs its brand
-package, and one decision: keep its own heritage-broadsheet foundation,
-or move it to the Telegraph layout like the others.
+**Terminal City Times.** The domain was registered on 22 Sep; on 1 Dec
+it was still parked at Hostinger. No brand package came, and on 1 Dec
+the owner chose to launch it on the Telegraph layout like the others
+("Move it to the Toronto Telegraph design style"), in the identity it
+already had:
+- **Colours:** its railway palette, one role each. Brick red `#8C2F1B`
+  is links, buttons, chips and the masthead rule; ink `#262220` is all
+  type and the dark grounds (utility strip, lead panel, subscribe box,
+  footer band); cream stock `#F4EFE4` is the page; aged gold is the
+  accents. Every text pairing passes AA, the lowest being meta text at
+  5.8:1. Brick red is never set on ink (1.9:1).
+- **Type:** Newsreader for titles, the wordmark and body text, Archivo
+  for the interface.
+- **Mark:** the foundation's station roundel, still a placeholder. A
+  package can replace it as an ordinary roll.
+- **Wordmark:** live text, "Terminal City" in brick red and "Times" in
+  ink, as the heritage masthead set it.
+- **Built from** Citadel Courier's sheet, the Telegraph layout with
+  links apart from the dark grounds. `contact_email` is gone from the
+  pack, and the inaugural edition is six launch notes, one per desk
+  (`DEPLOY-TERMINALCITY.md`).
 
 ## From package to launch
 
