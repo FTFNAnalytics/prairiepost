@@ -67,11 +67,12 @@ open questions on 25 Nov (decided, under the policy decisions below).
 and design. Its findings are Phase 10 (proposed, nothing started), and
 its first item is the roll above.
 
-**The platform phases below (0–3):** Phases 2 and 3 are done. Phase 0
-is done except the GitHub default branch, which is the owner's switch.
-Phase 1 is done except converting the 14 hand-written nginx blocks and
-the catch-all server, both of which have moved to Phase 9. Phase 3's
-ingest path has kept growing since it closed:
+**The platform phases below (0–3):** Phases 0, 2 and 3 are done. Phase
+0's last item closed when GitHub's default branch was found to be the
+release branch on 1 Dec 2026 (0.3). Phase 1 is done except converting
+the 14 hand-written nginx blocks and the catch-all server, both of
+which have moved to Phase 9. Phase 3's ingest path has kept growing
+since it closed:
 
 - agent ingest v2: media upload and hub-minted keys (27 Sep);
 - the publish-on-image lane (28 Sep);
@@ -89,7 +90,7 @@ newsroom's working copy of that plan; this file is the repository's.
 
 | Phase | Status, 24 Nov |
 | --- | --- |
-| 0 Safety nets | 0.1, 0.2, 0.4 done. 0.3 waits on the owner. |
+| 0 Safety nets | Done. 0.3 was checked on 1 Dec 2026: GitHub's default branch is the release branch. |
 | 1 Launch machinery | 1.1, 1.4, 1.5 done. 1.2 is done for new blocks; the 14 legacy blocks and 1.3 are now 9.2. |
 | 2 Template registry | Done. 2.3 is in the backlog by owner decision. |
 | 3 Hermes ingest | Done, and extended (above). |
@@ -830,8 +831,13 @@ network's.
 4. **The ops alert email,** in the hub's Settings → Security. Until it
    is set, the five-minute watch can only show problems on the
    dashboard, not email them.
-5. **The GitHub default branch** (0.3): repoint it to
-   `claude/master-dashboard-control-room-nr3mp4`.
+5. **Old branches** (0.3). Decide whether to delete the old default
+   branch, `claude/prairie-post-news-site-hiffgl` (a dead line), and the
+   stale merged feature branches.
+
+Done: **The GitHub default branch** (0.3). It was
+`claude/master-dashboard-control-room-nr3mp4`, the release branch, when
+checked on 1 Dec 2026.
 
 Done: **Pacific Post's DNS** (found and fixed 24 Nov). The bare domain
 carried two stray Hostinger records beside the VPS: an A record that
@@ -887,8 +893,9 @@ and the ingest pipeline before any Hermes agent holds a token.
 
 ## Phase 0 — Safety nets (one session)
 
-> **Status, 24 Nov:** 0.1, 0.2 and 0.4 done; 0.3 is the owner's switch
-> (above). CI runs on every PR to the release branch:
+> **Status, 24 Nov:** 0.1, 0.2 and 0.4 done; 0.3 was the owner's switch,
+> and was done by 1 Dec 2026 (below). CI runs on every PR to the release
+> branch:
 >
 > - lint;
 > - the generated schema check;
@@ -930,8 +937,11 @@ differences against the base branch unless the PR declares it changes
 rendered output.
 
 **0.3 — Repoint the GitHub default branch** to
-`claude/master-dashboard-control-room-nr3mp4`. The trunk that is
-visible must be the trunk that ships. Then delete the stale merged
+`claude/master-dashboard-control-room-nr3mp4`. *Done by 1 Dec 2026:
+`gh api repos/FTFNAnalytics/prairiepost --jq .default_branch` returned
+the release branch that day. Deleting the stale branches is not done,
+and is the owner's decision (Waiting on the owner, 5).* The trunk that
+is visible must be the trunk that ships. Then delete the stale merged
 feature branches.
 
 **0.4 — Stop indexing invented content.** Thirteen mastheads of
