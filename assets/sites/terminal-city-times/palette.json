@@ -1,34 +1,65 @@
 {
   "zone": "America/Vancouver",
-  "weather": {"city": "bc-74", "place": "Vancouver"},
+  "weather": {
+    "city": "bc-74",
+    "place": "Vancouver"
+  },
   "palette": {
-    "ink":     "#262220",
-    "paper":   "#F4EFE4",
+    "ink": "#262220",
+    "paper": "#F4EFE4",
     "surface": "#FBF8F0",
-    "accent":  "#8C2F1B",
-    "gold":    "#B08A3C",
-    "muted":   "#77706A",
-    "line":    "#E3DCCB"
+    "accent": "#8C2F1B",
+    "deep": "#262220",
+    "secondary": "#5E1F12",
+    "gold": "#C29A4A",
+    "muted": "#625B55",
+    "line": "#D6CCB6"
   },
   "desks": {
-    "city-hall":  "#8C2F1B",
+    "city-hall": "#8C2F1B",
     "local-news": "#8C2F1B",
-    "business":   "#8C2F1B",
-    "arts":       "#8C2F1B",
-    "sports":     "#8C2F1B",
-    "opinion":    "#8C2F1B"
+    "business": "#8C2F1B",
+    "arts": "#8C2F1B",
+    "sports": "#8C2F1B",
+    "opinion": "#8C2F1B"
   },
   "chrome": {
     "template": "terminalcity",
-    "nav": ["local-news", "city-hall", "business", "arts", "sports", "opinion"]
+    "nav": [
+      "local-news",
+      "city-hall",
+      "business",
+      "arts",
+      "sports",
+      "opinion"
+    ]
   },
   "admin": {
     "accent": "#8C2F1B",
     "spot": "#B08A3C",
-    "band": ["#FBF8F0", "#262220"],
-    "nav": ["#F4EFE4", "#262220", "#8C2F1B", "#FFFFFF"],
+    "strip": [
+      "#262220",
+      "#E9E2D2"
+    ],
+    "band": [
+      "#F4EFE4",
+      "#262220"
+    ],
+    "nav": [
+      "#8C2F1B",
+      "#F4EFE4"
+    ],
     "mark": "mark.svg",
-    "wordmark": {"font": "'Newsreader', Georgia, serif", "weight": 700, "spacing": "0.04em", "color": "#8C2F1B"},
-    "fonts": {"heading": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif", "body": "'Newsreader', Georgia, serif"}
+    "wordmark": {
+      "font": "'Newsreader', Georgia, serif",
+      "weight": 700,
+      "case": "none",
+      "spacing": "-0.005em",
+      "color": "#8C2F1B"
+    },
+    "fonts": {
+      "heading": "'Newsreader', Georgia, serif",
+      "body": "'Archivo', 'Helvetica Neue', Arial, sans-serif"
+    }
   }
 }
