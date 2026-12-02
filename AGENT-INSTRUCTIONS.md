@@ -59,7 +59,7 @@ To keep every paper's front page and section pages lively and well-stocked:
 
 1. **Rotate across all editorial desks every day.** On a 7-story day across 5–6 editorial desks, aim for at least 1 story on every active editorial desk (e.g., Local/News, Politics/City Hall, Business/Economy, Sports, Culture/Arts, Environment/Society/Regions) before doubling up.
 2. **Don't rely solely on government press releases.** Official releases (provincial ministries, legislatures, city councils, police, courts, transit, parks) are the backbone, but actively mix in:
-   - **Sports:** Recent NHL, QMJHL/WHL/OHL, NLL, CFL, university (U Sports), and regional club game results with verified official box scores/recaps and simple scoreboard covers.
+   - **Sports:** Recent NHL, QMJHL/WHL/OHL, NLL, CFL, university (U Sports), and regional club game results with verified official box scores/recaps and scoreboard covers featuring both teams' logos alongside the scores.
    - **Business & Economy:** Trade deals, port/energy/infrastructure investments, local retail/buy-local campaigns, municipal budgets, labour/workplace shifts, and major employer announcements.
    - **Culture, Arts & Community:** Festivals, concerts, theatre/gallery seasons, public library and municipal cultural consultations, charity drives, and heritage commemorations.
    - **Travel, Outdoors & Seasonal Profiles (especially on slower news days):** Parks/backcountry reservation openings, winter rinks and holiday markets, scenic rail/ferry/trail guides, and regional tourism spotlights backed by official tourism, parks, or municipal sources.
@@ -117,7 +117,7 @@ Call these out explicitly in every post-run report:
 - **Visual check every cover** before uploading to verify no headline, source note, or graphic collides with the logo and all numbers/currency symbols rendered intact.
 - **Match graphic style to the beat:**
   - **Political / budget / council stories:** Clean data-graphics (horizontal bar charts, vote counts, clean editorial typography cards) — avoid illustrated scenes for political reporting.
-  - **Sports game stories:** Simple, readable scoreboard cards showing both teams, final score, and league/status.
+  - **Sports game stories:** Clean, readable scoreboard cards showing **both teams' official logos** alongside team names, final scores, league/status, and the paper's bottom-right logo. Cache verified official SVG/PNG team logos locally for reuse across runs.
   - **General, economy, culture, and travel/outdoor stories:** AI editorial illustrations (16:9, **zero identifiable people**, stamped with the bottom-right logo) or clean branded headline cards.
 - **Credits & fallbacks:** Credit generated art/graphics as `Staff illustration` (French: `Illustration de la rédaction`) with a one-sentence caption and descriptive `image_alt`. Keep a code-drawn branded card fallback ready so runs always complete even if AI image credits run out.
 
