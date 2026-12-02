@@ -118,7 +118,7 @@ Call these out explicitly in every post-run report:
 - **Match graphic style to the beat:**
   - **Political / budget / council stories:** Clean data-graphics (horizontal bar charts, vote counts, clean editorial typography cards) — avoid illustrated scenes for political reporting.
   - **Sports game stories:** Clean, readable scoreboard cards showing **both teams' official logos** alongside team names, final scores, league/status, and the paper's bottom-right logo. Cache verified official SVG/PNG team logos locally for reuse across runs.
-  - **General, economy, culture, and travel/outdoor stories:** AI editorial illustrations (16:9, **zero identifiable people**, stamped with the bottom-right logo) or clean branded headline cards.
+  - **General, economy, culture, and travel/outdoor stories:** Target at least **1 custom branded editorial illustration per paper per day** (16:9, **zero identifiable people**, stamped with the bottom-right logo) on a standout local, culture, community, or seasonal story; use clean branded headline cards for the remaining fast-turnaround stories.
 - **Credits & fallbacks:** Credit generated art/graphics as `Staff illustration` (French: `Illustration de la rédaction`) with a one-sentence caption and descriptive `image_alt`. Keep a code-drawn branded card fallback ready so runs always complete even if AI image credits run out.
 
 ---
