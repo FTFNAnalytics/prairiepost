@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regina Record — Brand Package &amp; Website Preview</title>
+<style>
+:root {
+  --rr-slate:   #1A2B3C;
+  --rr-deep:    #101D2A;
+  --rr-crimson: #8C2332;
+  --rr-stone:   #C8B898;
+  --rr-teal:    #236B73;
+  --rr-paper:   #FAF8F4;
+  --rr-wash:    #EFECE4;
+  --rr-ink:     #161A1E;
+  --rr-muted:   #525D68;
+  --rr-line:    #D5D2C8;
+  --font-display:'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-serif:  'Newsreader', Georgia, serif;
+  --font-mono:   'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--rr-paper); color: var(--rr-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; }
+a { color: var(--rr-slate); text-decoration: none; cursor: pointer; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+.switcher {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--rr-deep); color: #D4C7AE;
+  border-bottom: 2px solid var(--rr-crimson);
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em;
+}
+.switcher .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; padding-bottom: 8px; gap: 12px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 8px; }
+.tab-btn {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+  padding: 6px 14px; border: 1px solid #3C546B; border-radius: 2px; background: transparent; color: #EFECE4; cursor: pointer;
+}
+.tab-btn.active, .tab-btn:hover { background: var(--rr-crimson); color: #FFFFFF; border-color: var(--rr-crimson); }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.cover {
+  position: relative; background: linear-gradient(135deg, var(--rr-deep) 0%, var(--rr-slate) 58%, #21404D 100%);
+  color: #FFFFFF; overflow: hidden; border-bottom: 4px solid var(--rr-crimson);
+}
+.cover-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.cover-scrim { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(16,29,42,.96) 28%, rgba(26,43,60,.82) 60%, rgba(35,107,115,.32) 100%); }
+.cover .wrap { position: relative; z-index: 2; padding-top: 52px; padding-bottom: 54px; }
+.kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .16em; color: var(--rr-stone); text-transform: uppercase; margin-bottom: 16px; }
+.lockup { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.lockup svg { width: 96px; height: 96px; flex: 0 0 auto; }
+.lockup h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 5vw, 58px); line-height: .95; letter-spacing: .02em; text-transform: uppercase; }
+.lockup h1 span { display: block; color: var(--rr-stone); }
+.rule { width: min(520px, 100%); height: 4px; background: #FFFFFF; margin: 22px 0 16px; position: relative; }
+.rule::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--rr-stone); }
+.cover p { max-width: 64ch; font-family: var(--font-serif); font-size: 18px; color: #E2DFD6; margin: 0 0 20px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { font-family: var(--font-mono); font-size: 11px; padding: 5px 11px; border: 1px solid rgba(200,184,152,.38); background: rgba(255,255,255,.07); color: #EFECE4; border-radius: 2px; }
+
+section { padding: 48px 0 8px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--rr-slate); margin-bottom: 20px; position: relative; }
+.sec-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: var(--rr-crimson); }
+.sec-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--rr-crimson); }
+.sec-head h2 { margin: 0; font-family: var(--font-sans); font-weight: 800; font-size: 25px; color: var(--rr-slate); }
+.intro { max-width: 72ch; color: var(--rr-muted); margin: 0 0 22px; }
+
+.logo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.logo-card { border: 1px solid var(--rr-line); background: #FFFFFF; display: flex; flex-direction: column; }
+.logo-stage { min-height: 200px; padding: 26px 22px; display: flex; align-items: center; justify-content: center; }
+.logo-stage.bg-slate { background: var(--rr-slate); }
+.logo-stage.bg-wash { background: var(--rr-wash); }
+.logo-foot { padding: 12px 16px; border-top: 1px solid var(--rr-line); background: #FAF9F6; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.logo-foot strong { display: block; font-size: 14px; color: var(--rr-ink); }
+.logo-foot span { font-family: var(--font-mono); font-size: 11px; color: var(--rr-muted); }
+.act-btn { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--rr-line); background: #FFFFFF; color: var(--rr-slate); cursor: pointer; }
+.act-btn:hover { background: var(--rr-crimson); color: #FFFFFF; border-color: var(--rr-crimson); }
+
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 15px; }
+.swatch { border: 1px solid var(--rr-line); background: #FFFFFF; cursor: pointer; }
+.swatch:hover { border-color: var(--rr-crimson); }
+.swatch-chip { height: 96px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.swatch-badge { align-self: flex-start; font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 2px 6px; background: rgba(255,255,255,.92); color: var(--rr-ink); }
+.swatch-body { padding: 11px 13px 13px; }
+.swatch-body h3 { margin: 0; font-size: 15px; color: var(--rr-ink); display: flex; justify-content: space-between; }
+.swatch-body h3 code { font-family: var(--font-mono); font-size: 12px; color: var(--rr-crimson); }
+.swatch-body p { margin: 5px 0 0; font-size: 13px; color: var(--rr-muted); line-height: 1.42; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.photo-card { border: 1px solid var(--rr-line); background: #FFFFFF; }
+.photo-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.photo-card .cap { padding: 12px 14px; font-size: 13.5px; color: var(--rr-muted); }
+.photo-card .cap strong { display: block; color: var(--rr-ink); margin-bottom: 3px; }
+
+/* ---- Live Website Preview ---- */
+.site-util { background: var(--rr-slate); color: #D4C7AE; border-bottom: 2px solid var(--rr-crimson); font-family: var(--font-mono); font-size: 11.5px; }
+.site-util .wrap { display: flex; justify-content: space-between; padding-top: 6px; padding-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+.site-head { background: #FFFFFF; border-bottom: 4px solid var(--rr-slate); }
+.site-head::after { content: ""; display: block; height: 2px; background: var(--rr-stone); }
+.site-head .wrap { display: flex; align-items: center; gap: 16px; padding-top: 13px; padding-bottom: 13px; flex-wrap: wrap; }
+.site-brand { display: flex; align-items: center; gap: 12px; }
+.site-brand svg { width: 56px; height: 56px; }
+.site-brand .name { font-family: var(--font-display); font-weight: 800; font-size: 27px; letter-spacing: .04em; color: var(--rr-slate); text-transform: uppercase; line-height: 1; }
+.site-brand .tag { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .18em; color: var(--rr-crimson); text-transform: uppercase; margin-top: 4px; }
+.site-nav { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-weight: 600; font-size: 14px; }
+.site-nav a { color: var(--rr-ink); padding: 4px 0; border-bottom: 3px solid transparent; }
+.site-nav a.active { color: var(--rr-slate); border-bottom-color: var(--rr-crimson); }
+.rr-btn { display: inline-block; align-self: flex-start; background: var(--rr-crimson); color: #FFFFFF !important; font-weight: 700; font-size: 13.5px; padding: 9px 18px; border-radius: 3px; border: 0; cursor: pointer; }
+
+.site-hero { position: relative; background: linear-gradient(135deg, var(--rr-deep), var(--rr-slate), #21404D); color: #FFFFFF; overflow: hidden; }
+.site-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.site-hero .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,43,60,.96) 26%, rgba(26,43,60,.82) 56%, rgba(35,107,115,.22) 100%); }
+.site-hero .pad { position: relative; z-index: 2; padding: 54px 22px 58px; max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.site-hero .pad > * { max-width: 640px; }
+.site-hero h1 { margin: 0; font-family: var(--font-sans); font-weight: 800; font-size: clamp(28px, 4vw, 42px); line-height: 1.08; }
+
+.home-grid { display: grid; grid-template-columns: 1fr 310px; gap: 30px; padding: 28px 0 48px; align-items: start; }
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: #FFFFFF; border: 1px solid var(--rr-line); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; }
+.card.noart .txt { border-top: 4px solid var(--rr-crimson); }
+.card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.card .txt { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; background: var(--rr-slate); color: #FFFFFF; padding: 3px 7px; border-radius: 2px; }
+.chip.crimson { background: var(--rr-crimson); }
+.chip.teal { background: var(--rr-teal); }
+.card h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--rr-ink); }
+.card p { margin: 0; font-size: 13.5px; color: var(--rr-muted); }
+
+.rail { display: flex; flex-direction: column; gap: 18px; }
+.rbox { background: #FFFFFF; border: 1px solid var(--rr-line); border-radius: 3px; padding: 16px; }
+.rbox.wx { background: var(--rr-wash); border-top: 3px solid var(--rr-teal); }
+.rbox h3 { margin: 0 0 10px; font-size: 17px; font-weight: 800; color: var(--rr-slate); border-bottom: 1px solid var(--rr-line); padding-bottom: 6px; display: flex; justify-content: space-between; }
+.rbox h3 span { font-family: var(--font-mono); font-size: 10.5px; color: var(--rr-crimson); }
+.wx-temp { font-family: var(--font-mono); font-size: 34px; font-weight: 600; color: var(--rr-slate); }
+.rbox.sub { background: var(--rr-slate); color: #FFFFFF; border-top: 4px solid var(--rr-crimson); }
+.rbox.sub h3 { color: #FFFFFF; border-bottom-color: rgba(255,255,255,.2); }
+
+.toast { position: fixed; bottom: 18px; right: 18px; z-index: 90; background: var(--rr-slate); color: #FFFFFF; border-left: 4px solid var(--rr-crimson); padding: 10px 15px; font-family: var(--font-mono); font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+
+@media (max-width: 900px) {
+  .logo-grid, .photo-grid, .home-grid, .cards-3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="switcher">
+  <div class="wrap">
+    <span>REGINA RECORD &middot; CAPITAL CITY PAPER (UNDER LIVING SKIES LEDGER)</span>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('brand', this)">Brand Package &amp; Logos</button>
+      <button class="tab-btn" onclick="switchTab('site', this)">Live Website Preview</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 1: BRAND PACKAGE -->
+<div id="tab-brand" class="panel active">
+  <header class="cover">
+    <img class="cover-bg" src="./rr_wascana_legislature_1796330561069.jpg" alt="" onerror="this.style.display='none'">
+    <div class="cover-scrim"></div>
+    <div class="wrap">
+      <div class="kicker">REGINA, SASKATCHEWAN &middot; QUEEN CITY BRAND PACKAGE v1.0</div>
+      <div class="lockup">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="53" fill="none" stroke="#C8B898" stroke-width="6"/><circle cx="60" cy="60" r="45.5" fill="none" stroke="#B83B4C" stroke-width="1.75"/><rect x="58.5" y="19" width="3" height="7" fill="#C8B898"/><rect x="55" y="26" width="10" height="5" fill="#FFFFFF"/><path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#5DB6BE"/><line x1="60" y1="30" x2="60" y2="48" stroke="#1A2B3C" stroke-width="1.25"/><rect x="42" y="48" width="36" height="10" fill="#FFFFFF"/><rect x="46.5" y="50.5" width="3.5" height="5" fill="#1A2B3C"/><rect x="53.5" y="50.5" width="3.5" height="5" fill="#1A2B3C"/><rect x="63" y="50.5" width="3.5" height="5" fill="#1A2B3C"/><rect x="70" y="50.5" width="3.5" height="5" fill="#1A2B3C"/><polygon points="36,63 60,56 84,63" fill="#C8B898"/><rect x="26" y="63" width="68" height="15" fill="#FFFFFF"/><rect x="33" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="43" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="53" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="63.5" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="73.5" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="83.5" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="22" y="81.5" width="76" height="3.5" fill="#5DB6BE"/><rect x="31" y="88" width="58" height="3" fill="#C8B898"/><rect x="42" y="94" width="36" height="2.5" fill="#5DB6BE"/></svg>
+        <h1>REGINA<span>RECORD</span></h1>
+      </div>
+      <div class="rule"></div>
+      <p><strong>The Queen City. On the record.</strong> An independent civic daily built for Regina — grounded in Wascana Slate, Queen City Crimson, Tyndall Stone limestone, and Wascana Teal dome patina, anchored by the Wascana Dome &amp; Civic Seal.</p>
+      <div class="pills">
+        <span class="pill">SLUG: regina-record</span>
+        <span class="pill">DOMAINS: reginarecord.ca / .com</span>
+        <span class="pill">ECCC WEATHER: sk-32 Regina</span>
+        <span class="pill">NEWSLETTER: The Wascana Morning</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-bottom:56px">
+    <section>
+      <div class="sec-head"><span class="sec-num">01</span><h2>Logo Suite &amp; Wascana Dome Civic Seal</h2></div>
+      <p class="intro">A circular Queen City civic seal framing the Saskatchewan Legislative Building's iconic copper-patina dome and classical columns reflected across Wascana Lake. Pairs with a bold Playfair Display uppercase nameplate and crisp Inter/Newsreader editorial typography.</p>
+      <div class="logo-grid">
+        <div class="logo-card">
+          <div class="logo-stage">
+            <svg id="rr-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 128" width="440" height="104"><g transform="translate(4,10) scale(0.9)"><circle cx="60" cy="60" r="53" fill="none" stroke="#8C2332" stroke-width="6"/><circle cx="60" cy="60" r="45.5" fill="none" stroke="#C8B898" stroke-width="1.75"/><rect x="58.5" y="19" width="3" height="7" fill="#8C2332"/><rect x="55" y="26" width="10" height="5" fill="#1A2B3C"/><path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#236B73"/><line x1="60" y1="30" x2="60" y2="48" stroke="#FAF8F4" stroke-width="1.25"/><rect x="42" y="48" width="36" height="10" fill="#1A2B3C"/><rect x="46.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="53.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="63" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="70" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><polygon points="36,63 60,56 84,63" fill="#8C2332"/><rect x="26" y="63" width="68" height="15" fill="#1A2B3C"/><rect x="33" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="43" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="53" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="63.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="73.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="83.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="22" y="81.5" width="76" height="3.5" fill="#236B73"/><rect x="31" y="88" width="58" height="3" fill="#C8B898"/><rect x="42" y="94" width="36" height="2.5" fill="#236B73"/></g><text x="128" y="66" font-family="'Playfair Display', Georgia, serif" font-size="45" font-weight="800" letter-spacing="1.6" fill="#1A2B3C">REGINA RECORD</text><rect x="128" y="78" width="398" height="3.5" fill="#1A2B3C"/><rect x="128" y="84" width="398" height="2" fill="#8C2332"/><text x="129" y="106" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#525D68">THE QUEEN CITY &middot; ON THE RECORD</text></svg>
+          </div>
+          <div class="logo-foot">
+            <div><strong>Primary Horizontal Lockup</strong><span>logo-primary.svg</span></div>
+            <div><button class="act-btn" onclick="copySvg('rr-primary')">Copy SVG</button> <button class="act-btn" onclick="dlSvg('rr-primary','regina-record-logo-primary.svg')">Download</button></div>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-slate">
+            <svg id="rr-rev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 176" width="440" height="133"><rect width="580" height="176" fill="#1A2B3C"/><rect x="0" y="0" width="580" height="5" fill="#8C2332"/><g transform="translate(26,34) scale(0.9)"><circle cx="60" cy="60" r="53" fill="none" stroke="#C8B898" stroke-width="6"/><circle cx="60" cy="60" r="45.5" fill="none" stroke="#B83B4C" stroke-width="1.75"/><rect x="58.5" y="19" width="3" height="7" fill="#C8B898"/><rect x="55" y="26" width="10" height="5" fill="#FFFFFF"/><path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#5DB6BE"/><line x1="60" y1="30" x2="60" y2="48" stroke="#1A2B3C" stroke-width="1.25"/><rect x="42" y="48" width="36" height="10" fill="#FFFFFF"/><rect x="46.5" y="50.5" width="3.5" height="5" fill="#1A2B3C"/><rect x="53.5" y="50.5" width="3.5" height="5" fill="#1A2B3C"/><rect x="63" y="50.5" width="3.5" height="5" fill="#1A2B3C"/><rect x="70" y="50.5" width="3.5" height="5" fill="#1A2B3C"/><polygon points="36,63 60,56 84,63" fill="#C8B898"/><rect x="26" y="63" width="68" height="15" fill="#FFFFFF"/><rect x="33" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="43" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="53" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="63.5" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="73.5" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="83.5" y="66" width="3.5" height="12" fill="#1A2B3C"/><rect x="22" y="81.5" width="76" height="3.5" fill="#5DB6BE"/><rect x="31" y="88" width="58" height="3" fill="#C8B898"/><rect x="42" y="94" width="36" height="2.5" fill="#5DB6BE"/></g><text x="150" y="90" font-family="'Playfair Display', Georgia, serif" font-size="45" font-weight="800" letter-spacing="1.6" fill="#FFFFFF">REGINA RECORD</text><rect x="150" y="102" width="398" height="3.5" fill="#FFFFFF"/><rect x="150" y="108" width="398" height="2" fill="#C8B898"/><text x="151" y="130" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#D4C7AE">THE QUEEN CITY &middot; ON THE RECORD</text></svg>
+          </div>
+          <div class="logo-foot">
+            <div><strong>Reversed Lockup</strong><span>logo-reversed.svg</span></div>
+            <div><button class="act-btn" onclick="copySvg('rr-rev')">Copy SVG</button> <button class="act-btn" onclick="dlSvg('rr-rev','regina-record-logo-reversed.svg')">Download</button></div>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage">
+            <svg id="rr-stack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 264" width="230" height="190"><g transform="translate(106,10) scale(0.9)"><circle cx="60" cy="60" r="53" fill="none" stroke="#8C2332" stroke-width="6"/><circle cx="60" cy="60" r="45.5" fill="none" stroke="#C8B898" stroke-width="1.75"/><rect x="58.5" y="19" width="3" height="7" fill="#8C2332"/><rect x="55" y="26" width="10" height="5" fill="#1A2B3C"/><path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#236B73"/><line x1="60" y1="30" x2="60" y2="48" stroke="#FAF8F4" stroke-width="1.25"/><rect x="42" y="48" width="36" height="10" fill="#1A2B3C"/><rect x="46.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="53.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="63" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="70" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><polygon points="36,63 60,56 84,63" fill="#8C2332"/><rect x="26" y="63" width="68" height="15" fill="#1A2B3C"/><rect x="33" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="43" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="53" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="63.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="73.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="83.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="22" y="81.5" width="76" height="3.5" fill="#236B73"/><rect x="31" y="88" width="58" height="3" fill="#C8B898"/><rect x="42" y="94" width="36" height="2.5" fill="#236B73"/></g><rect x="34" y="132" width="252" height="3.5" fill="#1A2B3C"/><rect x="34" y="138" width="252" height="2" fill="#8C2332"/><text x="160" y="182" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="40" font-weight="800" letter-spacing="2.8" fill="#1A2B3C">REGINA</text><text x="160" y="218" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="9.5" fill="#8C2332">RECORD</text><text x="160" y="244" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="2" fill="#525D68">THE QUEEN CITY &middot; SASKATCHEWAN</text></svg>
+          </div>
+          <div class="logo-foot">
+            <div><strong>Stacked Lockup</strong><span>logo-stacked.svg</span></div>
+            <div><button class="act-btn" onclick="copySvg('rr-stack')">Copy SVG</button> <button class="act-btn" onclick="dlSvg('rr-stack','regina-record-logo-stacked.svg')">Download</button></div>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-wash" style="gap:24px;flex-wrap:wrap">
+            <svg id="rr-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="110" height="110"><circle cx="60" cy="60" r="53" fill="none" stroke="#8C2332" stroke-width="6"/><circle cx="60" cy="60" r="45.5" fill="none" stroke="#C8B898" stroke-width="1.75"/><rect x="58.5" y="19" width="3" height="7" fill="#8C2332"/><rect x="55" y="26" width="10" height="5" fill="#1A2B3C"/><path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#236B73"/><line x1="60" y1="30" x2="60" y2="48" stroke="#FAF8F4" stroke-width="1.25"/><rect x="42" y="48" width="36" height="10" fill="#1A2B3C"/><rect x="46.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="53.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="63" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="70" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><polygon points="36,63 60,56 84,63" fill="#8C2332"/><rect x="26" y="63" width="68" height="15" fill="#1A2B3C"/><rect x="33" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="43" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="53" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="63.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="73.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="83.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="22" y="81.5" width="76" height="3.5" fill="#236B73"/><rect x="31" y="88" width="58" height="3" fill="#C8B898"/><rect x="42" y="94" width="36" height="2.5" fill="#236B73"/></svg>
+            <svg id="rr-fav" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="84" height="84"><rect width="64" height="64" fill="#1A2B3C"/><circle cx="32" cy="32" r="27" fill="none" stroke="#C8B898" stroke-width="3"/><rect x="31" y="10" width="2" height="4" fill="#C8B898"/><path d="M 22,26 C 22,17 26,14 32,14 C 38,14 42,17 42,26 Z" fill="#5DB6BE"/><rect x="20" y="26" width="24" height="5" fill="#FFFFFF"/><polygon points="16,34 32,29 48,34" fill="#B83B4C"/><rect x="14" y="34" width="36" height="8" fill="#FFFFFF"/><rect x="13" y="45" width="38" height="3" fill="#5DB6BE"/><rect x="20" y="50" width="24" height="2.5" fill="#C8B898"/></svg>
+          </div>
+          <div class="logo-foot">
+            <div><strong>Civic Seal &amp; Micro Favicon</strong><span>mark.svg &middot; favicon.svg</span></div>
+            <div><button class="act-btn" onclick="dlSvg('rr-mark','regina-record-mark.svg')">Mark</button> <button class="act-btn" onclick="dlSvg('rr-fav','regina-record-favicon.svg')">Favicon</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">02</span><h2>Queen City Colour System</h2></div>
+      <div class="swatch-grid">
+        <div class="swatch" onclick="copyHex('#1A2B3C')"><div class="swatch-chip" style="background:#1A2B3C;color:#FFF"><span class="swatch-badge">AAA 14.3:1 vs White</span></div><div class="swatch-body"><h3>Wascana Slate <code>#1A2B3C</code></h3><p>Primary civic dark ink, masthead, utility strip, dark hero, footer, admin accent.</p></div></div>
+        <div class="swatch" onclick="copyHex('#8C2332')"><div class="swatch-chip" style="background:#8C2332;color:#FFF"><span class="swatch-badge">AAA 7.9:1 vs White</span></div><div class="swatch-body"><h3>Queen City Crimson <code>#8C2332</code></h3><p>Historic brick &amp; crown heritage — active underlines, CTAs, Politics &amp; Opinion, admin spot.</p></div></div>
+        <div class="swatch" onclick="copyHex('#C8B898')"><div class="swatch-chip" style="background:#C8B898;color:#161A1E"><span class="swatch-badge">Rule / Dark Accent</span></div><div class="swatch-body"><h3>Tyndall Stone <code>#C8B898</code></h3><p>Legislature limestone — section rules, seal rings, dark-surface kickers.</p></div></div>
+        <div class="swatch" onclick="copyHex('#236B73')"><div class="swatch-chip" style="background:#236B73;color:#FFF"><span class="swatch-badge">AA 5.9:1 vs White</span></div><div class="swatch-body"><h3>Wascana Teal <code>#236B73</code></h3><p>Copper-patina dome &amp; Wascana Lake — Sports desk, weather bar, civic charts.</p></div></div>
+        <div class="swatch" onclick="copyHex('#FAF8F4')"><div class="swatch-chip" style="background:#FAF8F4;border-bottom:1px solid #D5D2C8"><span class="swatch-badge">Page Paper</span></div><div class="swatch-body"><h3>Limestone Paper <code>#FAF8F4</code></h3><p>Clean warm civic paper ground paired with Stone Wash (#EFECE4) wells.</p></div></div>
+        <div class="swatch" onclick="copyHex('#525D68')"><div class="swatch-chip" style="background:#525D68;color:#FFF"><span class="swatch-badge">AA 6.6:1 vs White</span></div><div class="swatch-body"><h3>Slate Muted <code>#525D68</code></h3><p>Bylines, datelines, photo captions, and secondary card summaries.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">03</span><h2>Documentary Photography Direction</h2></div>
+      <div class="photo-grid">
+        <div class="photo-card"><img src="./rr_wascana_legislature_1796330561069.jpg" alt="Saskatchewan Legislative Building reflected in Wascana Lake"><div class="cap"><strong>Wascana &amp; Civic Architecture</strong>Beaux-Arts Tyndall stone, copper dome patina, and crisp autumn light reflected in Wascana Lake.</div></div>
+        <div class="photo-card"><img src="./rr_regina_downtown_1796330557787.jpg" alt="Downtown Regina along Victoria Park and Scarth Street"><div class="cap"><strong>Street-Level Queen City</strong>Scarth Street, Victoria Park, heritage brick storefronts, and everyday neighbourhood life.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- TAB 2: LIVE WEBSITE PREVIEW -->
+<div id="tab-site" class="panel">
+  <div class="site-util"><div class="wrap"><div>REGINA, SK &nbsp;|&nbsp; Thursday, December 3, 2026 &nbsp;|&nbsp; The Queen City. On the record.</div><div>News tips &nbsp;|&nbsp; Sign in</div></div></div>
+  <div class="site-head">
+    <div class="wrap">
+      <div class="site-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="53" fill="none" stroke="#8C2332" stroke-width="6"/><circle cx="60" cy="60" r="45.5" fill="none" stroke="#C8B898" stroke-width="1.75"/><rect x="58.5" y="19" width="3" height="7" fill="#8C2332"/><rect x="55" y="26" width="10" height="5" fill="#1A2B3C"/><path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#236B73"/><line x1="60" y1="30" x2="60" y2="48" stroke="#FAF8F4" stroke-width="1.25"/><rect x="42" y="48" width="36" height="10" fill="#1A2B3C"/><rect x="46.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="53.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="63" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><rect x="70" y="50.5" width="3.5" height="5" fill="#FAF8F4"/><polygon points="36,63 60,56 84,63" fill="#8C2332"/><rect x="26" y="63" width="68" height="15" fill="#1A2B3C"/><rect x="33" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="43" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="53" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="63.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="73.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="83.5" y="66" width="3.5" height="12" fill="#FAF8F4"/><rect x="22" y="81.5" width="76" height="3.5" fill="#236B73"/><rect x="31" y="88" width="58" height="3" fill="#C8B898"/><rect x="42" y="94" width="36" height="2.5" fill="#236B73"/></svg>
+        <div><div class="name">Regina Record</div><div class="tag">The Queen City. On the record.</div></div>
+      </div>
+      <nav class="site-nav">
+        <a class="active">Home</a><a>Regina</a><a>Politics</a><a>Business</a><a>Sports</a><a>Culture</a><a>Opinion</a><a class="rr-btn">Subscribe</a>
+      </nav>
+    </div>
+  </div>
+  <div class="site-hero">
+    <img class="bg" src="./rr_wascana_legislature_1796330561069.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="pad">
+      <span class="kicker" style="margin:0">OPINION &middot; INAUGURAL EDITION</span>
+      <h1>The Queen City. On the record.</h1>
+      <p style="margin:0;color:#E2DFD6;font-family:var(--font-serif);font-size:18px">Regina Record launches as an independent daily newsroom focused squarely on Henry Baker Hall, Wascana Park, and the neighbourhoods that make this city work.</p>
+      <a class="rr-btn">Read the Story &rarr;</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="home-grid">
+      <div>
+        <div class="sec-head" style="margin-top:0"><h2>Queen City Dispatches</h2></div>
+        <div class="cards-3">
+          <div class="card"><img src="./rr_regina_downtown_1796330557787.jpg" alt=""><div class="txt"><span class="chip">Business</span><h3>Downtown, Scarth Street and the local business record</h3><p>Housing starts, commercial permits, Crown offices and independent storefronts across Regina.</p></div></div>
+          <div class="card noart"><div class="txt"><span class="chip teal">Sports</span><h3>Riders, Pats, Cougars &amp; community rinks: our Regina sports beat</h3><p>From Mosaic Stadium and the Brandt Centre to outdoor neighbourhood rinks, covered from here.</p></div></div>
+          <div class="card noart"><div class="txt"><span class="chip crimson">Regina</span><h3>How Regina Record covers City Hall and the neighbourhoods</h3><p>Council agendas, transit, libraries, policing and every ward from Cathedral to Harbour Landing.</p></div></div>
+        </div>
+      </div>
+      <aside class="rail">
+        <div class="rbox wx">
+          <h3>Regina Weather <span>SK-32</span></h3>
+          <div class="wx-temp">-5&deg;C</div>
+          <div style="font-weight:600;color:var(--rr-muted);font-size:14px">Regina &middot; Partly Cloudy</div>
+          <div style="font-size:12px;color:var(--rr-muted);margin-top:8px">Data source: Environment and Climate Change Canada (specimen)</div>
+        </div>
+        <div class="rbox">
+          <h3>Around Wascana <span>LATEST</span></h3>
+          <div style="font-size:14px;display:flex;flex-direction:column;gap:8px;font-weight:600">
+            <div><span style="font-family:var(--font-mono);color:var(--rr-crimson)">1.</span> The Queen City. On the record.</div>
+            <div><span style="font-family:var(--font-mono);color:var(--rr-crimson)">2.</span> How Regina Record covers City Hall</div>
+            <div><span style="font-family:var(--font-mono);color:var(--rr-crimson)">3.</span> Downtown, Scarth Street &amp; local business</div>
+          </div>
+        </div>
+        <div class="rbox sub">
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--rr-stone);letter-spacing:.14em;margin-bottom:4px">WEEKDAY MORNING EDITION</div>
+          <h3>The Wascana Morning</h3>
+          <p style="margin:0 0 12px;font-size:13.5px;color:#D7DFE6">Regina's civic news every weekday morning — council, downtown, sports and neighbourhoods.</p>
+          <a class="rr-btn">Subscribe Free</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script>
+const t = document.getElementById('toast');
+function msg(s){ t.textContent=s; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
+function copyHex(h){ navigator.clipboard?.writeText(h); msg('Copied ' + h); }
+function ser(id){ const c=document.getElementById(id).cloneNode(true); c.removeAttribute('id'); return new XMLSerializer().serializeToString(c); }
+function copySvg(id){ navigator.clipboard?.writeText(ser(id)); msg('Copied SVG markup'); }
+function dlSvg(id,fn){ const b=new Blob([ser(id)],{type:'image/svg+xml'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fn; a.click(); msg('Downloaded ' + fn); }
+function switchTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

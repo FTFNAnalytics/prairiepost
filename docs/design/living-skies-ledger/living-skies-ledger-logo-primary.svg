@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 128" width="680" height="128" role="img" aria-label="Living Skies Ledger — Across Saskatchewan. On the ledger.">
+  <title>Living Skies Ledger</title>
+  <g transform="translate(4,10) scale(0.9)">
+    <rect x="4" y="4" width="112" height="112" fill="#0A4A2E"/>
+    <rect x="11" y="11" width="98" height="63" fill="#1E568A"/>
+    <polygon points="60,57 20,17 28,11 60,51" fill="#2A6CA8"/>
+    <polygon points="60,57 44,11 53,11 60,51" fill="#2A6CA8"/>
+    <polygon points="60,57 67,11 76,11 60,51" fill="#2A6CA8"/>
+    <polygon points="60,57 92,11 100,17 60,51" fill="#2A6CA8"/>
+    <path d="M 38,67 A 22,22 0 0 1 82,67 Z" fill="#D49B1A"/>
+    <path d="M 11,48 C 24,42 36,44 46,50 L 46,55 C 35,51 24,50 11,55 Z" fill="#F8F7F2"/>
+    <path d="M 74,45 C 86,38 97,39 109,45 L 109,51 C 97,46 86,46 74,52 Z" fill="#F8F7F2"/>
+    <rect x="11" y="67" width="98" height="4" fill="#F8F7F2"/>
+    <rect x="11" y="71" width="98" height="3.5" fill="#D49B1A"/>
+    <rect x="11" y="74.5" width="98" height="34.5" fill="#0A4A2E"/>
+    <polygon points="56,74.5 64,74.5 76,109 44,109" fill="#D49B1A"/>
+    <polygon points="58.5,74.5 61.5,74.5 65,109 55,109" fill="#F8F7F2"/>
+    <polygon points="34,74.5 37,74.5 18,109 11,109" fill="#176B44"/>
+    <polygon points="83,74.5 86,74.5 109,109 102,109" fill="#176B44"/>
+  </g>
+  <text x="128" y="65" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" letter-spacing="0.4" fill="#0A4A2E">LIVING SKIES LEDGER</text>
+  <rect x="128" y="78" width="530" height="3.5" fill="#0A4A2E"/>
+  <rect x="128" y="84" width="530" height="2" fill="#D49B1A"/>
+  <text x="129" y="106" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#525C56">ACROSS SASKATCHEWAN  ·  ON THE LEDGER</text>
+</svg>

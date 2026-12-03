@@ -1,0 +1,17 @@
+/* Regina Record — Design Tokens v1.0 (Regina, Saskatchewan) */
+:root {
+  --rr-slate:   #1A2B3C; /* Wascana Slate — primary civic dark & admin accent (14.3:1 vs white) */
+  --rr-deep:    #101D2A; /* Deep Wascana — hero edge */
+  --rr-crimson: #8C2332; /* Queen City Crimson — active underline, CTAs, politics/opinion, admin spot (7.9:1) */
+  --rr-stone:   #C8B898; /* Tyndall Stone — rules, dark-surface highlights ONLY */
+  --rr-teal:    #236B73; /* Wascana Teal — dome patina, weather, sports/civic charts (5.9:1) */
+  --rr-paper:   #FAF8F4; /* Limestone Paper — page ground */
+  --rr-wash:    #EFECE4; /* Stone Wash — weather well, blockquotes, active admin pill */
+  --rr-ink:     #161A1E; /* Ink — primary text */
+  --rr-muted:   #525D68; /* Slate Muted — bylines & captions */
+  --rr-line:    #D5D2C8; /* Hairline — borders & dividers */
+  --rr-display: 'Playfair Display', Georgia, serif;
+  --rr-sans:    'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --rr-serif:   'Newsreader', Georgia, serif;
+  --rr-mono:    'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}

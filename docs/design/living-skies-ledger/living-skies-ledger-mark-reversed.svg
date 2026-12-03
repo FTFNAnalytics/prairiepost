@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Living Skies Ledger">
+  <title>Living Skies Ledger (Reversed)</title>
+  <!-- Reversed Horizon Seal framed with Harvest Gold rule for dark Cypress Green chrome. -->
+  <rect x="4" y="4" width="112" height="112" fill="#083B24"/>
+  <rect x="5.5" y="5.5" width="109" height="109" fill="none" stroke="#D49B1A" stroke-width="3"/>
+  <rect x="12" y="12" width="96" height="61" fill="#1E568A"/>
+  <polygon points="60,57 22,18 30,12 60,51" fill="#2F75B5"/>
+  <polygon points="60,57 44,12 53,12 60,51" fill="#2F75B5"/>
+  <polygon points="60,57 67,12 76,12 60,51" fill="#2F75B5"/>
+  <polygon points="60,57 90,12 98,18 60,51" fill="#2F75B5"/>
+  <path d="M 38,67 A 22,22 0 0 1 82,67 Z" fill="#E6B232"/>
+  <path d="M 12,48 C 25,42 36,44 46,50 L 46,55 C 35,51 25,50 12,55 Z" fill="#FFFFFF"/>
+  <path d="M 74,45 C 86,38 97,39 108,45 L 108,51 C 97,46 86,46 74,52 Z" fill="#FFFFFF"/>
+  <rect x="12" y="67" width="96" height="4" fill="#FFFFFF"/>
+  <rect x="12" y="71" width="96" height="3.5" fill="#E6B232"/>
+  <rect x="12" y="74.5" width="96" height="33.5" fill="#0A4A2E"/>
+  <polygon points="56,74.5 64,74.5 75,108 45,108" fill="#E6B232"/>
+  <polygon points="58.5,74.5 61.5,74.5 65,108 55,108" fill="#FFFFFF"/>
+  <polygon points="34,74.5 37,74.5 19,108 12,108" fill="#1B7A4E"/>
+  <polygon points="83,74.5 86,74.5 108,108 101,108" fill="#1B7A4E"/>
+</svg>

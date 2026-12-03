@@ -1,0 +1,215 @@
+/* Living Skies Ledger — Toronto Telegraph template style, adapted for
+   Saskatchewan (livingskies template; brand build, Dec 2026).
+   Palette: Cypress Green #0A4A2E, Deep Spruce #073520, Harvest Gold
+   #D49B1A, Amber Ochre #8F6008, Big Sky Cobalt #1E568A, Western Red
+   Lily #9E2A2B, Wheat Wash #F2ECD9, pure white paper, Prairie Ink
+   #15201B, Gridline Silver #B8C2BA.
+   Typography: Archivo Narrow (stacked two-tone nameplate), Archivo
+   (headlines, UI, nav, chips), Source Serif 4 (body & decks), IBM Plex
+   Mono (telemetry & datelines) — all self-hosted and declared HERE. */
+@import url('/assets/css/fonts.css');
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62.5% 125%;
+  font-display: swap;
+  src: url('/assets/fonts/archivo-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo Narrow';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/archivo-narrow-700-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/source-serif-4-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/source-serif-4-italic-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/plex-mono-400-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/plex-mono-600-latin.woff2') format('woff2');
+}
+
+.t-livingskies {
+  --lsl-green:  #0A4A2E;
+  --lsl-deep:   #073520;
+  --lsl-gold:   #D49B1A;
+  --lsl-amber:  #8F6008;
+  --lsl-sky:    #1E568A;
+  --lsl-lily:   #9E2A2B;
+  --lsl-wash:   #F2ECD9;
+  --lsl-ink:    #15201B;
+  --lsl-muted:  #4F5C55;
+  --lsl-line:   #B8C2BA;
+  --lsl-hair:   #DCE1DC;
+  --lsl-sans:   'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --lsl-narrow: 'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif;
+  --lsl-serif:  'Source Serif 4', Georgia, serif;
+  --lsl-mono:   'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body.t-livingskies {
+  margin: 0;
+  background: #FFFFFF;
+  color: var(--lsl-ink);
+  font-family: var(--lsl-serif);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.t-livingskies a { color: var(--lsl-green); text-decoration: none; }
+.t-livingskies a:hover { color: var(--lsl-sky); }
+.t-livingskies img { max-width: 100%; height: auto; display: block; }
+.lsl-wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* ---- Telegraph utility strip ---- */
+.lsl-util { background: var(--lsl-deep); color: #D8D4C2; font-family: var(--lsl-sans); font-size: 12.5px; letter-spacing: .04em; border-bottom: 2px solid var(--lsl-gold); }
+.lsl-util .in { max-width: 1140px; margin: 0 auto; padding: 6px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lsl-util .badge { font-family: var(--lsl-mono); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; color: #F5CE67; }
+.lsl-util a { color: #FFFFFF; }
+.lsl-util a:hover { color: #F5CE67; }
+.lsl-util .sep { margin: 0 8px; color: #4A7D65; }
+
+/* ---- Telegraph single-row white masthead + stacked two-tone wordmark ---- */
+.lsl-head { background: #FFFFFF; border-bottom: 4px solid var(--lsl-green); }
+.lsl-head::after { content: ""; display: block; height: 2px; background: linear-gradient(90deg, var(--lsl-gold) 0%, var(--lsl-sky) 65%, var(--lsl-green) 100%); }
+.lsl-head .in { max-width: 1140px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.lsl-lock { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+.lsl-lock img { width: 54px; height: 54px; flex: 0 0 auto; }
+.lsl-name { display: flex; flex-direction: column; line-height: .94; }
+.lsl-name .top { font-family: var(--lsl-narrow); font-weight: 700; font-size: 27px; letter-spacing: .02em; color: var(--lsl-green); text-transform: uppercase; }
+.lsl-name .mid { font-family: var(--lsl-narrow); font-weight: 700; font-size: 27px; letter-spacing: .02em; color: var(--lsl-amber); text-transform: uppercase; }
+.lsl-name .sub { font-family: var(--lsl-mono); font-weight: 600; font-size: 9px; letter-spacing: .16em; color: var(--lsl-muted); text-transform: uppercase; margin-top: 5px; }
+.lsl-nav { margin-left: auto; display: flex; align-items: center; gap: 13px; flex-wrap: wrap; font-family: var(--lsl-sans); font-weight: 600; font-size: 13.5px; }
+.lsl-nav a { color: var(--lsl-ink); padding: 4px 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+.lsl-nav a:hover { color: var(--lsl-green); }
+.lsl-nav a[aria-current="page"] { color: var(--lsl-green); border-bottom-color: var(--lsl-gold); }
+.lsl-nav a.lsl-sub-btn,
+.lsl-sub-btn { display: inline-block; background: var(--lsl-green); color: #FFFFFF !important; font-family: var(--lsl-sans); font-weight: 600; font-size: 13.5px; padding: 8px 16px; border-radius: 3px; border-bottom: 0; }
+.lsl-nav a.lsl-sub-btn:hover,
+.lsl-sub-btn:hover { background: var(--lsl-deep); color: #FFFFFF !important; }
+.lsl-btn { display: inline-block; background: var(--lsl-gold); color: #151205 !important; font-family: var(--lsl-sans); font-weight: 700; font-size: 14.5px; padding: 11px 22px; border-radius: 3px; }
+.lsl-btn:hover { background: #F5CE67; color: #151205 !important; }
+
+/* ---- Telegraph scrim / watermark hero ---- */
+.lsl-hero { position: relative; background: linear-gradient(135deg, var(--lsl-deep) 0%, var(--lsl-green) 54%, var(--lsl-sky) 100%); color: #FFFFFF; overflow: hidden; }
+.lsl-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lsl-hero .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,53,32,.96) 24%, rgba(10,74,46,.82) 54%, rgba(30,86,138,.22) 100%); }
+.lsl-hero .pad { position: relative; max-width: 1140px; margin: 0 auto; padding: 60px 20px 64px; display: flex; flex-direction: column; gap: 14px; }
+.lsl-hero .pad > * { max-width: 630px; }
+.lsl-hero .kick { font-family: var(--lsl-mono); font-weight: 600; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: #F5CE67; }
+.lsl-hero h1 { margin: 0; font-family: var(--lsl-sans); font-weight: 800; font-size: 44px; line-height: 1.05; letter-spacing: .005em; text-transform: uppercase; }
+.lsl-hero h1 a { color: #FFFFFF; }
+.lsl-hero h1 a:hover { color: #F5CE67; }
+.lsl-hero .meta { font-family: var(--lsl-serif); font-size: 17.5px; line-height: 1.55; color: #EAE8DF; }
+.lsl-hero .lsl-btn { align-self: flex-start; }
+.lsl-hero--noart .wm { position: absolute; right: -20px; bottom: -56px; width: 320px; opacity: .15; pointer-events: none; }
+
+/* ---- Telegraph ruled section titles ---- */
+.lsl-ttl { display: flex; align-items: center; gap: 14px; margin: 32px 0 18px; }
+.lsl-ttl h2 { margin: 0; font-family: var(--lsl-sans); font-weight: 800; font-size: 22px; color: var(--lsl-ink); }
+.lsl-ttl::after { content: ""; flex: 1; height: 1px; background: var(--lsl-line); }
+
+/* ---- Telegraph 1fr 320px home ---- */
+.lsl-home { display: grid; grid-template-columns: 1fr 320px; gap: 34px; align-items: start; }
+.lsl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.lsl-card { background: #FFFFFF; border: 1px solid var(--lsl-line); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; }
+.lsl-card .txt { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.lsl-card.noart .txt { border-top: 4px solid var(--lsl-gold); }
+.lsl-card h3 { margin: 0; font-family: var(--lsl-sans); font-weight: 700; font-size: 18px; line-height: 1.24; }
+.lsl-card h3 a { color: var(--lsl-ink); }
+.lsl-card h3 a:hover { color: var(--lsl-green); }
+.lsl-card p { margin: 0; font-family: var(--lsl-sans); font-size: 13.5px; color: var(--lsl-muted); }
+.lsl-card .meta, .lsl-row .meta { font-family: var(--lsl-mono); font-size: 11.5px; color: var(--lsl-muted); margin-top: auto; }
+.lsl-chip { align-self: flex-start; display: inline-block; background: var(--lsl-green); color: #FFFFFF; font-family: var(--lsl-mono); font-weight: 600; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.lsl-chip--ag { background: var(--lsl-amber); }
+.lsl-chip--sky { background: var(--lsl-sky); }
+.lsl-chip--lily { background: var(--lsl-lily); }
+
+/* ---- rows ---- */
+.lsl-row { display: grid; grid-template-columns: 1fr 200px; gap: 18px; padding: 17px 0; border-bottom: 1px solid var(--lsl-hair); align-items: start; }
+.lsl-row.noart { grid-template-columns: 1fr; }
+.lsl-row h3 { margin: 6px 0 6px; font-family: var(--lsl-sans); font-weight: 700; font-size: 20px; line-height: 1.22; }
+.lsl-row h3 a { color: var(--lsl-ink); }
+.lsl-row h3 a:hover { color: var(--lsl-green); }
+.lsl-row p { margin: 0 0 6px; font-size: 15.5px; color: var(--lsl-muted); }
+
+/* ---- rail ---- */
+.lsl-rail { display: flex; flex-direction: column; gap: 22px; margin-top: 32px; }
+.lsl-box { border: 1px solid var(--lsl-line); border-radius: 3px; padding: 16px 18px; background: #FFFFFF; }
+.lsl-box .hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--lsl-wash); }
+.lsl-box .hd h3 { margin: 0; font-family: var(--lsl-sans); font-weight: 800; font-size: 17.5px; color: var(--lsl-ink); }
+.lsl-box .hd span { font-family: var(--lsl-mono); font-size: 10.5px; font-weight: 600; color: var(--lsl-amber); text-transform: uppercase; letter-spacing: .1em; }
+.lsl-weather { background: var(--lsl-wash); border-top: 3px solid var(--lsl-sky); }
+.lsl-weather .now { display: flex; align-items: baseline; gap: 12px; }
+.lsl-weather .temp { font-family: var(--lsl-mono); font-weight: 600; font-size: 36px; color: var(--lsl-green); }
+.lsl-weather .cond { font-family: var(--lsl-sans); font-size: 14.5px; font-weight: 600; color: var(--lsl-muted); }
+.lsl-weather .src { margin-top: 10px; font-family: var(--lsl-sans); font-size: 12px; color: var(--lsl-muted); }
+.lsl-weather .src a { color: inherit; text-decoration: underline; }
+.lsl-ledger ol { list-style: none; margin: 0; padding: 0; }
+.lsl-ledger li { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--lsl-hair); }
+.lsl-ledger li:last-child { border-bottom: 0; }
+.lsl-ledger .n { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 3px; background: var(--lsl-green); color: #F5CE67; font-family: var(--lsl-mono); font-weight: 600; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.lsl-ledger a { font-family: var(--lsl-sans); font-weight: 600; font-size: 14.5px; line-height: 1.35; color: var(--lsl-ink); }
+.lsl-ledger a:hover { color: var(--lsl-green); }
+.lsl-subbox { background: var(--lsl-green); border-top: 4px solid var(--lsl-gold); border-radius: 3px; color: #FFFFFF; padding: 20px 18px; }
+.lsl-subbox .kick { font-family: var(--lsl-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #F5CE67; margin-bottom: 6px; }
+.lsl-subbox h3 { margin: 0 0 8px; font-family: var(--lsl-sans); font-weight: 800; font-size: 19px; }
+.lsl-subbox p { margin: 0 0 14px; font-size: 14.5px; color: #E2DFD0; }
+
+/* ---- article ---- */
+.lsl-article { max-width: 760px; margin: 30px auto 0; }
+.lsl-article h1 { margin: 8px 0 12px; font-family: var(--lsl-sans); font-weight: 800; font-size: 38px; line-height: 1.08; color: var(--lsl-ink); }
+.lsl-article .lede { font-size: 20px; line-height: 1.5; color: var(--lsl-muted); margin: 0 0 12px; }
+.lsl-byline { font-family: var(--lsl-mono); font-size: 12px; letter-spacing: .06em; color: var(--lsl-muted); text-transform: uppercase; border-top: 3px solid var(--lsl-green); border-bottom: 1px solid var(--lsl-hair); padding: 9px 0; margin: 0 0 18px; }
+.lsl-article .body { font-size: 17.5px; }
+.lsl-article .body a { color: var(--lsl-green); border-bottom: 1px solid var(--lsl-gold); }
+.lsl-article .body blockquote { margin: 26px 0; padding: 16px 22px; border-left: 4px solid var(--lsl-gold); background: var(--lsl-wash); font-size: 19px; color: var(--lsl-ink); }
+.lsl-related { max-width: 760px; margin: 30px auto 0; }
+.lsl-empty { background: var(--lsl-wash); border-left: 4px solid var(--lsl-green); padding: 18px 20px; margin: 26px 0; }
+
+/* ---- footer ---- */
+.lsl-foot { background: var(--lsl-green); color: #D9E2DB; margin-top: 48px; border-top: 4px solid var(--lsl-gold); }
+.lsl-foot .cols { max-width: 1140px; margin: 0 auto; padding: 36px 20px 22px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 26px; }
+.lsl-foot .lsl-name .top { color: #FFFFFF; }
+.lsl-foot .lsl-name .mid { color: #F5CE67; }
+.lsl-foot .lsl-name .sub { color: #D8D4C2; }
+.lsl-foot h4 { margin: 0 0 10px; font-family: var(--lsl-mono); font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #F5CE67; }
+.lsl-foot a { display: block; color: #E2EAE4; font-family: var(--lsl-sans); font-size: 14.5px; padding: 3px 0; }
+.lsl-foot a:hover { color: #FFFFFF; }
+.lsl-foot .legal { max-width: 1140px; margin: 0 auto; padding: 14px 20px 24px; border-top: 1px solid rgba(255,255,255,.16); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--lsl-sans); font-size: 13px; }
+.lsl-foot .legal .strong { font-family: var(--lsl-mono); font-size: 11.5px; letter-spacing: .08em; color: #F5CE67; text-transform: uppercase; }
+
+@media (max-width: 980px) {
+  .lsl-home { grid-template-columns: 1fr; }
+  .lsl-grid { grid-template-columns: repeat(2, 1fr); }
+  .lsl-foot .cols { grid-template-columns: 1fr 1fr; }
+  .lsl-hero h1 { font-size: 34px; }
+}
+@media (max-width: 620px) {
+  .lsl-grid, .lsl-row, .lsl-foot .cols { grid-template-columns: 1fr; }
+  .lsl-hero h1, .lsl-article h1 { font-size: 28px; }
+  .lsl-name .top, .lsl-name .mid { font-size: 24px; }
+}
