@@ -4,7 +4,7 @@ Independent provincial journalism for all of Saskatchewan — from Estevan and
 the Cypress Hills to Saskatoon, Regina, Prince Albert, and the Athabasca Basin.
 
 - **Slug / Template:** `living-skies-ledger` / `livingskies`
-- **Domains:** `livingskiesledger.ca` (primary), `livingskiesledger.com`
+- **Domains:** `livingskyledger.ca` (primary), `livingskyledger.com`
 - **Tagline:** *Across Saskatchewan. On the ledger.*
 - **Newsletter:** *The Grid Road Brief*
 - **ECCC Weather:** Saskatoon (`sk-40`), timezone `America/Regina`

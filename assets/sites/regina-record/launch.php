@@ -19,7 +19,7 @@
 
 return [
 
-    'domains' => ['reginarecord.ca', 'www.reginarecord.ca', 'reginarecord.com', 'www.reginarecord.com'],
+    'domains' => ['reginarecord.ca', 'www.reginarecord.ca'],
 
     'desks' => [
         ['name' => 'Regina',   'slug' => 'local-news', 'color' => '#1A2B3C', 'description' => 'City hall, transit, neighbourhoods, policing, schools and daily civic life in the Queen City.'],

@@ -10,7 +10,7 @@
  * survey-grid prairie); Source Serif 4 authority paired with Source Sans 3
  * and IBM Plex Mono ledger telemetry.
  *
- * Domains: livingskiesledger.ca (primary) and livingskiesledger.com —
+ * Domains: livingskyledger.ca (primary) and livingskyledger.com —
  * confirm registration and DNS before live launch.
  *
  * INAUGURAL SERVICE CONTENT ONLY — six signed launch notes ABOUT the paper
@@ -20,7 +20,7 @@
 
 return [
 
-    'domains' => ['livingskiesledger.ca', 'www.livingskiesledger.ca', 'livingskiesledger.com', 'www.livingskiesledger.com'],
+    'domains' => ['livingskyledger.ca', 'www.livingskyledger.ca'],
 
     'desks' => [
         ['name' => 'Saskatchewan',        'slug' => 'local-news',  'color' => '#0A4A2E', 'description' => 'Province-wide reporting from Estevan to La Ronge, Lloydminster to Yorkton.'],
@@ -36,7 +36,7 @@ return [
         'tagline'            => 'Across Saskatchewan. On the ledger.',
         'meta_description'   => 'Living Skies Ledger is an independent provincial newsroom covering Saskatchewan — Legislature, agriculture, potash, energy, communities and rural affairs.',
         'footer_line'        => 'Independent provincial journalism for all of Saskatchewan — from the Cypress Hills to the Athabasca Basin.',
-        'contact_email'      => 'tips@livingskiesledger.ca',
+        'contact_email'      => 'tips@livingskyledger.ca',
         'newsletter_heading' => 'The Grid Road Brief',
         'newsletter_copy'    => 'Saskatchewan\'s provincial news every weekday morning — Legislature, markets, crop reports and rural communities before the day gets moving.',
         'regions'            => json_encode([
@@ -63,7 +63,7 @@ return [
             'desk'      => 'opinion',
             'byline'    => 'The Editorial Board',
             'lede'      => 'Living Skies Ledger opens to cover the entire province as one connected beat — cities, rural municipalities, Crown utilities, and northern communities alike.',
-            'body'      => '<p>A Saskatchewan ledger is a plain book: it records what came in, what went out, and who signed for it. Our masthead puts two-thirds sky above a converging grid road because that is how this province actually works — vast distances tied together by highways, rail lines, potash corridors, and communities that notice when decisions made in one corner land in another.</p><p>Provincial reporting fails when it treats Saskatchewan as only its two largest cities, or only its legislative scrum. This paper commits to the whole map: the Legislature in Regina, the research corridor in Saskatoon, the potash belt and Bakken patch, the RMs and grain terminals, and the northern lakes and highways beyond Prince Albert.</p><p>Hold us to three standards: primary filings and budgets before spin, dated corrections at the top of any story where we miss, and signed opinion kept strictly separate from news. Tips sent to <a href="mailto:tips@livingskiesledger.ca">tips@livingskiesledger.ca</a> are read by the newsroom.</p>',
+            'body'      => '<p>A Saskatchewan ledger is a plain book: it records what came in, what went out, and who signed for it. Our masthead puts two-thirds sky above a converging grid road because that is how this province actually works — vast distances tied together by highways, rail lines, potash corridors, and communities that notice when decisions made in one corner land in another.</p><p>Provincial reporting fails when it treats Saskatchewan as only its two largest cities, or only its legislative scrum. This paper commits to the whole map: the Legislature in Regina, the research corridor in Saskatoon, the potash belt and Bakken patch, the RMs and grain terminals, and the northern lakes and highways beyond Prince Albert.</p><p>Hold us to three standards: primary filings and budgets before spin, dated corrections at the top of any story where we miss, and signed opinion kept strictly separate from news. Tips sent to <a href="mailto:tips@livingskyledger.ca">tips@livingskyledger.ca</a> are read by the newsroom.</p>',
             'featured'  => 1,
             'published' => '2026-12-02 17:00:00',
             'tags'      => 'From the Ledger',
@@ -84,7 +84,7 @@ return [
             'desk'      => 'agriculture',
             'byline'    => 'The Newsroom',
             'lede'      => 'In Saskatchewan, agriculture is not a niche trade beat — it is the province\'s weather, rail network, rural tax base and export spine.',
-            'body'      => '<p>When moisture runs short in the southwest, when rail car turnarounds slip in January, or when canola and lentil tariffs shift overseas, the shock moves from the yard straight into municipal budgets and main-street storefronts across the province.</p><p>Our Agriculture desk tracks crop reports, rail metrics, watershed boards, and farm-gate economics using primary data — and invites producers, agronomists, RM councillors and elevator operators to reach us at <a href="mailto:tips@livingskiesledger.ca">tips@livingskiesledger.ca</a>.</p>',
+            'body'      => '<p>When moisture runs short in the southwest, when rail car turnarounds slip in January, or when canola and lentil tariffs shift overseas, the shock moves from the yard straight into municipal budgets and main-street storefronts across the province.</p><p>Our Agriculture desk tracks crop reports, rail metrics, watershed boards, and farm-gate economics using primary data — and invites producers, agronomists, RM councillors and elevator operators to reach us at <a href="mailto:tips@livingskyledger.ca">tips@livingskyledger.ca</a>.</p>',
             'published' => '2026-12-02 16:20:00',
             'tags'      => 'From the Ledger',
         ],
@@ -114,7 +114,7 @@ return [
             'desk'      => 'communities',
             'byline'    => 'The Newsroom',
             'lede'      => 'How to send a tip from any town or RM in Saskatchewan, how corrections are published, and what we protect.',
-            'body'      => '<p>Whether you live in Swift Current, Moose Jaw, Prince Albert, Yorkton, Weyburn, Estevan, North Battleford, Meadow Lake, La Ronge or an RM in between, send news tips and public notices to <a href="mailto:tips@livingskiesledger.ca">tips@livingskiesledger.ca</a>.</p><p>If you need to speak off the record or remain unnamed, tell us before sharing details so we can agree on ground rules. When we get a fact wrong, the correction runs dated at the top of the story and stays on the record.</p>',
+            'body'      => '<p>Whether you live in Swift Current, Moose Jaw, Prince Albert, Yorkton, Weyburn, Estevan, North Battleford, Meadow Lake, La Ronge or an RM in between, send news tips and public notices to <a href="mailto:tips@livingskyledger.ca">tips@livingskyledger.ca</a>.</p><p>If you need to speak off the record or remain unnamed, tell us before sharing details so we can agree on ground rules. When we get a fact wrong, the correction runs dated at the top of the story and stays on the record.</p>',
             'published' => '2026-12-02 15:20:00',
             'tags'      => 'From the Ledger',
         ],
