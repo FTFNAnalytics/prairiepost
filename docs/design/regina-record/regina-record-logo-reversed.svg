@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 176" width="580" height="176" role="img" aria-label="Regina Record — The Queen City. On the record.">
+  <title>Regina Record (Reversed)</title>
+  <rect width="580" height="176" fill="#1A2B3C"/>
+  <rect x="0" y="0" width="580" height="5" fill="#8C2332"/>
+  <g transform="translate(26,34) scale(0.9)">
+    <circle cx="60" cy="60" r="53" fill="none" stroke="#C8B898" stroke-width="6"/>
+    <circle cx="60" cy="60" r="45.5" fill="none" stroke="#B83B4C" stroke-width="1.75"/>
+    <rect x="58.5" y="19" width="3" height="7" fill="#C8B898"/>
+    <rect x="55" y="26" width="10" height="5" fill="#FFFFFF"/>
+    <path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#5DB6BE"/>
+    <line x1="60" y1="30" x2="60" y2="48" stroke="#1A2B3C" stroke-width="1.25"/>
+    <rect x="42" y="48" width="36" height="10" fill="#FFFFFF"/>
+    <rect x="46.5" y="50.5" width="3.5" height="5" fill="#1A2B3C"/>
+    <rect x="53.5" y="50.5" width="3.5" height="5" fill="#1A2B3C"/>
+    <rect x="63" y="50.5" width="3.5" height="5" fill="#1A2B3C"/>
+    <rect x="70" y="50.5" width="3.5" height="5" fill="#1A2B3C"/>
+    <polygon points="36,63 60,56 84,63" fill="#C8B898"/>
+    <rect x="26" y="63" width="68" height="15" fill="#FFFFFF"/>
+    <rect x="33" y="66" width="3.5" height="12" fill="#1A2B3C"/>
+    <rect x="43" y="66" width="3.5" height="12" fill="#1A2B3C"/>
+    <rect x="53" y="66" width="3.5" height="12" fill="#1A2B3C"/>
+    <rect x="63.5" y="66" width="3.5" height="12" fill="#1A2B3C"/>
+    <rect x="73.5" y="66" width="3.5" height="12" fill="#1A2B3C"/>
+    <rect x="83.5" y="66" width="3.5" height="12" fill="#1A2B3C"/>
+    <rect x="22" y="81.5" width="76" height="3.5" fill="#5DB6BE"/>
+    <rect x="31" y="88" width="58" height="3" fill="#C8B898"/>
+    <rect x="42" y="94" width="36" height="2.5" fill="#5DB6BE"/>
+  </g>
+  <text x="150" y="90" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="45" font-weight="800" letter-spacing="1.6" fill="#FFFFFF">REGINA RECORD</text>
+  <rect x="150" y="102" width="398" height="3.5" fill="#FFFFFF"/>
+  <rect x="150" y="108" width="398" height="2" fill="#C8B898"/>
+  <text x="151" y="130" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#D4C7AE">THE QUEEN CITY  ·  ON THE RECORD</text>
+</svg>

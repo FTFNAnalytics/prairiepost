@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Regina Record">
+  <title>Regina Record</title>
+  <!--
+    Regina Record — Wascana Dome & Civic Seal (for light chrome).
+    Circular Queen City civic ring in Crimson (#8C2332) with fine Tyndall
+    Stone (#C8B898) inner band, framing the architectural silhouette of the
+    Saskatchewan Legislative dome & classical portico in Wascana Slate
+    (#1A2B3C) reflected across Wascana Lake's twin water rules (#236B73).
+    Explicit hex colours; zero SVG masks.
+  -->
+  <!-- Outer Queen City Crimson civic ring -->
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#8C2332" stroke-width="6"/>
+  <!-- Fine Tyndall Stone architectural inner ring -->
+  <circle cx="60" cy="60" r="45.5" fill="none" stroke="#C8B898" stroke-width="1.75"/>
+  <!-- Cupola spire & lantern -->
+  <rect x="58.5" y="19" width="3" height="7" fill="#8C2332"/>
+  <rect x="55" y="26" width="10" height="5" fill="#1A2B3C"/>
+  <!-- Copper-patina inspired Legislative Dome -->
+  <path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#236B73"/>
+  <!-- Dome architectural ribs -->
+  <line x1="60" y1="30" x2="60" y2="48" stroke="#FAF8F4" stroke-width="1.25"/>
+  <!-- Drum & clerestory windows -->
+  <rect x="42" y="48" width="36" height="10" fill="#1A2B3C"/>
+  <rect x="46.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/>
+  <rect x="53.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/>
+  <rect x="63" y="50.5" width="3.5" height="5" fill="#FAF8F4"/>
+  <rect x="70" y="50.5" width="3.5" height="5" fill="#FAF8F4"/>
+  <!-- Classical pediment & wings -->
+  <polygon points="36,63 60,56 84,63" fill="#8C2332"/>
+  <rect x="26" y="63" width="68" height="15" fill="#1A2B3C"/>
+  <!-- Portico columns -->
+  <rect x="33" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+  <rect x="43" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+  <rect x="53" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+  <rect x="63.5" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+  <rect x="73.5" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+  <rect x="83.5" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+  <!-- Wascana Lake waterline & reflection bars -->
+  <rect x="22" y="81.5" width="76" height="3.5" fill="#236B73"/>
+  <rect x="31" y="88" width="58" height="3" fill="#C8B898"/>
+  <rect x="42" y="94" width="36" height="2.5" fill="#236B73"/>
+</svg>

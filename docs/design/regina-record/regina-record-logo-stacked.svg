@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 264" width="320" height="264" role="img" aria-label="Regina Record">
+  <title>Regina Record (Stacked)</title>
+  <g transform="translate(106,10) scale(0.9)">
+    <circle cx="60" cy="60" r="53" fill="none" stroke="#8C2332" stroke-width="6"/>
+    <circle cx="60" cy="60" r="45.5" fill="none" stroke="#C8B898" stroke-width="1.75"/>
+    <rect x="58.5" y="19" width="3" height="7" fill="#8C2332"/>
+    <rect x="55" y="26" width="10" height="5" fill="#1A2B3C"/>
+    <path d="M 45,48 C 45,34 51,30 60,30 C 69,30 75,34 75,48 Z" fill="#236B73"/>
+    <line x1="60" y1="30" x2="60" y2="48" stroke="#FAF8F4" stroke-width="1.25"/>
+    <rect x="42" y="48" width="36" height="10" fill="#1A2B3C"/>
+    <rect x="46.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/>
+    <rect x="53.5" y="50.5" width="3.5" height="5" fill="#FAF8F4"/>
+    <rect x="63" y="50.5" width="3.5" height="5" fill="#FAF8F4"/>
+    <rect x="70" y="50.5" width="3.5" height="5" fill="#FAF8F4"/>
+    <polygon points="36,63 60,56 84,63" fill="#8C2332"/>
+    <rect x="26" y="63" width="68" height="15" fill="#1A2B3C"/>
+    <rect x="33" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+    <rect x="43" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+    <rect x="53" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+    <rect x="63.5" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+    <rect x="73.5" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+    <rect x="83.5" y="66" width="3.5" height="12" fill="#FAF8F4"/>
+    <rect x="22" y="81.5" width="76" height="3.5" fill="#236B73"/>
+    <rect x="31" y="88" width="58" height="3" fill="#C8B898"/>
+    <rect x="42" y="94" width="36" height="2.5" fill="#236B73"/>
+  </g>
+  <rect x="34" y="132" width="252" height="3.5" fill="#1A2B3C"/>
+  <rect x="34" y="138" width="252" height="2" fill="#8C2332"/>
+  <text x="160" y="182" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="40" font-weight="800" letter-spacing="2.8" fill="#1A2B3C">REGINA</text>
+  <text x="160" y="218" text-anchor="middle" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="9.5" fill="#8C2332">RECORD</text>
+  <text x="160" y="244" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="2" fill="#525D68">THE QUEEN CITY  ·  SASKATCHEWAN</text>
+</svg>

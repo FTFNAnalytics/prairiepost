@@ -1,0 +1,47 @@
+{
+  "zone": "America/Regina",
+  "theme": "#1A2B3C",
+  "weather": {"city": "sk-32", "place": "Regina"},
+  "palette": {
+    "ink":      "#161A1E",
+    "paper":    "#FFFFFF",
+    "surface":  "#EFECE4",
+    "slate":    "#1A2B3C",
+    "deep":     "#101D2A",
+    "crimson":  "#8C2332",
+    "stone":    "#C8B898",
+    "teal":     "#236B73",
+    "muted":    "#4E5964",
+    "line":     "#B9C0C7"
+  },
+  "desk_labels": {
+    "local-news": "Regina",
+    "politics":   "Politics",
+    "business":   "Business",
+    "sports":     "Sports",
+    "culture":    "Culture",
+    "opinion":    "Opinion"
+  },
+  "desks": {
+    "local-news": "#1A2B3C",
+    "politics":   "#8C2332",
+    "business":   "#1A2B3C",
+    "sports":     "#236B73",
+    "culture":    "#1A2B3C",
+    "opinion":    "#8C2332"
+  },
+  "chrome": {
+    "template": "regina",
+    "nav": ["local-news", "politics", "business", "sports", "culture", "opinion"]
+  },
+  "admin": {
+    "accent": "#1A2B3C",
+    "spot": "#8C2332",
+    "strip": ["#101D2A", "#D4C7AE"],
+    "band": ["#FFFFFF", "#1A2B3C"],
+    "nav": ["#1A2B3C", "#FFFFFF", "#EFECE4", "#1A2B3C"],
+    "mark": "mark.svg",
+    "wordmark": {"font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif", "weight": 700, "case": "uppercase", "spacing": "0.02em"},
+    "fonts": {"heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif", "body": "'Source Serif 4', Georgia, serif"}
+  }
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Skies Ledger — Brand Package &amp; Website Preview</title>
+<style>
+:root {
+  --lsl-green: #0A4A2E;
+  --lsl-deep:  #073520;
+  --lsl-gold:  #D49B1A;
+  --lsl-amber: #8F6008;
+  --lsl-sky:   #1E568A;
+  --lsl-lily:  #9E2A2B;
+  --lsl-paper: #F8F7F2;
+  --lsl-wash:  #F2ECD9;
+  --lsl-ink:   #15201B;
+  --lsl-muted: #525C56;
+  --lsl-line:  #D2D6CE;
+  --font-serif:'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--lsl-paper); color: var(--lsl-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; }
+a { color: var(--lsl-green); text-decoration: none; cursor: pointer; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+/* ---- Top View Switcher ---- */
+.switcher {
+  position: sticky; top: 0; z-index: 50;
+  background: #06291A; color: #E2DFD0;
+  border-bottom: 2px solid var(--lsl-gold);
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em;
+}
+.switcher .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; padding-bottom: 8px; gap: 12px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 8px; }
+.tab-btn {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+  padding: 6px 14px; border: 1px solid #2A664B; border-radius: 2px; background: transparent; color: #E2DFD0; cursor: pointer;
+}
+.tab-btn.active, .tab-btn:hover { background: var(--lsl-gold); color: #151205; border-color: var(--lsl-gold); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ---- Brand Cover ---- */
+.cover {
+  position: relative; background: linear-gradient(125deg, #072F1D 0%, var(--lsl-green) 52%, var(--lsl-sky) 100%);
+  color: #FFFFFF; overflow: hidden; border-bottom: 4px solid var(--lsl-gold);
+}
+.cover-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .36; }
+.cover-scrim { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(7,47,29,.96) 28%, rgba(10,74,46,.82) 60%, rgba(30,86,138,.36) 100%); }
+.cover .wrap { position: relative; z-index: 2; padding-top: 52px; padding-bottom: 54px; }
+.kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .16em; color: #F5CE67; text-transform: uppercase; margin-bottom: 16px; }
+.lockup { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.lockup svg { width: 92px; height: 92px; flex: 0 0 auto; }
+.lockup h1 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: .96; letter-spacing: .01em; text-transform: uppercase; }
+.lockup h1 span { display: block; color: #F5CE67; }
+.rule { width: min(540px, 100%); height: 4px; background: #FFFFFF; margin: 22px 0 16px; position: relative; }
+.rule::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--lsl-gold); }
+.cover p { max-width: 64ch; font-size: 17.5px; color: #EAE8DF; margin: 0 0 20px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { font-family: var(--font-mono); font-size: 11px; padding: 5px 11px; border: 1px solid rgba(245,206,103,.38); background: rgba(255,255,255,.07); color: #F2ECD9; border-radius: 2px; }
+
+/* ---- Brand Sections ---- */
+section { padding: 48px 0 8px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--lsl-green); margin-bottom: 20px; position: relative; }
+.sec-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: var(--lsl-gold); }
+.sec-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--lsl-amber); }
+.sec-head h2 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: 26px; color: var(--lsl-green); }
+.intro { max-width: 72ch; color: var(--lsl-muted); margin: 0 0 22px; }
+
+.logo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.logo-card { border: 1px solid var(--lsl-line); background: #FFFFFF; display: flex; flex-direction: column; }
+.logo-stage { min-height: 200px; padding: 26px 22px; display: flex; align-items: center; justify-content: center; }
+.logo-stage.bg-green { background: var(--lsl-green); }
+.logo-stage.bg-wash { background: var(--lsl-wash); }
+.logo-foot { padding: 12px 16px; border-top: 1px solid var(--lsl-line); background: #FAF9F6; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.logo-foot strong { display: block; font-size: 14px; color: var(--lsl-ink); }
+.logo-foot span { font-family: var(--font-mono); font-size: 11px; color: var(--lsl-muted); }
+.act-btn { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--lsl-line); background: #FFFFFF; color: var(--lsl-green); cursor: pointer; }
+.act-btn:hover { background: var(--lsl-green); color: #FFFFFF; border-color: var(--lsl-green); }
+
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 15px; }
+.swatch { border: 1px solid var(--lsl-line); background: #FFFFFF; cursor: pointer; }
+.swatch:hover { border-color: var(--lsl-green); }
+.swatch-chip { height: 96px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.swatch-badge { align-self: flex-start; font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 2px 6px; background: rgba(255,255,255,.92); color: var(--lsl-ink); }
+.swatch-body { padding: 11px 13px 13px; }
+.swatch-body h3 { margin: 0; font-size: 15px; color: var(--lsl-ink); display: flex; justify-content: space-between; }
+.swatch-body h3 code { font-family: var(--font-mono); font-size: 12px; color: var(--lsl-green); }
+.swatch-body p { margin: 5px 0 0; font-size: 13px; color: var(--lsl-muted); line-height: 1.42; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.photo-card { border: 1px solid var(--lsl-line); background: #FFFFFF; }
+.photo-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.photo-card .cap { padding: 12px 14px; font-size: 13.5px; color: var(--lsl-muted); }
+.photo-card .cap strong { display: block; color: var(--lsl-ink); margin-bottom: 3px; }
+
+/* ---- Live Website Preview Styles ---- */
+.site-util { background: var(--lsl-green); color: #E2DFD0; border-bottom: 2px solid var(--lsl-gold); font-family: var(--font-mono); font-size: 11.5px; }
+.site-util .wrap { display: flex; justify-content: space-between; padding-top: 6px; padding-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+.site-head { background: #FFFFFF; border-bottom: 4px solid var(--lsl-green); }
+.site-head::after { content: ""; display: block; height: 2px; background: var(--lsl-gold); }
+.site-head .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; gap: 14px; flex-wrap: wrap; }
+.site-brand { display: flex; align-items: center; gap: 13px; }
+.site-brand svg { width: 56px; height: 56px; }
+.site-brand .name { font-family: var(--font-serif); font-weight: 700; font-size: 28px; color: var(--lsl-green); text-transform: uppercase; line-height: 1; }
+.site-brand .tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; color: var(--lsl-amber); text-transform: uppercase; margin-top: 4px; }
+.site-nav-bar { background: #FFFFFF; border-bottom: 1px solid var(--lsl-line); }
+.site-nav { display: flex; gap: 20px; overflow-x: auto; font-weight: 700; font-size: 14.5px; }
+.site-nav a { color: var(--lsl-ink); padding: 11px 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+.site-nav a.active { color: var(--lsl-green); border-bottom-color: var(--lsl-gold); }
+
+.site-hero { position: relative; background: linear-gradient(125deg, #072F1D, var(--lsl-green), var(--lsl-sky)); color: #FFFFFF; border-bottom: 3px solid var(--lsl-gold); overflow: hidden; }
+.site-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.site-hero .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,47,29,.95) 26%, rgba(10,74,46,.82) 56%, rgba(30,86,138,.25) 100%); }
+.site-hero .pad { position: relative; z-index: 2; padding: 52px 22px 56px; max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.site-hero .pad > * { max-width: 650px; }
+.site-hero h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(28px, 4vw, 44px); line-height: 1.08; }
+.lsl-btn { display: inline-block; align-self: flex-start; background: var(--lsl-gold); color: #151205; font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: 2px; border: 0; cursor: pointer; }
+
+.home-grid { display: grid; grid-template-columns: 1fr 310px; gap: 30px; padding: 28px 0 48px; align-items: start; }
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: #FFFFFF; border: 1px solid var(--lsl-line); border-top: 3px solid var(--lsl-green); display: flex; flex-direction: column; }
+.card.noart { border-top-color: var(--lsl-gold); }
+.card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.card .txt { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.card .desk { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--lsl-green); }
+.card h3 { margin: 0; font-family: var(--font-serif); font-size: 18px; line-height: 1.24; color: var(--lsl-ink); }
+.card p { margin: 0; font-size: 13.5px; color: var(--lsl-muted); }
+
+.rail { display: flex; flex-direction: column; gap: 18px; }
+.rbox { background: #FFFFFF; border: 1px solid var(--lsl-line); padding: 16px; }
+.rbox.wx { background: var(--lsl-wash); border-top: 3px solid var(--lsl-sky); }
+.rbox h3 { margin: 0 0 10px; font-family: var(--font-serif); font-size: 18px; color: var(--lsl-green); border-bottom: 1px solid var(--lsl-line); padding-bottom: 6px; display: flex; justify-content: space-between; }
+.rbox h3 span { font-family: var(--font-mono); font-size: 10.5px; color: var(--lsl-amber); }
+.wx-temp { font-family: var(--font-mono); font-size: 34px; font-weight: 600; color: var(--lsl-green); }
+.rbox.sub { background: var(--lsl-green); color: #FFFFFF; border-top: 4px solid var(--lsl-gold); }
+.rbox.sub h3 { color: #FFFFFF; border-bottom-color: rgba(255,255,255,.2); }
+
+.toast { position: fixed; bottom: 18px; right: 18px; z-index: 90; background: var(--lsl-green); color: #FFFFFF; border-left: 4px solid var(--lsl-gold); padding: 10px 15px; font-family: var(--font-mono); font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+
+@media (max-width: 900px) {
+  .logo-grid, .photo-grid, .home-grid, .cards-3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="switcher">
+  <div class="wrap">
+    <span>LIVING SKIES LEDGER &middot; SASKATCHEWAN PROVINCE-WIDE</span>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('brand', this)">Brand Package &amp; Logos</button>
+      <button class="tab-btn" onclick="switchTab('site', this)">Live Website Preview</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 1: BRAND PACKAGE -->
+<div id="tab-brand" class="panel active">
+  <header class="cover">
+    <img class="cover-bg" src="./lsl_living_skies_hero_1796330557313.jpg" alt="" onerror="this.style.display='none'">
+    <div class="cover-scrim"></div>
+    <div class="wrap">
+      <div class="kicker">SASKATCHEWAN &middot; PROVINCIAL FLAGSHIP BRAND PACKAGE v1.0</div>
+      <div class="lockup">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" fill="#083B24"/><rect x="5.5" y="5.5" width="109" height="109" fill="none" stroke="#D49B1A" stroke-width="3"/><rect x="12" y="12" width="96" height="61" fill="#1E568A"/><polygon points="60,57 22,18 30,12 60,51" fill="#2F75B5"/><polygon points="60,57 44,12 53,12 60,51" fill="#2F75B5"/><polygon points="60,57 67,12 76,12 60,51" fill="#2F75B5"/><polygon points="60,57 90,12 98,18 60,51" fill="#2F75B5"/><path d="M 38,67 A 22,22 0 0 1 82,67 Z" fill="#E6B232"/><path d="M 12,48 C 25,42 36,44 46,50 L 46,55 C 35,51 25,50 12,55 Z" fill="#FFFFFF"/><path d="M 74,45 C 86,38 97,39 108,45 L 108,51 C 97,46 86,46 74,52 Z" fill="#FFFFFF"/><rect x="12" y="67" width="96" height="4" fill="#FFFFFF"/><rect x="12" y="71" width="96" height="3.5" fill="#E6B232"/><rect x="12" y="74.5" width="96" height="33.5" fill="#0A4A2E"/><polygon points="56,74.5 64,74.5 75,108 45,108" fill="#E6B232"/><polygon points="58.5,74.5 61.5,74.5 65,108 55,108" fill="#FFFFFF"/></svg>
+        <h1>LIVING SKIES<span>LEDGER</span></h1>
+      </div>
+      <div class="rule"></div>
+      <p><strong>Across Saskatchewan. On the ledger.</strong> Saskatchewan's province-wide paper of record — grounded in the iconic two-thirds sky, one-third prairie horizon, Saskatchewan Cypress Green &amp; Harvest Gold heritage, and ledger-grade primary-source reporting.</p>
+      <div class="pills">
+        <span class="pill">SLUG: living-skies-ledger</span>
+        <span class="pill">DOMAINS: livingskiesledger.ca / .com</span>
+        <span class="pill">ECCC WEATHER: sk-40 Saskatoon</span>
+        <span class="pill">NEWSLETTER: The Grid Road Brief</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-bottom:56px">
+    <section>
+      <div class="sec-head"><span class="sec-num">01</span><h2>Logo Suite &amp; Saskatchewan Horizon Seal</h2></div>
+      <p class="intro">Two-thirds living sky (Big Sky Cobalt, Harvest Gold rising sun, white prairie cumulus) above a crisp white-and-gold horizon rule and converging grid-road furrows across Cypress Green prairie. Zero SVG masks, explicit hex colours throughout.</p>
+      <div class="logo-grid">
+        <div class="logo-card">
+          <div class="logo-stage">
+            <svg id="lsl-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 128" width="470" height="89"><g transform="translate(4,10) scale(0.9)"><rect x="4" y="4" width="112" height="112" fill="#0A4A2E"/><rect x="11" y="11" width="98" height="63" fill="#1E568A"/><polygon points="60,57 20,17 28,11 60,51" fill="#2A6CA8"/><polygon points="60,57 44,11 53,11 60,51" fill="#2A6CA8"/><polygon points="60,57 67,11 76,11 60,51" fill="#2A6CA8"/><polygon points="60,57 92,11 100,17 60,51" fill="#2A6CA8"/><path d="M 38,67 A 22,22 0 0 1 82,67 Z" fill="#D49B1A"/><path d="M 11,48 C 24,42 36,44 46,50 L 46,55 C 35,51 24,50 11,55 Z" fill="#F8F7F2"/><path d="M 74,45 C 86,38 97,39 109,45 L 109,51 C 97,46 86,46 74,52 Z" fill="#F8F7F2"/><rect x="11" y="67" width="98" height="4" fill="#F8F7F2"/><rect x="11" y="71" width="98" height="3.5" fill="#D49B1A"/><rect x="11" y="74.5" width="98" height="34.5" fill="#0A4A2E"/><polygon points="56,74.5 64,74.5 76,109 44,109" fill="#D49B1A"/><polygon points="58.5,74.5 61.5,74.5 65,109 55,109" fill="#F8F7F2"/></g><text x="128" y="65" font-family="'Source Serif 4', Georgia, serif" font-size="40" font-weight="700" letter-spacing="0.4" fill="#0A4A2E">LIVING SKIES LEDGER</text><rect x="128" y="78" width="530" height="3.5" fill="#0A4A2E"/><rect x="128" y="84" width="530" height="2" fill="#D49B1A"/><text x="129" y="106" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#525C56">ACROSS SASKATCHEWAN &middot; ON THE LEDGER</text></svg>
+          </div>
+          <div class="logo-foot">
+            <div><strong>Primary Horizontal Lockup</strong><span>logo-primary.svg</span></div>
+            <div><button class="act-btn" onclick="copySvg('lsl-primary')">Copy SVG</button> <button class="act-btn" onclick="dlSvg('lsl-primary','living-skies-ledger-logo-primary.svg')">Download</button></div>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-green">
+            <svg id="lsl-rev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 176" width="470" height="115"><rect width="720" height="176" fill="#0A4A2E"/><rect x="0" y="0" width="720" height="5" fill="#D49B1A"/><g transform="translate(26,34) scale(0.9)"><rect x="4" y="4" width="112" height="112" fill="#083B24"/><rect x="5.5" y="5.5" width="109" height="109" fill="none" stroke="#D49B1A" stroke-width="3"/><rect x="12" y="12" width="96" height="61" fill="#1E568A"/><polygon points="60,57 22,18 30,12 60,51" fill="#2F75B5"/><polygon points="60,57 44,12 53,12 60,51" fill="#2F75B5"/><polygon points="60,57 67,12 76,12 60,51" fill="#2F75B5"/><polygon points="60,57 90,12 98,18 60,51" fill="#2F75B5"/><path d="M 38,67 A 22,22 0 0 1 82,67 Z" fill="#E6B232"/><path d="M 12,48 C 25,42 36,44 46,50 L 46,55 C 35,51 25,50 12,55 Z" fill="#FFFFFF"/><path d="M 74,45 C 86,38 97,39 108,45 L 108,51 C 97,46 86,46 74,52 Z" fill="#FFFFFF"/><rect x="12" y="67" width="96" height="4" fill="#FFFFFF"/><rect x="12" y="71" width="96" height="3.5" fill="#E6B232"/><rect x="12" y="74.5" width="96" height="33.5" fill="#0A4A2E"/><polygon points="56,74.5 64,74.5 75,108 45,108" fill="#E6B232"/><polygon points="58.5,74.5 61.5,74.5 65,108 55,108" fill="#FFFFFF"/></g><text x="150" y="89" font-family="'Source Serif 4', Georgia, serif" font-size="40" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">LIVING SKIES LEDGER</text><rect x="150" y="102" width="530" height="3.5" fill="#FFFFFF"/><rect x="150" y="108" width="530" height="2" fill="#E6B232"/><text x="151" y="130" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#E8DFC5">ACROSS SASKATCHEWAN &middot; ON THE LEDGER</text></svg>
+          </div>
+          <div class="logo-foot">
+            <div><strong>Reversed Lockup</strong><span>logo-reversed.svg</span></div>
+            <div><button class="act-btn" onclick="copySvg('lsl-rev')">Copy SVG</button> <button class="act-btn" onclick="dlSvg('lsl-rev','living-skies-ledger-logo-reversed.svg')">Download</button></div>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage">
+            <svg id="lsl-stack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 264" width="240" height="186"><g transform="translate(116,12) scale(0.9)"><rect x="4" y="4" width="112" height="112" fill="#0A4A2E"/><rect x="11" y="11" width="98" height="63" fill="#1E568A"/><polygon points="60,57 20,17 28,11 60,51" fill="#2A6CA8"/><polygon points="60,57 44,11 53,11 60,51" fill="#2A6CA8"/><polygon points="60,57 67,11 76,11 60,51" fill="#2A6CA8"/><polygon points="60,57 92,11 100,17 60,51" fill="#2A6CA8"/><path d="M 38,67 A 22,22 0 0 1 82,67 Z" fill="#D49B1A"/><path d="M 11,48 C 24,42 36,44 46,50 L 46,55 C 35,51 24,50 11,55 Z" fill="#F8F7F2"/><path d="M 74,45 C 86,38 97,39 109,45 L 109,51 C 97,46 86,46 74,52 Z" fill="#F8F7F2"/><rect x="11" y="67" width="98" height="4" fill="#F8F7F2"/><rect x="11" y="71" width="98" height="3.5" fill="#D49B1A"/><rect x="11" y="74.5" width="98" height="34.5" fill="#0A4A2E"/><polygon points="56,74.5 64,74.5 76,109 44,109" fill="#D49B1A"/><polygon points="58.5,74.5 61.5,74.5 65,109 55,109" fill="#F8F7F2"/></g><rect x="28" y="132" width="284" height="3.5" fill="#0A4A2E"/><rect x="28" y="138" width="284" height="2" fill="#D49B1A"/><text x="170" y="182" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="38" font-weight="700" letter-spacing="1.2" fill="#0A4A2E">LIVING SKIES</text><text x="170" y="218" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="9" fill="#8F6008">LEDGER</text><text x="170" y="244" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="2" fill="#525C56">SASKATCHEWAN &middot; PROVINCE-WIDE</text></svg>
+          </div>
+          <div class="logo-foot">
+            <div><strong>Stacked Lockup</strong><span>logo-stacked.svg</span></div>
+            <div><button class="act-btn" onclick="copySvg('lsl-stack')">Copy SVG</button> <button class="act-btn" onclick="dlSvg('lsl-stack','living-skies-ledger-logo-stacked.svg')">Download</button></div>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-wash" style="gap:24px;flex-wrap:wrap">
+            <svg id="lsl-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="108" height="108"><rect x="4" y="4" width="112" height="112" fill="#0A4A2E"/><rect x="11" y="11" width="98" height="63" fill="#1E568A"/><polygon points="60,57 20,17 28,11 60,51" fill="#2A6CA8"/><polygon points="60,57 44,11 53,11 60,51" fill="#2A6CA8"/><polygon points="60,57 67,11 76,11 60,51" fill="#2A6CA8"/><polygon points="60,57 92,11 100,17 60,51" fill="#2A6CA8"/><path d="M 38,67 A 22,22 0 0 1 82,67 Z" fill="#D49B1A"/><path d="M 11,48 C 24,42 36,44 46,50 L 46,55 C 35,51 24,50 11,55 Z" fill="#F8F7F2"/><path d="M 74,45 C 86,38 97,39 109,45 L 109,51 C 97,46 86,46 74,52 Z" fill="#F8F7F2"/><rect x="11" y="67" width="98" height="4" fill="#F8F7F2"/><rect x="11" y="71" width="98" height="3.5" fill="#D49B1A"/><rect x="11" y="74.5" width="98" height="34.5" fill="#0A4A2E"/><polygon points="56,74.5 64,74.5 76,109 44,109" fill="#D49B1A"/><polygon points="58.5,74.5 61.5,74.5 65,109 55,109" fill="#F8F7F2"/></svg>
+            <svg id="lsl-fav" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="84" height="84"><rect width="64" height="64" fill="#0A4A2E"/><rect x="5" y="5" width="54" height="33" fill="#1E568A"/><path d="M 18,36 A 14,14 0 0 1 46,36 Z" fill="#E6B232"/><rect x="5" y="36" width="54" height="3" fill="#FFFFFF"/><rect x="5" y="39" width="54" height="3" fill="#E6B232"/><polygon points="29,42 35,42 43,59 21,59" fill="#E6B232"/><polygon points="31,42 33,42 35,59 29,59" fill="#FFFFFF"/></svg>
+          </div>
+          <div class="logo-foot">
+            <div><strong>Seal &amp; Micro Favicon</strong><span>mark.svg &middot; favicon.svg</span></div>
+            <div><button class="act-btn" onclick="dlSvg('lsl-mark','living-skies-ledger-mark.svg')">Mark</button> <button class="act-btn" onclick="dlSvg('lsl-fav','living-skies-ledger-favicon.svg')">Favicon</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">02</span><h2>Saskatchewan Colour System</h2></div>
+      <div class="swatch-grid">
+        <div class="swatch" onclick="copyHex('#0A4A2E')"><div class="swatch-chip" style="background:#0A4A2E;color:#FFF"><span class="swatch-badge">AAA 10.0:1 vs White</span></div><div class="swatch-body"><h3>Cypress Green <code>#0A4A2E</code></h3><p>Primary brand colour, masthead, buttons, footer, admin accent.</p></div></div>
+        <div class="swatch" onclick="copyHex('#D49B1A')"><div class="swatch-chip" style="background:#D49B1A;color:#151205"><span class="swatch-badge">Rule / Dark Accent</span></div><div class="swatch-body"><h3>Harvest Gold <code>#D49B1A</code></h3><p>Horizon bars, active nav underline, dark CTA fills. Never small text on white.</p></div></div>
+        <div class="swatch" onclick="copyHex('#1E568A')"><div class="swatch-chip" style="background:#1E568A;color:#FFF"><span class="swatch-badge">AAA 7.4:1 vs White</span></div><div class="swatch-body"><h3>Big Sky Cobalt <code>#1E568A</code></h3><p>Sky vault, Weather box accent, Resources &amp; Economy desk, links.</p></div></div>
+        <div class="swatch" onclick="copyHex('#9E2A2B')"><div class="swatch-chip" style="background:#9E2A2B;color:#FFF"><span class="swatch-badge">AAA 7.1:1 vs White</span></div><div class="swatch-body"><h3>Western Red Lily <code>#9E2A2B</code></h3><p>Opinion desk, corrections, breaking alerts, admin spot.</p></div></div>
+        <div class="swatch" onclick="copyHex('#8F6008')"><div class="swatch-chip" style="background:#8F6008;color:#FFF"><span class="swatch-badge">AA 5.6:1 vs White</span></div><div class="swatch-body"><h3>Amber Ochre <code>#8F6008</code></h3><p>Accessible dark gold for Agriculture labels, straplines &amp; ledger numbers.</p></div></div>
+        <div class="swatch" onclick="copyHex('#F8F7F2')"><div class="swatch-chip" style="background:#F8F7F2;border-bottom:1px solid #D2D6CE"><span class="swatch-badge">Page Paper</span></div><div class="swatch-body"><h3>Linen Cloud <code>#F8F7F2</code></h3><p>Warm broadsheet page background paired with Wheat Wash (#F2ECD9) wells.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">03</span><h2>Documentary Photography Direction</h2></div>
+      <div class="photo-grid">
+        <div class="photo-card"><img src="./lsl_living_skies_hero_1796330557313.jpg" alt="Saskatchewan golden hour prairie sky over grid road and grain elevators"><div class="cap"><strong>Two-Thirds Living Sky</strong>Wide prairie horizon with cumulus light, straight grid road, and wooden grain elevators.</div></div>
+        <div class="photo-card"><img src="./lsl_sask_harvest_1796330559951.jpg" alt="Saskatchewan harvest combine under towering prairie clouds"><div class="cap"><strong>Working Agriculture &amp; Rural Economy</strong>Authentic harvest, rail logistics, potash corridors, and rural municipalities under big sky.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- TAB 2: LIVE WEBSITE PREVIEW -->
+<div id="tab-site" class="panel">
+  <div class="site-util"><div class="wrap"><div><strong style="color:#F5CE67">SASKATCHEWAN</strong> &nbsp;|&nbsp; Thursday, December 3, 2026 &nbsp;|&nbsp; Across Saskatchewan. On the ledger.</div><div>News tips &nbsp;|&nbsp; Sign in</div></div></div>
+  <div class="site-head">
+    <div class="wrap">
+      <div class="site-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" fill="#0A4A2E"/><rect x="11" y="11" width="98" height="63" fill="#1E568A"/><polygon points="60,57 20,17 28,11 60,51" fill="#2A6CA8"/><polygon points="60,57 44,11 53,11 60,51" fill="#2A6CA8"/><polygon points="60,57 67,11 76,11 60,51" fill="#2A6CA8"/><polygon points="60,57 92,11 100,17 60,51" fill="#2A6CA8"/><path d="M 38,67 A 22,22 0 0 1 82,67 Z" fill="#D49B1A"/><path d="M 11,48 C 24,42 36,44 46,50 L 46,55 C 35,51 24,50 11,55 Z" fill="#F8F7F2"/><path d="M 74,45 C 86,38 97,39 109,45 L 109,51 C 97,46 86,46 74,52 Z" fill="#F8F7F2"/><rect x="11" y="67" width="98" height="4" fill="#F8F7F2"/><rect x="11" y="71" width="98" height="3.5" fill="#D49B1A"/><rect x="11" y="74.5" width="98" height="34.5" fill="#0A4A2E"/><polygon points="56,74.5 64,74.5 76,109 44,109" fill="#D49B1A"/><polygon points="58.5,74.5 61.5,74.5 65,109 55,109" fill="#F8F7F2"/></svg>
+        <div><div class="name">Living Skies Ledger</div><div class="tag">Across Saskatchewan. On the ledger.</div></div>
+      </div>
+      <a class="lsl-btn" style="background:var(--lsl-green);color:#FFF">Subscribe</a>
+    </div>
+  </div>
+  <div class="site-nav-bar">
+    <div class="wrap">
+      <nav class="site-nav">
+        <a class="active">Home</a><a>Saskatchewan</a><a>Legislature</a><a>Agriculture</a><a>Resources &amp; Economy</a><a>Communities</a><a>Opinion</a>
+      </nav>
+    </div>
+  </div>
+  <div class="site-hero">
+    <img class="bg" src="./lsl_living_skies_hero_1796330557313.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="pad">
+      <span class="kicker" style="margin:0">OPINION &middot; INAUGURAL EDITION</span>
+      <h1>Across Saskatchewan. On the ledger.</h1>
+      <p style="margin:0;color:#EAE8DF;font-size:17.5px">Living Skies Ledger opens to cover the entire province as one connected beat — cities, rural municipalities, Crown utilities, and northern communities alike.</p>
+      <a class="lsl-btn">Read the Dispatch &rarr;</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="home-grid">
+      <div>
+        <div class="sec-head" style="margin-top:0"><h2>Provincial Report</h2></div>
+        <div class="cards-3">
+          <div class="card"><img src="./lsl_sask_harvest_1796330559951.jpg" alt=""><div class="txt"><span class="desk" style="color:var(--lsl-amber)">Agriculture</span><h3>Agriculture, grain and water: why farm reporting sits on page one</h3><p>In Saskatchewan, agriculture is not a niche trade beat — it is the province's weather, rail network and export spine.</p></div></div>
+          <div class="card noart"><div class="txt"><span class="desk" style="color:var(--lsl-sky)">Resources &amp; Economy</span><h3>Potash, uranium, Crowns and the real provincial ledger</h3><p>How our Resources &amp; Economy desk reads provincial budgets, Crown utility rate filings, and royalty reports.</p></div></div>
+          <div class="card noart"><div class="txt"><span class="desk">Legislature</span><h3>Reading the Legislature without the noise</h3><p>Bills, committee transcripts, provincial auditor reports and orders in council come first on our Legislature desk.</p></div></div>
+        </div>
+      </div>
+      <aside class="rail">
+        <div class="rbox wx">
+          <h3>Saskatchewan Sky <span>SK-40</span></h3>
+          <div class="wx-temp">-7&deg;C</div>
+          <div style="font-weight:600;color:var(--lsl-muted);font-size:14px">Saskatoon &middot; Mainly Clear</div>
+          <div style="font-size:12px;color:var(--lsl-muted);margin-top:8px">Data source: Environment and Climate Change Canada (specimen)</div>
+        </div>
+        <div class="rbox">
+          <h3>On the Ledger <span>LATEST</span></h3>
+          <div style="font-size:14.5px;display:flex;flex-direction:column;gap:8px;font-family:var(--font-serif)">
+            <div><strong style="font-family:var(--font-mono);color:var(--lsl-amber)">01</strong> Across Saskatchewan. On the ledger.</div>
+            <div><strong style="font-family:var(--font-mono);color:var(--lsl-amber)">02</strong> How Living Skies Ledger covers the province</div>
+            <div><strong style="font-family:var(--font-mono);color:var(--lsl-amber)">03</strong> Agriculture, grain and water on page one</div>
+          </div>
+        </div>
+        <div class="rbox sub">
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:#F5CE67;letter-spacing:.14em;margin-bottom:4px">WEEKDAY MORNING BRIEF</div>
+          <h3>The Grid Road Brief</h3>
+          <p style="margin:0 0 12px;font-size:14px;color:#E2DFD0">Saskatchewan's provincial news every weekday morning — Legislature, markets, crop reports and communities.</p>
+          <a class="lsl-btn">Subscribe Free</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script>
+const t = document.getElementById('toast');
+function msg(s){ t.textContent=s; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
+function copyHex(h){ navigator.clipboard?.writeText(h); msg('Copied ' + h); }
+function ser(id){ const c=document.getElementById(id).cloneNode(true); c.removeAttribute('id'); return new XMLSerializer().serializeToString(c); }
+function copySvg(id){ navigator.clipboard?.writeText(ser(id)); msg('Copied SVG markup'); }
+function dlSvg(id,fn){ const b=new Blob([ser(id)],{type:'image/svg+xml'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=fn; a.click(); msg('Downloaded ' + fn); }
+function switchTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

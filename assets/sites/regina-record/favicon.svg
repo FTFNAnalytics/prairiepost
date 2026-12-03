@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Regina Record">
+  <title>Regina Record</title>
+  <!-- Simplified Wascana Dome micro-mark on Wascana Slate tile for 16px-48px favicons. Zero masks. -->
+  <rect width="64" height="64" fill="#1A2B3C"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#C8B898" stroke-width="3"/>
+  <rect x="31" y="10" width="2" height="4" fill="#C8B898"/>
+  <path d="M 22,26 C 22,17 26,14 32,14 C 38,14 42,17 42,26 Z" fill="#5DB6BE"/>
+  <rect x="20" y="26" width="24" height="5" fill="#FFFFFF"/>
+  <polygon points="16,34 32,29 48,34" fill="#B83B4C"/>
+  <rect x="14" y="34" width="36" height="8" fill="#FFFFFF"/>
+  <rect x="13" y="45" width="38" height="3" fill="#5DB6BE"/>
+  <rect x="20" y="50" width="24" height="2.5" fill="#C8B898"/>
+</svg>

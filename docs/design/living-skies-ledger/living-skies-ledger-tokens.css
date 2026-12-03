@@ -1,0 +1,17 @@
+/* Living Skies Ledger — Design Tokens v1.0 (Saskatchewan, province-wide) */
+:root {
+  --lsl-green:  #0A4A2E; /* Cypress Green — primary accent, masthead, links (10.0:1 vs white) */
+  --lsl-deep:   #073520; /* Deep Spruce — hover & dark hero edge */
+  --lsl-gold:   #D49B1A; /* Harvest Gold — horizon rule, active nav underline, dark highlights ONLY */
+  --lsl-amber:  #8F6008; /* Deep Amber — accessible gold for small text on warm linen (5.6:1) */
+  --lsl-sky:    #1E568A; /* Big Sky Cobalt — weather, resources, charts (7.4:1 vs white) */
+  --lsl-lily:   #9E2A2B; /* Western Red Lily — opinion, corrections, admin spot (7.1:1 vs white) */
+  --lsl-paper:  #F8F7F2; /* Linen Cloud — page ground */
+  --lsl-wash:   #F2ECD9; /* Wheat Wash — weather box, blockquotes, active admin pill */
+  --lsl-ink:    #15201B; /* Prairie Ink — primary text */
+  --lsl-muted:  #525C56; /* Fencepost Gray — bylines & metadata */
+  --lsl-line:   #D2D6CE; /* Gridline Silver — borders & rules */
+  --lsl-serif:  'Source Serif 4', Georgia, serif;
+  --lsl-sans:   'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --lsl-mono:   'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}

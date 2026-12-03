@@ -1,0 +1,48 @@
+{
+  "zone": "America/Regina",
+  "theme": "#0A4A2E",
+  "weather": {"city": "sk-40", "place": "Saskatoon"},
+  "palette": {
+    "ink":      "#15201B",
+    "paper":    "#FFFFFF",
+    "surface":  "#F2ECD9",
+    "green":    "#0A4A2E",
+    "deep":     "#073520",
+    "gold":     "#D49B1A",
+    "amber":    "#8F6008",
+    "sky":      "#1E568A",
+    "lily":     "#9E2A2B",
+    "muted":    "#4F5C55",
+    "line":     "#B8C2BA"
+  },
+  "desk_labels": {
+    "local-news":  "Saskatchewan",
+    "politics":    "Legislature",
+    "agriculture": "Agriculture",
+    "business":    "Economy",
+    "communities": "Communities",
+    "opinion":     "Opinion"
+  },
+  "desks": {
+    "local-news":  "#0A4A2E",
+    "politics":    "#0A4A2E",
+    "agriculture": "#8F6008",
+    "business":    "#1E568A",
+    "communities": "#0A4A2E",
+    "opinion":     "#9E2A2B"
+  },
+  "chrome": {
+    "template": "livingskies",
+    "nav": ["local-news", "politics", "agriculture", "business", "communities", "opinion"]
+  },
+  "admin": {
+    "accent": "#0A4A2E",
+    "spot": "#9E2A2B",
+    "strip": ["#073520", "#E8DFC5"],
+    "band": ["#FFFFFF", "#0A4A2E"],
+    "nav": ["#0A4A2E", "#FFFFFF", "#F2ECD9", "#0A4A2E"],
+    "mark": "mark.svg",
+    "wordmark": {"font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif", "weight": 700, "case": "uppercase", "spacing": "0.02em"},
+    "fonts": {"heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif", "body": "'Source Serif 4', Georgia, serif"}
+  }
+}
