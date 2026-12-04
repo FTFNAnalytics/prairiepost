@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 132" width="540" height="132" role="img" aria-label="The Prairie Dispatch">
+  <g transform="translate(8,8) scale(0.58)"><!-- Outer pine crest ring -->
+  <circle cx="100" cy="100" r="96" fill="#17301C"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#E6C167" stroke-width="2.5"/>
+  <!-- Big prairie sky -->
+  <circle cx="100" cy="100" r="82" fill="#77B2D6"/>
+  <!-- Golden sunrise halo behind horizon -->
+  <path d="M44,122 A56,56 0 0,1 156,122 Z" fill="#F2D991" opacity="0.72"/>
+  <path d="M66,122 A34,34 0 0,1 134,122 Z" fill="#E6C167"/>
+  <!-- Rolling prairie hills & converging wheat furrows -->
+  <path d="M19,120 L181,120 A82,82 0 0,1 19,120 Z" fill="#17301C"/>
+  <path d="M26,126 C64,118 136,118 174,126 A82,82 0 0,1 26,126 Z" fill="#2A4D28"/>
+  <!-- Converging harvest gold field lines -->
+  <polygon points="88,122 112,122 136,170 64,170" fill="#8B7528"/>
+  <polygon points="95,122 105,122 116,178 84,178" fill="#E6C167"/>
+  <!-- Classic Red-Barn Prairie Grain Elevator silhouette -->
+  <polygon points="84,122 86,62 94,54 94,45 106,45 106,54 114,62 116,122" fill="#9C3B22"/>
+  <!-- Elevator cupola roof & annex -->
+  <polygon points="91,46 100,37 109,46" fill="#17301C"/>
+  <polygon points="83,63 100,48 117,63" fill="#17301C"/>
+  <polygon points="115,122 115,82 132,90 132,122" fill="#7E2D18"/>
+  <!-- Crisp white highlight window & trim -->
+  <rect x="97" y="51" width="6" height="7" fill="#F4F3EE"/>
+  <rect x="96" y="72" width="8" height="10" fill="#F4F3EE"/>
+  <!-- Horizon pine rule -->
+  <rect x="19" y="119" width="162" height="4" fill="#17301C"/>
+  <!-- Framing ring -->
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#17301C" stroke-width="3"/></g>
+  <text x="142" y="54" font-family="'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif" font-weight="700" font-size="44" letter-spacing="1.2" fill="#17301C">THE PRAIRIE</text>
+  <text x="142" y="96" font-family="'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif" font-weight="700" font-size="44" letter-spacing="1.2" fill="#9C3B22">DISPATCH</text>
+  <text x="143" y="118" font-family="'IBM Plex Mono', ui-monospace, monospace" font-weight="600" font-size="11.5" letter-spacing="2.2" fill="#4C5C50">NEWS TO THE HORIZON</text>
+</svg>
