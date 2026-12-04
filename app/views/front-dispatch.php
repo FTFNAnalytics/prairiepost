@@ -99,6 +99,21 @@ $pdChip = static function (array $p): string {
         </ol>
       </div>
       <?php endif; ?>
+      <?php $pdMarkets = pp_fresh_rows('markets'); if ($pdMarkets): ?>
+      <div class="pd-box">
+        <div class="hd"><h3>Closing Prices</h3><span>Markets</span></div>
+        <table style="width:100%;border-collapse:collapse;font-family:var(--pd-mono);font-size:12.5px">
+          <?php if (setting('markets_note')): ?><caption style="caption-side:bottom;text-align:left;font-family:var(--pd-sans);font-size:11.5px;color:var(--pd-muted);padding-top:8px"><?= e(setting('markets_note')) ?></caption><?php endif; ?>
+          <?php foreach ($pdMarkets as $row): [$name, $price, $change] = array_pad((array) $row, 3, ''); ?>
+          <tr style="border-bottom:1px solid var(--pd-hair)">
+            <td style="padding:6px 4px 6px 0;font-family:var(--pd-sans);font-weight:600;color:var(--pd-ink)"><?= e($name) ?></td>
+            <td style="padding:6px 4px;text-align:right;color:var(--pd-pine);font-weight:600"><?= e($price) ?></td>
+            <td style="padding:6px 0 6px 4px;text-align:right;color:var(--pd-muted)"><?= e($change) ?></td>
+          </tr>
+          <?php endforeach; ?>
+        </table>
+      </div>
+      <?php endif; ?>
       <div class="pd-subbox">
         <div class="kick">Weekday Morning Edition</div>
         <h3><?= e(setting('newsletter_heading', 'The Morning Dispatch')) ?></h3>

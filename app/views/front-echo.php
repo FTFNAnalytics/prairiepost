@@ -99,6 +99,16 @@ $eeChip = static function (array $p): string {
         </ol>
       </div>
       <?php endif; ?>
+      <?php $eeTraffic = pp_fresh_rows('traffic_items'); if ($eeTraffic): ?>
+      <div class="ee-box">
+        <div class="hd"><h3>Edmonton Traffic</h3><span>Live</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--ee-sans);font-size:14px">
+          <?php foreach ($eeTraffic as $t): [$label, $href] = array_pad((array) $t, 2, ''); ?>
+          <a href="<?= e($href ?: '#') ?>" style="color:var(--ee-ink);font-weight:600"><?= e($label) ?></a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+      <?php endif; ?>
       <div class="ee-subbox">
         <div class="kick">Weekday Morning Briefing</div>
         <h3><?= e(setting('newsletter_heading', 'The Morning Echo')) ?></h3>

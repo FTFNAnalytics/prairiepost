@@ -15,6 +15,12 @@ $eeChip = static function (array $p): string {
     <?php if ($post['lede']): ?><p class="lede"><?= e($post['lede']) ?></p><?php endif; ?>
     <p class="ee-byline"><?= dateline($post) ?> &middot; <?= e(max(1, (int) ceil(str_word_count(strip_tags((string) $post['body'])) / 220))) ?> min read</p>
     <?= story_photo($post, true) ?>
+    <?php if (!empty($post['correction'])): ?>
+    <div class="ee-empty" style="margin:18px 0;border-left-color:var(--ee-copper)">
+      <strong style="font-family:var(--ee-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ee-copper)">Correction &middot; <?= e(fmt_date($post['corrected_at'], 'M j, Y')) ?></strong>
+      <p style="margin:6px 0 0"><?= e((string) $post['correction']) ?></p>
+    </div>
+    <?php endif; ?>
     <div class="body"><?= sanitize_html((string) $post['body']) ?></div>
     <?= function_exists('pp_article_disclosure') ? pp_article_disclosure($post) : '' ?>
   </article>
