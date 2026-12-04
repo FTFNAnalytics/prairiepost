@@ -18,7 +18,7 @@ $eeChip = static function (array $p): string {
 <div class="ee-wrap" style="padding-top:24px">
   <div class="ee-empty">The Edmonton Echo newsroom is preparing today's edition. Sign in at <a href="/admin/">/admin/</a> to publish.</div>
 </div>
-<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
 <div class="ee-hero">
   <img class="bg" src="<?= e($heroImg) ?>" alt="">
   <div class="scrim"></div>

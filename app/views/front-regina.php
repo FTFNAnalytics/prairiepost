@@ -17,7 +17,7 @@ $rrChip = static function (array $p): string {
 <div class="rr-wrap" style="padding-top:24px">
   <div class="rr-empty">Regina Record's first edition is being set. Sign in at <a href="/admin/">/admin/</a> to file the opening story.</div>
 </div>
-<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
 <div class="rr-hero">
   <img class="bg" src="<?= e($heroImg) ?>" alt="">
   <div class="scrim"></div>
