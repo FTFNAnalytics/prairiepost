@@ -1,21 +1,21 @@
 {
   "palette": {
-    "ink":     "#004961",
-    "paper":   "#F3F2F2",
-    "board":   "#D7D3D3",
-    "sky":     "#0088B0",
-    "hill":    "#0A303E",
-    "field":   "#A8451F",
+    "ink": "#004961",
+    "paper": "#F3F2F2",
+    "board": "#D7D3D3",
+    "sky": "#0088B0",
+    "hill": "#0A303E",
+    "field": "#A8451F",
     "stubble": "#7D7979",
-    "red":     "#A8451F",
-    "muted":   "#605D5D"
+    "red": "#A8451F",
+    "muted": "#605D5D"
   },
   "desks": {
-    "news":        "#004961",
-    "land-water":  "#0088B0",
-    "language":    "#A8451F",
-    "culture":     "#0A303E",
-    "governance":  "#006786"
+    "news": "#004961",
+    "land-water": "#0088B0",
+    "language": "#A8451F",
+    "culture": "#0A303E",
+    "governance": "#006786"
   },
   "desk_labels": {
     "land-water": "Land & Water"
@@ -23,16 +23,39 @@
   "chrome": {
     "template": "turtleisland",
     "trending": false,
-    "nav": ["news", "land-water", "language", "culture", "governance"]
+    "nav": [
+      "news",
+      "land-water",
+      "language",
+      "culture",
+      "governance"
+    ]
   },
   "admin": {
     "accent": "#004961",
     "spot": "#A8451F",
-    "strip": ["#0A303E", "#F3F2F2"],
-    "band": ["#004961", "#F3F2F2"],
-    "nav": ["#A8451F", "#FFFFFF"],
+    "strip": [
+      "#0A303E",
+      "#F3F2F2"
+    ],
+    "band": [
+      "#004961",
+      "#F3F2F2"
+    ],
+    "nav": [
+      "#A8451F",
+      "#FFFFFF"
+    ],
     "mark": "mark-reversed.svg",
-    "wordmark": {"font": "'Source Serif 4', Georgia, serif", "weight": 600, "spacing": "-0.02em"},
-    "fonts": {"heading": "'Source Serif 4', Georgia, serif", "body": "'Source Serif 4', Georgia, serif"}
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.03em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
   }
 }

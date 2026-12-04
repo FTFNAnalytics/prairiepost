@@ -101,9 +101,9 @@ foreach ([
 ] as [$block, $valid, $label]) {
     ok((pp_weather_config_from(['weather' => $block]) !== null) === $valid, "palette block: $label");
 }
-$expected = ['bison-bulletin', 'borealis-bulletin', 'brampton-bulletin', 'brandon-bulletin', 'burrard-brief', 'cariboo-compass', 'chutes',
-    'citadel-courier', 'edmonton-echo', 'grande-prairie-gazette', 'kelowna-current', 'kermode-chronicle', 'kitchener-chronicle',
-    'living-skies-ledger', 'london-lookout', 'memphre', 'pacific-post', 'portage-press', 'prairiedispatch', 'red-river-register',
+$expected = ['badlands-bulletin', 'bison-bulletin', 'borealis-bulletin', 'brampton-bulletin', 'brandon-bulletin', 'burrard-brief', 'cariboo-compass', 'chutes',
+    'citadel-courier', 'edmonton-echo', 'grande-prairie-gazette', 'kelowna-current', 'kermode-chronicle', 'kingston-courier', 'kitchener-chronicle',
+    'living-skies-ledger', 'london-lookout', 'memphre', 'montreal-mercury', 'pacific-post', 'portage-press', 'prairiedispatch', 'red-river-register',
     'regina-record', 'rideau-review', 'surrey-standard', 'terminal-city-times', 'toronto-telegraph'];
 foreach (glob("$root/assets/sites/*/palette.json") as $file) {
     $slug = basename(dirname($file));
@@ -152,7 +152,7 @@ ok(pp_weather() === null, 'a reading for a city the palette no longer names is n
 /* --- The job, against a stand-in API ---------------------------------------- */
 
 $sites = [];
-foreach (['civismedia', 'portage-press', 'bison-bulletin', 'toronto-telegraph', 'no-such-paper'] as $slug) {
+foreach (['civismedia', 'portage-press', 'badlands-bulletin', 'bison-bulletin', 'toronto-telegraph', 'no-such-paper'] as $slug) {
     $pdo->prepare('INSERT INTO sites (name, slug, created_at) VALUES (?, ?, ?)')->execute([$slug, $slug, now()]);
 }
 foreach ($pdo->query('SELECT id, slug FROM sites') as $row) {

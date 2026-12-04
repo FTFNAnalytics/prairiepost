@@ -1,0 +1,69 @@
+{
+  "zone": "America/Toronto",
+  "theme": "#0E2440",
+  "weather": {
+    "city": "on-69",
+    "place": "Kingston"
+  },
+  "palette": {
+    "ink": "#141C26",
+    "paper": "#FFFFFF",
+    "wash": "#F3F1EB",
+    "main": "#0E2440",
+    "accent": "#9E2228",
+    "muted": "#515D6B",
+    "line": "#C6CDD6"
+  },
+  "desks": {
+    "local-news": "#0E2440",
+    "politics": "#0E2440",
+    "business": "#0E2440",
+    "culture": "#0E2440",
+    "sports": "#0E2440",
+    "opinion": "#0E2440"
+  },
+  "desk_labels": {
+    "local-news": "Kingston",
+    "politics": "City Hall"
+  },
+  "chrome": {
+    "template": "kingston",
+    "nav": [
+      "local-news",
+      "politics",
+      "business",
+      "culture",
+      "sports",
+      "opinion"
+    ]
+  },
+  "admin": {
+    "accent": "#0E2440",
+    "spot": "#9E2228",
+    "strip": [
+      "#081629",
+      "#D9B15F"
+    ],
+    "band": [
+      "#0E2440",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#17345A",
+      "#FFFFFF",
+      "#9E2228",
+      "#FFFFFF"
+    ],
+    "mark": "mark-reversed.svg",
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.03em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
+  }
+}
