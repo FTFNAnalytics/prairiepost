@@ -12,24 +12,14 @@ $chip = static function (array $p): string { $sl = (string) ($p['category_slug']
 <div class="lko-wrap" style="padding-top:24px">
   <div class="lko-empty">The London Lookout newsroom is setting today’s Forest City edition.</div>
 </div>
-<?php elseif ($hero['image']): ?>
+<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
 <div class="lko-hero">
-  <img class="bg" src="<?= e($hero['image']) ?>" alt="">
+  <img class="bg" src="<?= e($heroImg) ?>" alt="">
   <div class="scrim"></div>
   <div class="pad">
     <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'London'))) ?></span>
     <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
     <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
-    <a class="lko-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
-  </div>
-</div>
-<?php else: ?>
-<div class="lko-hero lko-hero--noart">
-  <img class="wm" src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="">
-  <div class="pad">
-    <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'London'))) ?></span>
-    <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-    <?php if ($hero['lede']): ?><span class="meta"><?= e($hero['lede']) ?></span><?php endif; ?>
     <a class="lko-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
   </div>
 </div>

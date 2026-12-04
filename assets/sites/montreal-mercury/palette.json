@@ -1,26 +1,26 @@
 {
   "zone": "America/Toronto",
-  "theme": "#142347",
+  "theme": "#192168",
   "weather": {
     "city": "qc-147",
     "place": "Montreal"
   },
   "palette": {
-    "ink": "#151B26",
+    "ink": "#0E1529",
     "paper": "#FFFFFF",
-    "wash": "#F4F1EA",
-    "main": "#142347",
-    "accent": "#B84A27",
-    "muted": "#525B6B",
-    "line": "#C8CDD6"
+    "wash": "#F4F6FA",
+    "main": "#192168",
+    "accent": "#AF1E2D",
+    "muted": "#4C5670",
+    "line": "#CFD5E3"
   },
   "desks": {
-    "local-news": "#142347",
-    "politics": "#142347",
-    "business": "#142347",
-    "culture": "#142347",
-    "sports": "#142347",
-    "opinion": "#142347"
+    "local-news": "#192168",
+    "politics": "#AF1E2D",
+    "business": "#192168",
+    "culture": "#1B5E3A",
+    "sports": "#AF1E2D",
+    "opinion": "#AF1E2D"
   },
   "desk_labels": {
     "local-news": "Montreal"
@@ -37,20 +37,20 @@
     ]
   },
   "admin": {
-    "accent": "#142347",
-    "spot": "#B84A27",
+    "accent": "#192168",
+    "spot": "#AF1E2D",
     "strip": [
-      "#0B152C",
-      "#E8C068"
+      "#0D1340",
+      "#FFFFFF"
     ],
     "band": [
-      "#142347",
+      "#192168",
       "#FFFFFF"
     ],
     "nav": [
-      "#1B3163",
+      "#192168",
       "#FFFFFF",
-      "#B84A27",
+      "#AF1E2D",
       "#FFFFFF"
     ],
     "mark": "mark-reversed.svg",

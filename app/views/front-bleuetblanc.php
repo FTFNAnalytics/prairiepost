@@ -12,24 +12,14 @@ $chip = static function (array $p): string { $sl = (string) ($p['category_slug']
 <div class="blb-wrap" style="padding-top:24px">
   <div class="blb-empty">La rédaction du Bleuet Blanc prépare l’édition du jour.</div>
 </div>
-<?php elseif ($hero['image']): ?>
+<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
 <div class="blb-hero">
-  <img class="bg" src="<?= e($hero['image']) ?>" alt="">
+  <img class="bg" src="<?= e($heroImg) ?>" alt="">
   <div class="scrim"></div>
   <div class="pad">
     <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Actualités'))) ?></span>
     <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
     <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
-    <a class="blb-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Lire l’article &rarr;</a>
-  </div>
-</div>
-<?php else: ?>
-<div class="blb-hero blb-hero--noart">
-  <img class="wm" src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="">
-  <div class="pad">
-    <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Actualités'))) ?></span>
-    <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-    <?php if ($hero['lede']): ?><span class="meta"><?= e($hero['lede']) ?></span><?php endif; ?>
     <a class="blb-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Lire l’article &rarr;</a>
   </div>
 </div>
