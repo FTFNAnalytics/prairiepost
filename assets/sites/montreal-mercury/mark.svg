@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Montreal Mercury emblem — Mount Royal and Winged Mercury Seal">
+  <circle cx="100" cy="100" r="96" fill="#142347"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#E8C068" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="82" fill="#1B3163"/>
+  <!-- Copper twilight horizon -->
+  <path d="M36,120 A64,64 0 0,1 164,120 Z" fill="#B84A27"/>
+  <path d="M56,120 A44,44 0 0,1 144,120 Z" fill="#E8C068" opacity="0.8"/>
+  <!-- Mount Royal silhouette & summit cross -->
+  <path d="M19,122 Q62,74 100,82 Q138,74 181,122 L181,134 L19,134 Z" fill="#1E5C48"/>
+  <rect x="97" y="42" width="6" height="40" fill="#FFFFFF"/>
+  <rect x="87" y="52" width="26" height="5" fill="#FFFFFF"/>
+  <!-- Winged Mercury chevrons flanking summit -->
+  <path d="M46,66 L80,76 L58,82 L82,86 L66,92" fill="none" stroke="#E8C068" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154,66 L120,76 L142,82 L118,86 L134,92" fill="none" stroke="#E8C068" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- St. Lawrence River base -->
+  <path d="M19,122 L181,122 A82,82 0 0,1 19,122 Z" fill="#142347"/>
+  <path d="M40,144 Q70,137 100,144 T160,144" fill="none" stroke="#8FB8DE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M58,158 Q80,153 100,158 T142,158" fill="none" stroke="#E8C068" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#142347" stroke-width="3"/>
+</svg>

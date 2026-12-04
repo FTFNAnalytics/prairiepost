@@ -1,38 +1,65 @@
 {
   "palette": {
-    "ink":     "#1B212B",
-    "paper":   "#F5F4F2",
-    "board":   "#DAD8D3",
-    "sky":     "#3F8A86",
-    "hill":    "#245A63",
-    "field":   "#2B3442",
+    "ink": "#1B212B",
+    "paper": "#F5F4F2",
+    "board": "#DAD8D3",
+    "sky": "#3F8A86",
+    "hill": "#245A63",
+    "field": "#2B3442",
     "stubble": "#C08A2E",
-    "red":     "#A23A2E",
-    "muted":   "#5C6470"
+    "red": "#A23A2E",
+    "muted": "#5C6470"
   },
   "desks": {
-    "news":     "#245A63",
+    "news": "#245A63",
     "politics": "#245A63",
     "business": "#245A63",
-    "energy":   "#245A63",
-    "sports":   "#245A63",
-    "culture":  "#245A63",
-    "opinion":  "#1B212B",
-    "weather":  "#3F8A86"
+    "energy": "#245A63",
+    "sports": "#245A63",
+    "culture": "#245A63",
+    "opinion": "#1B212B",
+    "weather": "#3F8A86"
   },
   "chrome": {
     "template": "westernwire",
     "trending": true,
-    "nav": ["news", "politics", "business", "energy", "sports", "culture", "opinion"]
+    "nav": [
+      "news",
+      "politics",
+      "business",
+      "energy",
+      "sports",
+      "culture",
+      "opinion"
+    ]
   },
   "admin": {
     "accent": "#245A63",
     "spot": "#A23A2E",
-    "strip": ["#1B212B", "#DAD8D3"],
-    "band": ["#F5F4F2", "#1B212B"],
-    "nav": ["#2B3442", "#FFFFFF", "#C08A2E", "#1B212B"],
+    "strip": [
+      "#1B212B",
+      "#DAD8D3"
+    ],
+    "band": [
+      "#F5F4F2",
+      "#1B212B"
+    ],
+    "nav": [
+      "#2B3442",
+      "#FFFFFF",
+      "#C08A2E",
+      "#1B212B"
+    ],
     "mark": "mark.svg",
-    "wordmark": {"font": "'Archivo', 'Helvetica Neue', Arial, sans-serif", "weight": 600, "case": "uppercase", "spacing": "0.14em"},
-    "fonts": {"heading": "'Source Serif 4', Georgia, serif", "body": "'Source Serif 4', Georgia, serif"}
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.03em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
   }
 }

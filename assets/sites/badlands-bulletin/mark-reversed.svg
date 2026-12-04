@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Badlands Bulletin emblem — Alberta Hoodoo Strata and Canyon Seal">
+  <circle cx="100" cy="100" r="96" fill="#2C1B14" stroke="#F4F4F0" stroke-width="4"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#E5B05C" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="82" fill="#1F5E8C"/>
+  <circle cx="100" cy="76" r="24" fill="#E5B05C"/>
+  <path d="M22,126 L54,88 L78,108 L122,108 L146,86 L178,126 A82,82 0 0,1 22,126 Z" fill="#7A2D18"/>
+  <path d="M26,136 L58,104 L82,118 L118,118 L142,102 L174,136 A82,82 0 0,1 26,136 Z" fill="#B03E1E"/>
+  <polygon points="88,144 91,92 109,92 112,144" fill="#C88A2B"/>
+  <rect x="86" y="106" width="28" height="6" fill="#7A2D18"/>
+  <rect x="87" y="122" width="26" height="6" fill="#2C1B14"/>
+  <path d="M74,90 Q100,74 126,90 L122,98 L78,98 Z" fill="#2C1B14"/>
+  <path d="M28,142 L172,142 A82,82 0 0,1 28,142 Z" fill="#2C1B14"/>
+  <path d="M46,154 L154,154" stroke="#E5B05C" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M66,166 L134,166" stroke="#B03E1E" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#2C1B14" stroke-width="3"/>
+</svg>

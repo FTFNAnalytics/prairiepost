@@ -1,0 +1,68 @@
+{
+  "zone": "America/Toronto",
+  "theme": "#142347",
+  "weather": {
+    "city": "qc-147",
+    "place": "Montreal"
+  },
+  "palette": {
+    "ink": "#151B26",
+    "paper": "#FFFFFF",
+    "wash": "#F4F1EA",
+    "main": "#142347",
+    "accent": "#B84A27",
+    "muted": "#525B6B",
+    "line": "#C8CDD6"
+  },
+  "desks": {
+    "local-news": "#142347",
+    "politics": "#142347",
+    "business": "#142347",
+    "culture": "#142347",
+    "sports": "#142347",
+    "opinion": "#142347"
+  },
+  "desk_labels": {
+    "local-news": "Montreal"
+  },
+  "chrome": {
+    "template": "mercury",
+    "nav": [
+      "local-news",
+      "politics",
+      "business",
+      "culture",
+      "sports",
+      "opinion"
+    ]
+  },
+  "admin": {
+    "accent": "#142347",
+    "spot": "#B84A27",
+    "strip": [
+      "#0B152C",
+      "#E8C068"
+    ],
+    "band": [
+      "#142347",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#1B3163",
+      "#FFFFFF",
+      "#B84A27",
+      "#FFFFFF"
+    ],
+    "mark": "mark-reversed.svg",
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.03em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
+  }
+}

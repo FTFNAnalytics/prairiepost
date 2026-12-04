@@ -1,0 +1,88 @@
+<?php
+return [
+    'site_name' => 'Badlands Bulletin',
+    'domains' => ['badlandsbulletin.com', 'www.badlandsbulletin.com'],
+    'settings' => [
+        'site_title'         => 'Badlands Bulletin',
+        'tagline'            => 'From the Red Deer Valley to the open prairie',
+        'meta_description'   => 'Badlands Bulletin — From the Red Deer Valley to the open prairie',
+        'footer_line'        => 'Drumheller, Hanna, Brooks and Alberta Badlands news every weekday morning.',
+        'contact_email'      => 'tips@badlandsbulletin.com',
+        'newsletter_heading' => 'The Coulee Morning',
+        'newsletter_copy'    => 'Drumheller, Hanna, Brooks and Alberta Badlands news every weekday morning.',
+        'regions'            => 'Drumheller',
+    ],
+    'desks' => [
+        ['slug' => 'local-news', 'name' => 'Local News', 'description' => 'Red Deer Valley & Badlands reporting'],
+        ['slug' => 'agriculture', 'name' => 'Agriculture', 'description' => 'Ranching, grain and water'],
+        ['slug' => 'business', 'name' => 'Business', 'description' => 'Energy, tourism and main street'],
+        ['slug' => 'politics', 'name' => 'Politics', 'description' => 'Town councils, counties and Edmonton'],
+        ['slug' => 'communities', 'name' => 'Communities', 'description' => 'Drumheller, Hanna, Brooks and Three Hills'],
+        ['slug' => 'opinion', 'name' => 'Opinion', 'description' => 'Signed commentary']
+    ],
+    'sources' => [
+        ['name' => 'Town of Drumheller', 'url' => 'https://www.drumheller.ca/rss', 'desk' => 'local-news']
+    ],
+    'stories' => [
+        [
+            'slug'      => 'bad-first-editorial',
+            'desk'      => 'opinion',
+            'title'     => 'From the Red Deer Valley to the open prairie.',
+            'lede'      => 'Badlands Bulletin launches to cover Drumheller, Hanna, Brooks, Three Hills and the ranches, counties and coulees of southern Alberta.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:00:00',
+            'featured'  => true,
+            'body'      => '<p>Rural Alberta deserves the same disciplined, primary-source reporting as the big cities. Badlands Bulletin opens to track town councils, county budgets, water boards, energy reclamation and regional tourism across the Red Deer River Valley.</p><p>Tips sent to <a href="mailto:tips@badlandsbulletin.com">tips@badlandsbulletin.com</a> are read directly by our editors, and every correction runs dated at the top of the story.</p>',
+        ],
+        [
+            'slug'      => 'bad-how-we-work',
+            'desk'      => 'local-news',
+            'title'     => 'How Badlands Bulletin covers the valley and Special Areas',
+            'lede'      => 'A guide to our six desks, public-record sourcing and how we report across southern Alberta.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:01:00',
+            'featured'  => false,
+            'body'      => '<p>From municipal flood-mitigation tenders in Drumheller to Special Areas Board notices and school-division budgets, our newsroom builds every story from primary filings.</p>',
+        ],
+        [
+            'slug'      => 'bad-agriculture-desk-note',
+            'desk'      => 'agriculture',
+            'title'     => 'Ranching, irrigation and grain across the Badlands',
+            'lede'      => 'Tracking watershed reserves, livestock markets and rural rail logistics.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:02:00',
+            'featured'  => false,
+            'body'      => '<p>Our Agriculture desk follows irrigation district allocations, cattle and feed prices, and farm-gate economics across southern and central Alberta.</p>',
+        ],
+        [
+            'slug'      => 'bad-business-desk-note',
+            'desk'      => 'business',
+            'title'     => 'Tourism, energy and main-street business in the valley',
+            'lede'      => 'Following the Royal Tyrrell Museum corridor, renewable leases and county tax rolls.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:03:00',
+            'featured'  => false,
+            'body'      => '<p>From paleontology tourism to oilfield reclamation and wind-and-solar assessments, our Business desk tracks the real balance sheet of the badlands economy.</p>',
+        ],
+        [
+            'slug'      => 'bad-communities-desk-note',
+            'desk'      => 'communities',
+            'title'     => 'Hospitals, highways and towns from Drumheller to Brooks',
+            'lede'      => 'Steady local reporting on the public services that keep rural communities strong.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:04:00',
+            'featured'  => false,
+            'body'      => '<p>We report on rural healthcare staffing, volunteer fire halls, arenas and secondary highways across Wheatland, Kneehill, Starland and Newell counties.</p>',
+        ],
+        [
+            'slug'      => 'bad-service-note',
+            'desk'      => 'local-news',
+            'title'     => 'Tips, corrections and reaching Badlands Bulletin',
+            'lede'      => 'How to reach our newsroom from anywhere in southern Alberta.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:05:00',
+            'featured'  => false,
+            'body'      => '<p>Email <a href="mailto:tips@badlandsbulletin.com">tips@badlandsbulletin.com</a> or use our unlogged <a href="/tips">tips form</a>. Corrections stay dated on the record.</p>',
+        ]
+    ],
+];

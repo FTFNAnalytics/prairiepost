@@ -1,0 +1,68 @@
+{
+  "zone": "America/Edmonton",
+  "theme": "#2C1B14",
+  "weather": {
+    "city": "ab-62",
+    "place": "Drumheller"
+  },
+  "palette": {
+    "ink": "#201713",
+    "paper": "#FFFFFF",
+    "wash": "#F6F0E6",
+    "main": "#2C1B14",
+    "accent": "#B03E1E",
+    "muted": "#5E524B",
+    "line": "#D6C9BC"
+  },
+  "desks": {
+    "local-news": "#2C1B14",
+    "agriculture": "#2C1B14",
+    "business": "#2C1B14",
+    "politics": "#2C1B14",
+    "communities": "#2C1B14",
+    "opinion": "#2C1B14"
+  },
+  "desk_labels": {
+    "local-news": "Valley"
+  },
+  "chrome": {
+    "template": "badlands",
+    "nav": [
+      "local-news",
+      "agriculture",
+      "business",
+      "politics",
+      "communities",
+      "opinion"
+    ]
+  },
+  "admin": {
+    "accent": "#2C1B14",
+    "spot": "#B03E1E",
+    "strip": [
+      "#1C100B",
+      "#E5B05C"
+    ],
+    "band": [
+      "#2C1B14",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#3D251C",
+      "#FFFFFF",
+      "#B03E1E",
+      "#FFFFFF"
+    ],
+    "mark": "mark-reversed.svg",
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.03em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
+  }
+}

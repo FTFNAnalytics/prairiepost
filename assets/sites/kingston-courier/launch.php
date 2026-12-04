@@ -1,0 +1,88 @@
+<?php
+return [
+    'site_name' => 'Kingston Courier',
+    'domains' => ['kingstoncourier.ca', 'www.kingstoncourier.ca'],
+    'settings' => [
+        'site_title'         => 'Kingston Courier',
+        'tagline'            => 'The Limestone City, on the record',
+        'meta_description'   => 'Kingston Courier — The Limestone City, on the record',
+        'footer_line'        => 'Kingston, Frontenac County, Queen’s, CFB Kingston and waterfront news every weekday morning.',
+        'contact_email'      => 'tips@kingstoncourier.ca',
+        'newsletter_heading' => 'The Limestone Morning',
+        'newsletter_copy'    => 'Kingston, Frontenac County, Queen’s, CFB Kingston and waterfront news every weekday morning.',
+        'regions'            => 'Kingston',
+    ],
+    'desks' => [
+        ['slug' => 'local-news', 'name' => 'Local News', 'description' => 'Kingston & Frontenac reporting'],
+        ['slug' => 'politics', 'name' => 'Politics', 'description' => "City Hall, Frontenac and Queen's Park"],
+        ['slug' => 'business', 'name' => 'Business', 'description' => 'Port, CFB Kingston and local commerce'],
+        ['slug' => 'culture', 'name' => 'Culture', 'description' => 'Heritage, arts and waterfront'],
+        ['slug' => 'sports', 'name' => 'Sports', 'description' => 'Frontenacs, Gaels and local leagues'],
+        ['slug' => 'opinion', 'name' => 'Opinion', 'description' => 'Signed commentary']
+    ],
+    'sources' => [
+        ['name' => 'City of Kingston', 'url' => 'https://www.cityofkingston.ca/rss', 'desk' => 'local-news']
+    ],
+    'stories' => [
+        [
+            'slug'      => 'kgn-first-editorial',
+            'desk'      => 'opinion',
+            'title'     => 'The Limestone City, on the record.',
+            'lede'      => 'Kingston Courier opens as an independent daily newsroom focused on Ontario Street City Hall, the Lake Ontario waterfront, Queen’s, RMC, CFB Kingston and Frontenac County.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:00:00',
+            'featured'  => true,
+            'body'      => '<p>Kingston is a historic port, university and garrison city whose civic decisions shape eastern Ontario. Kingston Courier launches to cover City Hall, heritage planning, housing, transit and campus governance from primary public records.</p><p>Tips sent to <a href="mailto:tips@kingstoncourier.ca">tips@kingstoncourier.ca</a> are read directly by our editors, and every correction runs dated at the top of the story.</p>',
+        ],
+        [
+            'slug'      => 'kgn-how-we-work',
+            'desk'      => 'local-news',
+            'title'     => 'How Kingston Courier covers City Hall and Frontenac County',
+            'lede'      => 'A guide to our six desks, council-agenda sourcing and how to reach our editors.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:01:00',
+            'featured'  => false,
+            'body'      => '<p>From planning-committee zoning reports and Waaban Crossing traffic counts to Frontenac County budgets, our newsroom works from primary municipal documents.</p>',
+        ],
+        [
+            'slug'      => 'kgn-business-desk-note',
+            'desk'      => 'business',
+            'title'     => 'Waterfront leases, CFB Kingston and eastern Ontario commerce',
+            'lede'      => 'Tracking local employment, tourism, innovation hubs and small-business filings.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:02:00',
+            'featured'  => false,
+            'body'      => '<p>Our Business desk follows Kingston’s defence, healthcare, higher-education and Rideau Canal tourism anchors alongside downtown Princess Street commerce.</p>',
+        ],
+        [
+            'slug'      => 'kgn-politics-desk-note',
+            'desk'      => 'politics',
+            'title'     => 'Ontario Street City Hall and Queen’s Park: our Politics desk',
+            'lede'      => 'Reading municipal capital budgets, heritage bylaws and provincial transfers plainly.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:03:00',
+            'featured'  => false,
+            'body'      => '<p>We attend committee meetings, read staff reports line by line, and track how provincial housing and transit grants land in Kingston.</p>',
+        ],
+        [
+            'slug'      => 'kgn-culture-desk-note',
+            'desk'      => 'culture',
+            'title'     => 'Grand Theatre, Isabel Bader Centre and Kingston’s arts calendar',
+            'lede'      => 'Year-round reporting on heritage limestone venues, galleries and local music.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:04:00',
+            'featured'  => false,
+            'body'      => '<p>Kingston’s arts and heritage institutions deserve steady civic reporting — not just weekend press releases.</p>',
+        ],
+        [
+            'slug'      => 'kgn-service-note',
+            'desk'      => 'local-news',
+            'title'     => 'News tips, corrections and reaching Kingston Courier',
+            'lede'      => 'How to send a tip, request confidentiality, or flag a correction.',
+            'byline'    => 'The Newsroom',
+            'published' => '2026-12-03 12:05:00',
+            'featured'  => false,
+            'body'      => '<p>Send tips to <a href="mailto:tips@kingstoncourier.ca">tips@kingstoncourier.ca</a> or via our unlogged <a href="/tips">tips page</a>. Corrections run dated at the top of every affected story.</p>',
+        ]
+    ],
+];

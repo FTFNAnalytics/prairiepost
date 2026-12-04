@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Western Wire emblem — Rockies and Western Telegraph Compass">
+  <circle cx="100" cy="100" r="96" fill="#1B212B" stroke="#F5F4F2" stroke-width="4"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#C08A2E" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="82" fill="#245A63"/>
+  <!-- Sunset amber horizon glow -->
+  <path d="M36,118 A64,64 0 0,1 164,118 Z" fill="#C08A2E" opacity="0.45"/>
+  <!-- Rocky Mountain silhouette peaks -->
+  <polygon points="18,120 62,62 94,104 126,52 182,120" fill="#1B212B"/>
+  <polygon points="62,62 76,82 64,79 54,84" fill="#F5F4F2"/>
+  <polygon points="126,52 142,76 128,72 116,78" fill="#F5F4F2"/>
+  <!-- Lower slate plain & converging telegraph/rail wire lines -->
+  <path d="M19,118 L181,118 A82,82 0 0,1 19,118 Z" fill="#1B212B"/>
+  <polygon points="94,118 106,118 138,176 62,176" fill="#A23A2E"/>
+  <polygon points="98,118 102,118 110,180 90,180" fill="#F5F4F2"/>
+  <!-- Telegraph signal pulse bars -->
+  <rect x="28" y="114" width="144" height="5" fill="#C08A2E"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#1B212B" stroke-width="3"/>
+</svg>
