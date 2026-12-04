@@ -1,15 +1,15 @@
 <?php
-/* The Bison Bulletin — footer chrome (brand build). Closes <main> and
-   the document. Near-black ground per the package's reverse lockup:
-   the white bison over the stacked name, then the section columns. */
+/* The Bison Bulletin — footer chrome (Toronto Telegraph style, Dec 2026). */
 ?>
 </main>
 <footer class="bsn-foot">
   <div class="cols">
     <div>
-      <a href="/"><img src="<?= e(site_asset('mark-reversed.svg')) ?>" alt=""></a>
-      <div class="name">The <span class="red">Bison</span> Bulletin</div>
-      <p style="font-size:13px;line-height:1.6"><?= e(setting('footer_line', setting('tagline'))) ?></p>
+      <a class="bsn-lock" href="/">
+        <img src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="">
+        <span class="bsn-name"><span class="top">The Bison</span><span class="mid">Bulletin</span><span class="sub"><?= e(setting('tagline')) ?></span></span>
+      </a>
+      <p style="font-size:14px;line-height:1.6;margin-top:10px"><?= e(setting('footer_line', setting('tagline'))) ?></p>
     </div>
     <div>
       <h4>Sections</h4>
@@ -21,6 +21,7 @@
       <h4>The Bulletin</h4>
       <a href="<?= e(url('tips')) ?>">News tips</a>
       <a href="<?= e(url('corrections')) ?>">Corrections</a>
+      <a href="<?= e(url('standards')) ?>">Editorial standards</a>
       <a href="<?= e(url('search')) ?>">Search the archive</a>
       <a href="/admin/">Newsroom sign-in</a>
     </div>
@@ -28,11 +29,12 @@
       <h4>Follow</h4>
       <a href="<?= e(url('newsletter/')) ?>"><?= e(setting('newsletter_heading', 'The Morning Bulletin')) ?></a>
       <a href="<?= e(url('feed/')) ?>">RSS</a>
+      <a href="<?= e(url('privacy')) ?>">Privacy</a>
     </div>
   </div>
   <div class="legal">
-    <span>&copy; <?= e(date('Y')) ?> <?= e($siteTitle) ?> &middot; Manitoba</span>
-    <span><?= e(setting('tagline')) ?></span>
+    <span>&copy; <?= e(date('Y')) ?> <?= e($siteTitle) ?> &middot; Winnipeg · Manitoba</span>
+    <span class="strong">Manitoba News You Can Trust · Independent</span>
   </div>
 </footer>
 </body>

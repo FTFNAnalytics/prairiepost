@@ -1,40 +1,40 @@
+<?php
+/* The London Lookout — footer chrome (Toronto Telegraph style, Dec 2026). */
+?>
 </main>
-<footer class="ll-foot">
-  <div class="in">
+<footer class="lko-foot">
+  <div class="cols">
     <div>
-      <?php
-      $llW = preg_split('/\s+/', trim($siteTitle)) ?: [];
-      $llN = array_pop($llW) ?: $siteTitle;
-      $llT = implode(' ', $llW);
-      ?>
-      <?php if ($llT !== ''): ?><div class="the"><?= e($llT) ?></div><?php endif; ?>
-      <div class="name"><?= e($llN) ?></div>
-      <p><?= e(setting('footer_line', setting('tagline'))) ?></p>
+      <a class="lko-lock" href="/">
+        <img src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="">
+        <span class="lko-name"><span class="top">The London</span><span class="mid">Lookout</span><span class="sub"><?= e(setting('tagline')) ?></span></span>
+      </a>
+      <p style="font-size:14px;line-height:1.6;margin-top:10px"><?= e(setting('footer_line', setting('tagline'))) ?></p>
     </div>
-    <div class="cols">
-      <div class="col">
-        <h4>Sections</h4>
-        <?php foreach (pp_nav_categories() as $cat): ?>
-        <a href="<?= e(url('desk/' . $cat['slug'])) ?>"><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
-        <?php endforeach; ?>
-      </div>
-      <div class="col">
-        <h4>The newsroom</h4>
-        <a href="<?= e(url('tips')) ?>">Send a tip</a>
-        <a href="<?= e(url('corrections')) ?>">Corrections</a>
-        <a href="<?= e(url('search')) ?>">Search the archive</a>
-        <a href="/admin/">Newsroom sign-in</a>
-      </div>
-      <div class="col">
-        <h4>Follow</h4>
-        <a href="<?= e(url('newsletter/')) ?>"><?= e(setting('newsletter_heading', 'The Daily Lookout')) ?></a>
-        <a href="<?= e(url('feed/')) ?>">RSS</a>
-      </div>
+    <div>
+      <h4>Sections</h4>
+      <?php foreach (pp_nav_categories() as $cat): ?>
+      <a href="<?= e(url('desk/' . $cat['slug'])) ?>"><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
+      <?php endforeach; ?>
+    </div>
+    <div>
+      <h4>The Lookout</h4>
+      <a href="<?= e(url('tips')) ?>">News tips</a>
+      <a href="<?= e(url('corrections')) ?>">Corrections</a>
+      <a href="<?= e(url('standards')) ?>">Editorial standards</a>
+      <a href="<?= e(url('search')) ?>">Search the archive</a>
+      <a href="/admin/">Newsroom sign-in</a>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <a href="<?= e(url('newsletter/')) ?>"><?= e(setting('newsletter_heading', 'The Forest City Brief')) ?></a>
+      <a href="<?= e(url('feed/')) ?>">RSS</a>
+      <a href="<?= e(url('privacy')) ?>">Privacy</a>
     </div>
   </div>
-  <div class="base">
-    <span>&copy; <?= e(date('Y')) ?> <?= e($siteTitle) ?> &middot; London, Ontario</span>
-    <span>Errors are corrected at the top of the story, dated.</span>
+  <div class="legal">
+    <span>&copy; <?= e(date('Y')) ?> <?= e($siteTitle) ?> &middot; London · Forest City · Ontario</span>
+    <span class="strong">Eyes on the Forest City · Independent Local Journalism</span>
   </div>
 </footer>
 </body>

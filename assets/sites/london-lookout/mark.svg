@@ -1,7 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none">
-  <!-- The lookout frame: horizon, skyline, and the point being watched (brand §01). -->
-  <rect x="1.5" y="1.5" width="49" height="49" rx="7" stroke="#1E4D38" stroke-width="2.2"/>
-  <path d="M11 34.5h30" stroke="#1E4D38" stroke-width="2.2"/>
-  <path d="M11 34.5 20.5 22l6.5 7.5L34 18l7 16.5" stroke="#5E8A6F" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
-  <circle cx="37.5" cy="14" r="3.5" fill="#1E4D38"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="The London Lookout emblem — Forest City and Forks of the Thames">
+  <!-- Outer Forest City civic seal -->
+  <circle cx="100" cy="100" r="96" fill="#123324"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#E8C66A" stroke-width="2.5"/>
+  <!-- Soft morning sky disc -->
+  <circle cx="100" cy="100" r="82" fill="#2A6047"/>
+  <!-- Thames Gold sunrise behind skyline & canopy -->
+  <path d="M52,118 A48,48 0 0,1 148,118 Z" fill="#D8B04A" opacity="0.55"/>
+  <path d="M68,118 A32,32 0 0,1 132,118 Z" fill="#E8C66A"/>
+  <!-- London skyline & lookout tower silhouette -->
+  <rect x="92" y="42" width="16" height="76" fill="#123324"/>
+  <polygon points="90,44 100,32 110,44" fill="#123324"/>
+  <rect x="98" y="49" width="4" height="10" fill="#E8C66A"/>
+  <rect x="74" y="66" width="14" height="52" fill="#1E4D38"/>
+  <rect x="112" y="72" width="15" height="46" fill="#1E4D38"/>
+  <!-- Layered Forest City oak canopy -->
+  <circle cx="48" cy="106" r="22" fill="#1E4D38"/>
+  <circle cx="72" cy="102" r="20" fill="#123324"/>
+  <circle cx="128" cy="102" r="20" fill="#123324"/>
+  <circle cx="152" cy="106" r="22" fill="#1E4D38"/>
+  <!-- Lower riverbank ground -->
+  <path d="M19,116 L181,116 A82,82 0 0,1 19,116 Z" fill="#123324"/>
+  <!-- Forks of the Thames converging river -->
+  <path d="M46,120 Q78,132 100,148 Q122,132 154,120" fill="none" stroke="#DCE8DE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100,146 L100,178" fill="none" stroke="#DCE8DE" stroke-width="11" stroke-linecap="round"/>
+  <path d="M56,122 Q80,133 100,147 Q120,133 144,122" fill="none" stroke="#E8C66A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Inner framing ring -->
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#123324" stroke-width="3"/>
 </svg>

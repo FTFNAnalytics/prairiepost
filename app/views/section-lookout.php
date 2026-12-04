@@ -1,76 +1,24 @@
 <?php
-/**
- * The London Lookout — section front (site canvas §isSection).
- * Included by section.php; $cat, $posts, $page, $pages resolved.
- *
- * Section header with its standing description and story count, an
- * image lead, then the thumbnail list. The "next at city hall" panel is
- * settings-driven and appears on the City Hall desk only.
- */
-$llLead = $posts[0] ?? null;
-$llRest = array_slice($posts, 1);
-$llArt = fn (array $p) => $p['image'] ?: site_asset('img/skyline-night.svg');
-// "Next at City Hall" is gone with the front's council tracker (25 Nov
-// 2026): only the launch pack ever filled it, with September dates.
-$llCount = count_posts_in_category((int) $cat['id']);
+/* The London Lookout — section front (Toronto Telegraph style, Dec 2026). */
+$chip = static function (array $p): string { $sl = (string) ($p['category_slug'] ?? ''); if ($sl === 'opinion' || $sl === 'business') return 'lko-chip lko-chip--acc'; if ($sl === 'city-hall' || $sl === 'events') return 'lko-chip lko-chip--sec'; if ($sl === 'sports') return 'lko-chip lko-chip--alt'; return 'lko-chip'; };
 ?>
-
-<div class="ll-sec ll-wrap">
-  <header class="ll-sechead">
+<div class="lko-wrap" style="padding-bottom:16px">
+  <div class="lko-ttl" style="margin-top:26px"><h2><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></h2></div>
+  <?php foreach ($posts as $pItem): ?>
+  <article class="lko-row<?= $pItem['image'] ? '' : ' noart' ?>">
     <div>
-      <span class="ll-kick">Section</span>
-      <h1><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></h1>
-      <?php if (!empty($cat['description'])): ?><p><?= e($cat['description']) ?></p><?php endif; ?>
+      <span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) $pItem['category_name'])) ?></span>
+      <h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3>
+      <?php if ($pItem['lede']): ?><p><?= e($pItem['lede']) ?></p><?php endif; ?>
+      <span class="meta"><?= dateline($pItem) ?></span>
     </div>
-    <span class="count"><?= e(number_format($llCount)) ?> <?= $llCount === 1 ? 'story' : 'stories' ?></span>
-  </header>
-
-  <div class="ll-artgrid" style="padding-top:26px">
-    <div>
-      <?php if ($llLead): ?>
-      <article class="ll-seclead" style="padding-top:0">
-        <figure><img src="<?= e($llArt($llLead)) ?>" alt=""></figure>
-        <div>
-          <span class="ll-kick"><?= e($llLead['dateline'] ?: pp_desk_label($cat['slug'], $cat['name'])) ?></span>
-          <h2 style="margin-top:11px"><a href="<?= e(post_href($llLead)) ?>" style="color:inherit"><?= e($llLead['title']) ?></a></h2>
-          <?php if ($llLead['lede']): ?><p><?= e(excerpt($llLead['lede'], 190)) ?></p><?php endif; ?>
-          <p class="ll-meta" style="margin-top:11px"><?php if ($llLead['byline']): ?>By <?= e($llLead['byline']) ?> · <?php endif; ?><?= e(read_minutes($llLead)) ?> min</p>
-        </div>
-      </article>
-      <?php endif; ?>
-
-      <?php if ($llRest): ?>
-      <div class="ll-rule" style="margin-top:26px"></div>
-      <div class="ll-list">
-        <?php foreach ($llRest as $p): ?>
-        <article>
-          <figure><img src="<?= e($llArt($p)) ?>" alt=""></figure>
-          <div>
-            <span class="ll-kick ll-kick--n"><?= e($p['dateline'] ?: pp_desk_label($p['category_slug'], $p['category_name'])) ?></span>
-            <h2 style="margin-top:8px"><a href="<?= e(post_href($p)) ?>" style="color:inherit"><?= e($p['title']) ?></a></h2>
-            <?php if ($p['lede']): ?><p><?= e(excerpt($p['lede'], 130)) ?></p><?php endif; ?>
-            <p class="ll-meta" style="margin-top:8px"><?php if ($p['byline']): ?>By <?= e($p['byline']) ?> · <?php endif; ?><?= e(pp_date('j F', strtotime((string) $p['published_at']))) ?></p>
-          </div>
-        </article>
-        <?php endforeach; ?>
-      </div>
-      <?php endif; ?>
-
-      <?php if (!$posts): ?>
-      <p class="ll-empty">Nothing on this desk yet — the newsroom is on it.</p>
-      <?php endif; ?>
-
-      <?php if (($pages ?? 1) > 1 && ($page ?? 1) < $pages): ?>
-      <div class="ll-more"><a class="ll-btn" href="<?= e(url('desk/' . $cat['slug'])) ?>?page=<?= (int) $page + 1 ?>">Load more <?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a></div>
-      <?php endif; ?>
-    </div>
-
-    <aside class="ll-aside">
-      <div class="ll-digest">
-        <span class="ll-kick"><?= e(setting('newsletter_heading', 'The 7am digest')) ?></span>
-        <p><?= e(setting('newsletter_copy', 'Everything London needs to know, in one email before work.')) ?></p>
-        <a class="ll-btn" href="<?= e(url('newsletter/')) ?>">Subscribe free</a>
-      </div>
-    </aside>
-  </div>
+    <?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?>
+  </article>
+  <?php endforeach; ?>
+  <?php if (!$posts): ?>
+  <div class="lko-empty">Nothing filed on this London desk yet.</div>
+  <?php endif; ?>
+  <?php if (($pages ?? 1) > 1 && ($page ?? 1) < $pages): ?>
+  <div style="margin:22px 0"><a class="lko-btn" href="<?= e(url('desk/' . $cat['slug'])) ?>?page=<?= (int) $page + 1 ?>">More <?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a></div>
+  <?php endif; ?>
 </div>

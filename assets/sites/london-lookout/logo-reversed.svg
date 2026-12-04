@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 132" width="540" height="132" role="img" aria-label="The London Lookout (reversed)">
+  <rect width="540" height="132" fill="#123324"/>
+  <g transform="translate(8,8) scale(0.58)"><circle cx="100" cy="100" r="96" fill="#123324" stroke="#F4F6F1" stroke-width="4"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#E8C66A" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="80" fill="#2A6047"/>
+  <path d="M54,118 A46,46 0 0,1 146,118 Z" fill="#D8B04A" opacity="0.55"/>
+  <path d="M70,118 A30,30 0 0,1 130,118 Z" fill="#E8C66A"/>
+  <rect x="92" y="44" width="16" height="74" fill="#123324"/>
+  <polygon points="90,46 100,34 110,46" fill="#123324"/>
+  <rect x="98" y="51" width="4" height="10" fill="#E8C66A"/>
+  <rect x="74" y="68" width="14" height="50" fill="#1E4D38"/>
+  <rect x="112" y="74" width="15" height="44" fill="#1E4D38"/>
+  <circle cx="50" cy="106" r="21" fill="#1E4D38"/>
+  <circle cx="73" cy="102" r="19" fill="#123324"/>
+  <circle cx="127" cy="102" r="19" fill="#123324"/>
+  <circle cx="150" cy="106" r="21" fill="#1E4D38"/>
+  <path d="M21,116 L179,116 A80,80 0 0,1 21,116 Z" fill="#123324"/>
+  <path d="M48,120 Q78,132 100,148 Q122,132 152,120" fill="none" stroke="#DCE8DE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100,146 L100,176" fill="none" stroke="#DCE8DE" stroke-width="11" stroke-linecap="round"/>
+  <path d="M58,122 Q80,133 100,147 Q120,133 142,122" fill="none" stroke="#E8C66A" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#123324" stroke-width="3"/></g>
+  <text x="142" y="54" font-family="'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif" font-weight="700" font-size="44" letter-spacing="1.2" fill="#FFFFFF">THE LONDON</text>
+  <text x="142" y="96" font-family="'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif" font-weight="700" font-size="44" letter-spacing="1.2" fill="#E8C66A">LOOKOUT</text>
+  <text x="143" y="118" font-family="'IBM Plex Mono', ui-monospace, monospace" font-weight="600" font-size="11.5" letter-spacing="2.2" fill="#A8B6C4">EYES ON THE FOREST CITY</text>
+</svg>
