@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none">
-  <rect width="52" height="52" rx="8" fill="#1E4D38"/>
-  <path d="M9 36h34" stroke="#D8B04A" stroke-width="2.8"/>
-  <path d="M9 36 20.5 20l7.5 8.6L36 14l8 22" stroke="#F1F5EB" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
-  <circle cx="40" cy="10.5" r="4" fill="#D8B04A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="The London Lookout favicon">
+  <rect width="64" height="64" rx="12" fill="#123324"/>
+  <path d="M14,38 A18,18 0 0,1 50,38 Z" fill="#E8C66A"/>
+  <rect x="28" y="13" width="8" height="25" fill="#1E4D38"/>
+  <polygon points="27,14 32,8 37,14" fill="#1E4D38"/>
+  <rect x="30.5" y="17" width="3" height="5" fill="#E8C66A"/>
+  <circle cx="18" cy="34" r="9" fill="#2A6047"/>
+  <circle cx="46" cy="34" r="9" fill="#2A6047"/>
+  <rect x="6" y="37" width="52" height="21" rx="4" fill="#123324"/>
+  <path d="M16,41 Q26,46 32,50 Q38,46 48,41" fill="none" stroke="#DCE8DE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32,49 L32,58" fill="none" stroke="#DCE8DE" stroke-width="5" stroke-linecap="round"/>
 </svg>

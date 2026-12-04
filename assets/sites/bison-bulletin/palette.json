@@ -1,23 +1,26 @@
 {
   "zone": "America/Winnipeg",
   "theme": "#8B0000",
-  "weather": {"city": "mb-38", "place": "Winnipeg"},
+  "weather": {
+    "city": "mb-38",
+    "place": "Winnipeg"
+  },
   "palette": {
-    "ink":     "#111111",
-    "cream":   "#F5F5DC",
-    "red":     "#8B0000",
+    "ink": "#111111",
+    "cream": "#F5F5DC",
+    "red": "#8B0000",
     "reddark": "#6B0000",
-    "brown":   "#4A2F1A",
-    "muted":   "#5F5A4E",
-    "line":    "#E3DCC4"
+    "brown": "#4A2F1A",
+    "muted": "#5F5A4E",
+    "line": "#E3DCC4"
   },
   "desks": {
     "local-news": "#8B0000",
-    "politics":   "#8B0000",
-    "business":   "#8B0000",
-    "sports":     "#8B0000",
-    "culture":    "#8B0000",
-    "opinion":    "#8B0000"
+    "politics": "#8B0000",
+    "business": "#8B0000",
+    "sports": "#8B0000",
+    "culture": "#8B0000",
+    "opinion": "#8B0000"
   },
   "desk_labels": {
     "local-news": "News",
@@ -25,16 +28,40 @@
   },
   "chrome": {
     "template": "bison",
-    "nav": ["local-news", "politics", "business", "sports", "culture", "opinion"]
+    "nav": [
+      "local-news",
+      "politics",
+      "business",
+      "sports",
+      "culture",
+      "opinion"
+    ]
   },
   "admin": {
     "accent": "#8B0000",
     "spot": "#4A2F1A",
-    "strip": ["#FFFFFF", "#5F5A4E"],
-    "band": ["#8B0000", "#FFFFFF"],
-    "nav": ["#6B0000", "#FFFFFF"],
+    "strip": [
+      "#FFFFFF",
+      "#5F5A4E"
+    ],
+    "band": [
+      "#8B0000",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#6B0000",
+      "#FFFFFF"
+    ],
     "mark": "mark-reversed.svg",
-    "wordmark": {"font": "'Montserrat', 'Helvetica Neue', Arial, sans-serif", "weight": 700, "spacing": "0.01em"},
-    "fonts": {"heading": "'Montserrat', 'Helvetica Neue', Arial, sans-serif", "body": "'Open Sans', 'Helvetica Neue', Arial, sans-serif"}
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.03em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
   }
 }
