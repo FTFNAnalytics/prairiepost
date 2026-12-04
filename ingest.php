@@ -476,7 +476,10 @@ pp_ingest_audit($siteId, (string) $agent['name'], 'ingest', $slug,
                 : 'filed as draft')),
     $postId, $now);
 
-$out = ['ok' => true, 'id' => $postId, 'slug' => $slug, 'status' => $status, 'lang' => $lang];
+$out = ['ok' => true, 'id' => $postId, 'slug' => $slug, 'status' => $status];
+if ($rawLang !== '' || $lang !== $siteDefaultLang) {
+    $out['lang'] = $lang;
+}
 if ($translationGroup !== '') {
     $out['translation_group'] = $translationGroup;
 }
