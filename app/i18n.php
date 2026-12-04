@@ -22,35 +22,238 @@
  *              These wrap it and fall back to date() when intl is absent.
  */
 
-/** The current paper's language tag: 'en' unless its palette says otherwise. */
-function pp_lang(): string
+/** Read a specific site's palette.json chrome.lang without switching global site context. */
+function pp_site_default_lang_for(string $siteSlug): string
 {
-    static $lang = null;
-    if ($lang === null) {
-        // feed.php and sitemap.php never load ui.php, so pp_chrome() may not
-        // exist yet. Read the palette directly rather than assuming it does.
-        $l = 'en';
-        if (function_exists('pp_chrome')) {
-            $l = (string) (pp_chrome('lang') ?? 'en');
-        } elseif (function_exists('pp_brand_file')) {
-            $l = (string) (pp_brand_file()['chrome']['lang'] ?? 'en');
-        }
-        $lang = preg_match('/^[a-z]{2}(-[A-Za-z]{2})?$/', $l) ? $l : 'en';
+    static $cache = [];
+    if (isset($cache[$siteSlug])) {
+        return $cache[$siteSlug];
     }
-    return $lang;
+    $path = PP_ROOT . '/assets/sites/' . basename($siteSlug) . '/palette.json';
+    $l = 'en';
+    if ($siteSlug !== '' && is_file($path)) {
+        $data = json_decode((string) file_get_contents($path), true);
+        if (is_array($data)) {
+            $l = (string) ($data['chrome']['lang'] ?? 'en');
+        }
+    }
+    return $cache[$siteSlug] = preg_match('/^[a-z]{2}(-[A-Za-z]{2})?$/', $l) ? $l : 'en';
 }
 
-/** The ICU locale to format dates and times in — Quebec French, not France. */
+/** Read a specific site's allowed language list from palette.json (default first). */
+function pp_site_languages_for(string $siteSlug): array
+{
+    static $cache = [];
+    if (isset($cache[$siteSlug])) {
+        return $cache[$siteSlug];
+    }
+    $def = pp_site_default_lang_for($siteSlug);
+    $langs = [$def];
+    $path = PP_ROOT . '/assets/sites/' . basename($siteSlug) . '/palette.json';
+    if ($siteSlug !== '' && is_file($path)) {
+        $data = json_decode((string) file_get_contents($path), true);
+        $raw = is_array($data) ? ($data['chrome']['languages'] ?? null) : null;
+        if (is_array($raw)) {
+            foreach ($raw as $code) {
+                $code = strtolower(trim((string) $code));
+                if (preg_match('/^[a-z]{2}$/', $code) && !in_array($code, $langs, true)) {
+                    $langs[] = $code;
+                }
+            }
+        }
+    }
+    return $cache[$siteSlug] = $langs;
+}
+
+/** The current paper's default language tag from palette.json ('en' unless set). */
+function pp_default_lang(): string
+{
+    static $cache = [];
+    $slug = function_exists('current_site') ? (string) (current_site()['slug'] ?? '') : '';
+    if (isset($cache[$slug])) {
+        return $cache[$slug];
+    }
+    $l = 'en';
+    if (function_exists('pp_chrome')) {
+        $l = (string) (pp_chrome('lang') ?? 'en');
+    } elseif (function_exists('pp_brand_file')) {
+        $l = (string) (pp_brand_file()['chrome']['lang'] ?? 'en');
+    }
+    return $cache[$slug] = preg_match('/^[a-z]{2}(-[A-Za-z]{2})?$/', $l) ? $l : 'en';
+}
+
+/** Supported language codes for the current paper (ordered; default first). */
+function pp_site_languages(): array
+{
+    static $cache = [];
+    $slug = function_exists('current_site') ? (string) (current_site()['slug'] ?? '') : '';
+    if (isset($cache[$slug])) {
+        return $cache[$slug];
+    }
+    $def = pp_default_lang();
+    $raw = null;
+    if (function_exists('pp_chrome')) {
+        $raw = pp_chrome('languages');
+    } elseif (function_exists('pp_brand_file')) {
+        $raw = pp_brand_file()['chrome']['languages'] ?? null;
+    }
+    $langs = [$def];
+    if (is_array($raw)) {
+        foreach ($raw as $code) {
+            $code = strtolower(trim((string) $code));
+            if (preg_match('/^[a-z]{2}$/', $code) && !in_array($code, $langs, true)) {
+                $langs[] = $code;
+            }
+        }
+    }
+    return $cache[$slug] = $langs;
+}
+
+/** True when the current paper serves more than one language edition. */
+function pp_is_multilingual(): bool
+{
+    return count(pp_site_languages()) > 1;
+}
+
+/** The active language tag for this request ('en' unless palette or URL prefix says otherwise). */
+function pp_lang(): string
+{
+    $req = strtolower(trim((string) ($_GET['_lang'] ?? '')));
+    if ($req !== '' && in_array($req, pp_site_languages(), true)) {
+        return $req;
+    }
+    return pp_default_lang();
+}
+
+/** The ICU locale to format dates and times in. */
 function pp_locale(): string
 {
     return match (pp_lang()) {
         'fr' => 'fr_CA',
+        'pa' => 'pa_IN',
+        'zh' => 'zh_Hans_CA',
+        'ko' => 'ko_KR',
         default => 'en_CA',
     };
 }
 
+/** BCP-47 hreflang tag for a language code. */
+function pp_hreflang(string $code): string
+{
+    return match ($code) {
+        'fr' => 'fr-CA',
+        'pa' => 'pa',
+        'zh' => 'zh-Hans',
+        'ko' => 'ko',
+        default => 'en-CA',
+    };
+}
+
+/** Native endonym label for the language switcher. */
+function pp_lang_label(string $code): string
+{
+    return match ($code) {
+        'fr' => 'Français',
+        'pa' => 'ਪੰਜਾਬੀ',
+        'zh' => '中文',
+        'ko' => '한국어',
+        default => 'English',
+    };
+}
+
+/** Build a relative URL for a specific language edition on the current paper. */
+function pp_lang_url(string $code, string $path = '', ?string $defaultLang = null): string
+{
+    $clean = ltrim($path, '/');
+    $def = $defaultLang ?? pp_default_lang();
+    if ($code === $def) {
+        return '/' . $clean;
+    }
+    return $clean === '' ? '/' . $code . '/' : '/' . $code . '/' . $clean;
+}
+
 /**
- * A chrome string in the paper's language.
+ * Render an accessible language switcher for multilingual papers.
+ * Returns '' on single-language sites so their HTML is unchanged.
+ */
+function pp_lang_switcher_html(?array $post = null): string
+{
+    if (!pp_is_multilingual()) {
+        return '';
+    }
+    $active = pp_lang();
+    $trans = [];
+    if ($post && !empty($post['translation_group']) && function_exists('post_translations')) {
+        $trans = post_translations((string) $post['translation_group']);
+    }
+    $parts = [];
+    foreach (pp_site_languages() as $code) {
+        $hasArticle = isset($trans[$code]);
+        $href = $hasArticle
+            ? pp_lang_url($code, 'story/' . $trans[$code])
+            : pp_lang_url($code, '');
+        $label = e(pp_lang_label($code));
+        if ($code === $active) {
+            $parts[] = '<span class="pp-lang-cur" lang="' . e($code) . '" aria-current="true">' . $label . '</span>';
+        } else {
+            $titleAttr = ($post && !$hasArticle) ? ' title="' . e(pp_lang_label($code) . ' edition front page') . '"' : '';
+            $parts[] = '<a class="pp-lang-link" href="' . e($href) . '" hreflang="' . e(pp_hreflang($code)) . '" lang="' . e($code) . '"' . $titleAttr . '>' . $label . '</a>';
+        }
+    }
+    return '<span class="pp-lang-switch" role="navigation" aria-label="Language">' . implode('<span class="pp-lang-sep" aria-hidden="true">·</span>', $parts) . '</span>';
+}
+
+/**
+ * Emit <link rel="alternate" hreflang="..."> tags on multilingual papers.
+ * On article pages, emit ONLY real published counterparts (including self) —
+ * never point an article alternate at a homepage, draft, or 404.
+ */
+function pp_hreflang_links_html(?array $post = null): string
+{
+    if (!pp_is_multilingual() || !function_exists('site_url')) {
+        return '';
+    }
+    $allowed = pp_site_languages();
+    if ($post !== null) {
+        $postLang = (string) ($post['lang'] ?? pp_default_lang());
+        $trans = [];
+        if (!empty($post['translation_group']) && function_exists('post_translations')) {
+            $trans = post_translations((string) $post['translation_group']);
+        }
+        // Only emit article alternates when at least one real published
+        // counterpart exists alongside self.
+        $valid = [];
+        foreach ($allowed as $code) {
+            if ($code === $postLang && !empty($post['slug'])) {
+                $valid[$code] = (string) $post['slug'];
+            } elseif (isset($trans[$code])) {
+                $valid[$code] = $trans[$code];
+            }
+        }
+        if (count($valid) < 2) {
+            return '';
+        }
+        $out = '';
+        foreach ($valid as $code => $slug) {
+            $rel = pp_lang_url($code, 'story/' . $slug);
+            $out .= '<link rel="alternate" hreflang="' . e(pp_hreflang($code)) . '" href="' . e(site_url() . $rel) . '">' . "\n";
+        }
+        return $out;
+    }
+    // Edition front page alternates (only emitted on front pages).
+    if (empty($GLOBALS['pp_front_page'])) {
+        return '';
+    }
+    $out = '';
+    foreach ($allowed as $code) {
+        $rel = pp_lang_url($code, '');
+        $out .= '<link rel="alternate" hreflang="' . e(pp_hreflang($code)) . '" href="' . e(site_url() . $rel) . '">' . "\n";
+    }
+    return $out;
+}
+
+/**
+ * A chrome string in the active edition's language.
  *
  * The key IS the English string, so an untranslated key renders correctly in
  * English rather than as a missing-token placeholder. That also means adding a
@@ -58,12 +261,13 @@ function pp_locale(): string
  */
 function pp_t(string $key): string
 {
-    static $table = null;
-    if ($table === null) {
-        $file = PP_ROOT . '/app/lang/' . pp_lang() . '.php';
-        $table = is_file($file) ? require $file : [];
+    static $tables = [];
+    $lang = pp_lang();
+    if (!isset($tables[$lang])) {
+        $file = PP_ROOT . '/app/lang/' . $lang . '.php';
+        $tables[$lang] = is_file($file) ? require $file : [];
     }
-    return $table[$key] ?? $key;
+    return $tables[$lang][$key] ?? $key;
 }
 
 /**

@@ -24,6 +24,7 @@
   },
   "chrome": {
     "template": "surrey",
+    "languages": ["en", "pa"],
     "nav": ["local-news", "city-hall", "development", "education", "sports", "opinion"]
   },
   "admin": {

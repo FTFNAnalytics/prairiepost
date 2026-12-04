@@ -25,15 +25,20 @@ if (!$post) {
     exit;
 }
 
-$canonical = site_url() . '/story/' . $post['slug'];
+$postLang = (string) ($post['lang'] ?? pp_default_lang());
+$canonical = site_url() . pp_lang_url($postLang, 'story/' . $post['slug']);
 // The home-paper canonical: a widely-syndicated story can name one paper
 // home, and the other copies point their rel=canonical there so a single
-// paper accrues the ranking. Needs the home site's public domain
-// (sites.domain); without one this stays safely self-canonical.
+// paper accrues the ranking. Only cross-canonicalize when the home site
+// actually serves this article's language; otherwise stay self-canonical.
 if (!empty($post['canonical_site_id']) && (int) $post['canonical_site_id'] !== current_site_id()) {
     $homeDomain = pp_site_domain((int) $post['canonical_site_id']);
-    if ($homeDomain !== '') {
-        $canonical = 'https://' . $homeDomain . '/story/' . $post['slug'];
+    $homeRow = db()->prepare('SELECT slug FROM sites WHERE id = ? LIMIT 1');
+    $homeRow->execute([(int) $post['canonical_site_id']]);
+    $homeSlug = (string) ($homeRow->fetchColumn() ?: '');
+    if ($homeDomain !== '' && $homeSlug !== '' && in_array($postLang, pp_site_languages_for($homeSlug), true)) {
+        $homeDef = pp_site_default_lang_for($homeSlug);
+        $canonical = 'https://' . $homeDomain . pp_lang_url($postLang, 'story/' . $post['slug'], $homeDef);
     }
 }
 $tags = tags_for_post((int) $post['id']);
@@ -61,6 +66,7 @@ $jsonld = [
     '@context' => 'https://schema.org',
     '@type'    => 'NewsArticle',
     'headline' => $post['title'],
+    'inLanguage' => pp_hreflang($postLang),
     'description' => $post['meta_description'] ?: excerpt((string) $post['lede'], 155),
     'datePublished' => date('c', strtotime($post['published_at'])),
     'dateModified'  => date('c', strtotime($post['updated_at'] ?: $post['published_at'])),
@@ -101,6 +107,8 @@ if ($post['dateline']) {
 if (pp_chrome('template') === 'turtleisland') {
     $GLOBALS['ppTiMast'] = 'slim';
 }
+
+$GLOBALS['pp_current_post'] = $post;
 
 page_header([
     'title'          => $post['title'],

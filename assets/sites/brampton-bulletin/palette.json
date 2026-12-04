@@ -26,6 +26,7 @@
   },
   "chrome": {
     "template": "bulletin",
+    "languages": ["en", "pa"],
     "trending": true,
     "nav": ["city-hall", "peel-courts", "transit", "housing", "business", "sports", "opinion"],
     "gta_desk": "gta",

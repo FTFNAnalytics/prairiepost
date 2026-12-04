@@ -8,19 +8,25 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 
 $base = site_url();
 $rows = [];
-$rows[] = [$base . '/', date('Y-m-d'), 'hourly', '1.0'];
-foreach (categories_all() as $cat) {
-    $rows[] = [$base . '/desk/' . $cat['slug'], date('Y-m-d'), 'daily', '0.7'];
+foreach (pp_site_languages() as $lCode) {
+    $rows[] = [$base . pp_lang_url($lCode, ''), date('Y-m-d'), 'hourly', '1.0'];
+    foreach (categories_all() as $cat) {
+        $rows[] = [$base . pp_lang_url($lCode, 'desk/' . $cat['slug']), date('Y-m-d'), 'daily', '0.7'];
+    }
 }
 // Wire links redirect to their source outlet, so they stay out of the sitemap.
-$stmt = db()->prepare("SELECT p.slug, p.published_at, p.updated_at FROM posts p
+$stmt = db()->prepare("SELECT p.slug, p.lang, p.published_at, p.updated_at FROM posts p
     JOIN post_sites ps ON ps.post_id = p.id AND ps.site_id = " . current_site_id() . "
     WHERE p.status = 'published' AND p.published_at <= ? AND p.post_type != 'link'
     ORDER BY p.published_at DESC LIMIT 5000");
 $stmt->execute([now()]);
 foreach ($stmt as $post) {
+    $pLang = (string) ($post['lang'] ?? pp_default_lang());
+    if (!in_array($pLang, pp_site_languages(), true)) {
+        $pLang = pp_default_lang();
+    }
     $rows[] = [
-        $base . '/story/' . $post['slug'],
+        $base . pp_lang_url($pLang, 'story/' . $post['slug']),
         date('Y-m-d', strtotime($post['updated_at'] ?: $post['published_at'])),
         'monthly',
         '0.6',

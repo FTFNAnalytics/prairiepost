@@ -26,6 +26,7 @@
   },
   "chrome": {
     "template": "pacific",
+    "languages": ["en", "zh", "ko"],
     "trending": true,
     "nav": ["news", "bc-news", "environment", "politics", "business", "culture", "sports", "opinion"],
     "crosshead": "Across British Columbia"

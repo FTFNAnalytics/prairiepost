@@ -225,7 +225,7 @@ function page_header(array $meta = [], string $activeDesk = ''): void
 <?php if ($private || !pp_indexing_enabled()): ?><meta name="robots" content="noindex, nofollow">
 <?php endif; ?><?php if ($description !== ''): ?><meta name="description" content="<?= e($description) ?>">
 <?php endif; ?><link rel="canonical" href="<?= e($canonical) ?>">
-<?php pp_emit_icon_tags(); ?>
+<?= pp_hreflang_links_html($GLOBALS['pp_current_post'] ?? null) ?><?php pp_emit_icon_tags(); ?>
 <link rel="alternate" type="application/rss+xml" title="<?= e($siteTitle) ?>" href="<?= e(site_url()) ?>/feed/">
 <link rel="stylesheet" href="/assets/css/prairie.css">
 <?php

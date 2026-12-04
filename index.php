@@ -22,15 +22,18 @@ $weather = pp_weather_today();
 
 $GLOBALS['pp_front_page'] = true;
 
+$frontCanonical = site_url() . pp_lang_url(pp_lang(), '');
+
 page_header([
     'description' => setting('meta_description'),
+    'canonical'   => $frontCanonical,
     'jsonld' => [
         '@context'    => 'https://schema.org',
         '@type'       => 'NewsMediaOrganization',
         'name'        => setting('site_title', 'The Prairie Dispatch'),
-        'url'         => site_url(),
+        'url'         => $frontCanonical,
         'slogan'      => setting('tagline', 'News to the horizon'),
-        'inLanguage'  => str_replace('_', '-', pp_locale()),
+        'inLanguage'  => pp_hreflang(pp_lang()),
         'publishingPrinciples' => site_url() . '/standards',
         'correctionsPolicy'    => site_url() . '/corrections',
         'ownershipFundingInfo' => site_url() . '/about',

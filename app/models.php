@@ -12,7 +12,35 @@ const PP_POST_JOINS = ' LEFT JOIN categories c ON c.id = p.category_id
 
 function pp_published_where(): string
 {
-    return "p.status = 'published' AND p.published_at <= ?";
+    $w = "p.status = 'published' AND p.published_at <= ?";
+    if (function_exists('pp_is_multilingual') && pp_is_multilingual()) {
+        $lang = pp_lang();
+        if (preg_match('/^[a-z]{2}(-[A-Za-z]{2})?$/', $lang)) {
+            $w .= " AND p.lang = '{$lang}'";
+        }
+    }
+    return $w;
+}
+
+/** Return [lang => slug] for published counterparts in a translation group on this site. */
+function post_translations(string $translationGroup): array
+{
+    $translationGroup = trim($translationGroup);
+    if ($translationGroup === '') {
+        return [];
+    }
+    $sql = "SELECT p.lang, p.slug FROM posts p" . pp_site_join() . "
+            WHERE p.translation_group = ? AND p.status = 'published' AND p.published_at <= ?";
+    $stmt = db()->prepare($sql);
+    $stmt->execute([$translationGroup, now()]);
+    $out = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $l = (string) ($row['lang'] ?? 'en');
+        if ($l !== '' && !isset($out[$l])) {
+            $out[$l] = (string) $row['slug'];
+        }
+    }
+    return $out;
 }
 
 /** Scope a public query to the current site's published mapping. */
@@ -1671,10 +1699,19 @@ function pp_ops_latest(): array
  * hostname mapped to the site — and falling back to a relative path
  * when the site has no domain yet (pre-launch fixtures).
  */
-function pp_story_public_url(string $siteSlug, string $storySlug): string
+function pp_story_public_url(string $siteSlug, string $storySlug, ?string $lang = null): string
 {
     $stmt = db()->prepare('SELECT hostname FROM domains WHERE site_slug = ? ORDER BY id LIMIT 1');
     $stmt->execute([$siteSlug]);
     $host = (string) ($stmt->fetchColumn() ?: '');
-    return ($host !== '' ? 'https://' . $host : '') . '/story/' . $storySlug;
+    if ($lang === null) {
+        $lStmt = db()->prepare('SELECT lang FROM posts WHERE slug = ? LIMIT 1');
+        $lStmt->execute([$storySlug]);
+        $lang = (string) ($lStmt->fetchColumn() ?: '');
+    }
+    $defLang = function_exists('pp_site_default_lang_for') ? pp_site_default_lang_for($siteSlug) : 'en';
+    $allowed = function_exists('pp_site_languages_for') ? pp_site_languages_for($siteSlug) : [$defLang];
+    $useLang = ($lang !== '' && in_array($lang, $allowed, true)) ? $lang : $defLang;
+    $path = ($useLang !== $defLang) ? '/' . $useLang . '/story/' . $storySlug : '/story/' . $storySlug;
+    return ($host !== '' ? 'https://' . $host : '') . $path;
 }
