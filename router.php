@@ -53,6 +53,13 @@ if (preg_match('#^/icon-(16|32|48|180|192|512)\.png$#', $path, $m)) {
     require __DIR__ . '/icon.php';
     return true;
 }
+// Optional language edition prefix (/pa/, /zh/, /ko/) for multilingual papers.
+// The active site's palette.json (chrome.languages) validates the code in
+// pp_lang(); papers that don't declare it fall back to their default edition.
+if (preg_match('#^/(pa|zh|ko)(/.*)?$#', $path, $m)) {
+    $_GET['_lang'] = $m[1];
+    $path = ($m[2] ?? '') !== '' ? $m[2] : '/';
+}
 if (preg_match('#^/story/([a-z0-9-]+)/?$#', $path, $m)) {
     $_GET['slug'] = $m[1];
     require __DIR__ . '/article.php';

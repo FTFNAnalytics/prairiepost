@@ -184,6 +184,8 @@ function pp_schema_ddl(string $driver): array
             published_at $dt,
             filed_by VARCHAR(120) NOT NULL DEFAULT '',
             content_hash VARCHAR(64) NOT NULL DEFAULT '',
+            lang VARCHAR(10) NOT NULL DEFAULT 'en',
+            translation_group VARCHAR(64) NOT NULL DEFAULT '',
             created_at $dt NOT NULL,
             updated_at $dt NOT NULL
         )$suffix",
@@ -628,6 +630,8 @@ function pp_schema_ddl(string $driver): array
         'CREATE INDEX idx_post_sites_site_placement ON post_sites (site_id, placement)',
         'CREATE INDEX idx_site_memberships_user ON site_memberships (user_id)',
         'CREATE INDEX idx_site_memberships_site ON site_memberships (site_id)',
+        'CREATE INDEX idx_posts_lang ON posts (status, lang, published_at)',
+        'CREATE INDEX idx_posts_tgroup ON posts (translation_group)',
         'CREATE INDEX idx_slug_redirects_post ON slug_redirects (post_id)',
         'CREATE INDEX idx_newsletter_deliveries_queue ON newsletter_deliveries (newsletter_id, status, id)',
     ];
@@ -1720,6 +1724,19 @@ function pp_migrations(): array
             $pdo->exec('ALTER TABLE whiteboard_notes ADD COLUMN agent_id INTEGER');
             $pdo->exec('ALTER TABLE whiteboard_notes ADD COLUMN follow_up_date DATE');
             $pdo->exec("UPDATE settings SET svalue = '29' WHERE site_id = 0 AND skey = 'schema_version'");
+        },
+
+        30 => function (PDO $pdo, string $driver): void {
+            // Multilingual editions (Punjabi, Chinese, Korean, etc.):
+            // posts.lang tags each story's language (defaults to 'en' so every
+            // existing story remains on the default edition untouched).
+            // posts.translation_group links translated counterparts of the same
+            // story for direct article-to-article language switching and hreflang.
+            $pdo->exec("ALTER TABLE posts ADD COLUMN lang VARCHAR(10) NOT NULL DEFAULT 'en'");
+            $pdo->exec("ALTER TABLE posts ADD COLUMN translation_group VARCHAR(64) NOT NULL DEFAULT ''");
+            $pdo->exec('CREATE INDEX idx_posts_lang ON posts (status, lang, published_at)');
+            $pdo->exec('CREATE INDEX idx_posts_tgroup ON posts (translation_group)');
+            $pdo->exec("UPDATE settings SET svalue = '30' WHERE site_id = 0 AND skey = 'schema_version'");
         },
 
     ];

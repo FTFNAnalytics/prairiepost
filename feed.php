@@ -14,7 +14,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
   <title><?= e($siteTitle) ?></title>
   <link><?= e(site_url()) ?>/</link>
   <description><?= e(setting('meta_description')) ?></description>
-  <language>en-ca</language>
+  <language><?= e(strtolower(str_replace('_', '-', pp_locale()))) ?></language>
   <lastBuildDate><?= e(date(DATE_RSS)) ?></lastBuildDate>
   <atom:link href="<?= e(site_url()) ?>/feed/" rel="self" type="application/rss+xml"/>
 <?php foreach ($posts as $post): ?>

@@ -102,6 +102,8 @@ if (pp_chrome('template') === 'turtleisland') {
     $GLOBALS['ppTiMast'] = 'slim';
 }
 
+$GLOBALS['pp_current_post'] = $post;
+
 page_header([
     'title'          => $post['title'],
     'description'    => $post['meta_description'] ?: excerpt((string) $post['lede'], 155),

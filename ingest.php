@@ -140,6 +140,14 @@ $sourceStoryId = trim((string) ($in['source_story_id'] ?? ''));
 if ($sourceStoryId !== '' && (mb_strlen($sourceStoryId) > 120 || preg_match('/[\x00-\x1f\x7f]/', $sourceStoryId))) {
     pp_ingest_respond(422, ['ok' => false, 'error' => 'source_story_id is at most 120 visible characters']);
 }
+$lang = strtolower(trim((string) ($in['lang'] ?? 'en')));
+if (!in_array($lang, ['en', 'fr', 'pa', 'zh', 'ko'], true)) {
+    pp_ingest_respond(422, ['ok' => false, 'error' => "unsupported lang '{$lang}' — expected one of: en, fr, pa, zh, ko"]);
+}
+$translationGroup = trim((string) ($in['translation_group'] ?? ''));
+if ($translationGroup !== '' && (strlen($translationGroup) > 64 || !preg_match('/^[a-zA-Z0-9._-]+$/', $translationGroup))) {
+    pp_ingest_respond(422, ['ok' => false, 'error' => 'translation_group must be at most 64 URL-safe characters [a-zA-Z0-9._-]']);
+}
 
 // Optional image, two forms. An `/uploads/…` path is one this install
 // minted itself — /api/ingest-media returns exactly this shape, and the
@@ -260,7 +268,11 @@ if ($dup = $stmt->fetch()) {
 // slugify('') returns its own 'story' fallback, so only consult the
 // suggestion when the agent actually sent one.
 $suggested = trim((string) ($in['suggested_slug'] ?? ''));
-$base = mb_substr($suggested !== '' ? slugify($suggested) : slugify($title), 0, 180);
+$rawBase = $suggested !== '' ? slugify($suggested) : slugify($title);
+if ($suggested === '' && $rawBase === 'story' && !in_array($lang, ['en', 'fr'], true)) {
+    $rawBase = 'story-' . $lang . '-' . substr(hash('sha256', $title . microtime(true)), 0, 8);
+}
+$base = mb_substr($rawBase, 0, 180);
 $slug = $base;
 $sel = db()->prepare('SELECT 1 FROM posts WHERE slug = ?');
 for ($n = 2; ; $n++) {
@@ -343,13 +355,13 @@ try {
         (title, slug, category_id, byline, dateline, lede, body,
          meta_description, post_type, origin, status, awaiting_image,
          image, image_caption, image_credit,
-         filed_by, content_hash, published_at, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+         filed_by, content_hash, lang, translation_group, published_at, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
         ->execute([
             $title, $slug, (int) $desk['id'], $byline, $dateline, $lede, $body,
             excerpt($lede, 155), 'story', 'hermes', $status, $awaitingImage,
             $imagePath, $imagePath !== '' ? $imageCaption : '', $imagePath !== '' ? $imageCredit : '',
-            $agent['name'], $hash, $status === 'published' ? $now : null, $now, $now,
+            $agent['name'], $hash, $lang, $translationGroup, $status === 'published' ? $now : null, $now, $now,
         ]);
     $postId = pp_last_id('posts');
     $pdo->prepare('INSERT INTO post_sites (post_id, site_id) VALUES (?, ?)')->execute([$postId, $siteId]);

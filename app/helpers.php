@@ -10,7 +10,13 @@ function e(?string $s): string
 
 function url(string $path = ''): string
 {
-    return '/' . ltrim($path, '/');
+    $clean = ltrim($path, '/');
+    if (function_exists('pp_lang') && function_exists('pp_default_lang') && pp_lang() !== pp_default_lang()) {
+        if (!preg_match('#^(admin|assets|uploads|api|favicon|icon-|apple-touch|site\.webmanifest)(/|$)#', $clean)) {
+            return $clean === '' ? '/' . pp_lang() . '/' : '/' . pp_lang() . '/' . $clean;
+        }
+    }
+    return '/' . $clean;
 }
 
 function redirect(string $path): never
@@ -301,6 +307,9 @@ function pp_post_write_denied(array $user, array $post, string $action = 'edit')
 
 function excerpt(string $html, int $chars = 180): string
 {
+    if (function_exists('pp_lang') && in_array(pp_lang(), ['zh', 'ko'], true)) {
+        $chars = max(45, (int) round($chars * 0.55));
+    }
     $text = trim(preg_replace('/\s+/', ' ', strip_tags($html)));
     if (mb_strlen($text) <= $chars) {
         return $text;
