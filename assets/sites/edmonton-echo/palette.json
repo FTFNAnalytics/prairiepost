@@ -24,10 +24,10 @@
     "culture": "#7A4E9E"
   },
   "chrome": {
-    "template": "echo-v3",
+    "template": "echo",
     "trending": true,
     "banner": "",
-    "nav": ["news", "politics", "business", "sports", "culture", "community", "opinion", "weather"]
+    "nav": ["news", "politics", "business", "sports", "culture", "community", "opinion"]
   },
   "sections": [
     {
@@ -50,7 +50,7 @@
     "band": ["#0A2240", "#FFFFFF"],
     "nav": ["#102C52", "#FFFFFF", "#F26522", "#04142A"],
     "mark": "mark.svg",
-    "wordmark": {"font": "'Source Serif 4', Georgia, serif", "weight": 700, "case": "uppercase", "spacing": "0.03em"},
-    "fonts": {"heading": "'Source Serif 4', Georgia, serif", "body": "'Source Serif 4', Georgia, serif"}
+    "wordmark": {"font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif", "weight": 700, "case": "uppercase", "spacing": "0.03em"},
+    "fonts": {"heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif", "body": "'Source Serif 4', Georgia, serif"}
   }
 }

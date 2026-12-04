@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect y="0.0" width="64" height="27.4" fill="#7FB3DC"/><rect y="26.9" width="64" height="6.9" fill="#1F4E79"/><rect y="33.3" width="64" height="4.3" fill="#14263B"/><rect y="37.1" width="64" height="15.9" fill="#E58A33"/><rect y="52.5" width="64" height="12.0" fill="#B54A1C"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="The Edmonton Echo favicon">
+  <rect width="64" height="64" rx="12" fill="#0A2240"/>
+  <path d="M10,37 A22,22 0 0,1 54,37 Z" fill="#C14A10"/>
+  <path d="M18,37 A14,14 0 0,1 46,37 Z" fill="#F26522"/>
+  <path d="M25,37 A7,7 0 0,1 39,37 Z" fill="#F7C278"/>
+  <rect x="8" y="33" width="48" height="4" fill="#FFFFFF"/>
+  <rect x="8" y="40" width="48" height="3" fill="#FFFFFF"/>
+  <path d="M12,35 L19,41 L26,35 L33,41 L40,35 L47,41 L52,35" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M16,50 Q32,46 48,50" fill="none" stroke="#7FB3DC" stroke-width="3" stroke-linecap="round"/>
+  <path d="M22,56 Q32,53 42,56" fill="none" stroke="#F26522" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -2,7 +2,8 @@
   "zone": "America/Edmonton",
   "weather": {"city": "ab-62", "place": "Drumheller"},
   "chrome": {
-    "nav": ["news", "politics", "agriculture", "business", "community", "opinion", "weather"]
+    "template": "dispatch",
+    "nav": ["news", "politics", "agriculture", "business", "community", "opinion"]
   },
   "admin": {
     "accent": "#17301C",
@@ -10,6 +11,6 @@
     "strip": ["#77B2D6", "#17301C"],
     "band": ["#F1F2F0", "#17301C"],
     "logo": "logo-primary.svg",
-    "fonts": {"heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif", "body": "'Newsreader', Georgia, serif"}
+    "fonts": {"heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif", "body": "'Source Serif 4', Georgia, serif"}
   }
 }

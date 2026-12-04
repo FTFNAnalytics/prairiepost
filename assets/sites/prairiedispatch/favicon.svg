@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="The Prairie Dispatch favicon">
+  <rect width="64" height="64" rx="12" fill="#17301C"/>
+  <rect x="5" y="5" width="54" height="35" rx="7" fill="#77B2D6"/>
+  <path d="M16,40 A16,16 0 0,1 48,40 Z" fill="#E6C167"/>
+  <rect x="5" y="38" width="54" height="21" rx="4" fill="#17301C"/>
+  <polygon points="27,40 37,40 44,59 20,59" fill="#E6C167"/>
+  <polygon points="25,40 26,18 32,12 38,18 39,40" fill="#9C3B22"/>
+  <polygon points="39,40 39,26 46,29 46,40" fill="#7E2D18"/>
+  <rect x="30" y="21" width="4" height="5" fill="#F4F3EE"/>
+</svg>
