@@ -10,18 +10,22 @@ return [
         'contact_email'      => 'tips@kingstoncourier.ca',
         'newsletter_heading' => 'The Limestone Morning',
         'newsletter_copy'    => 'Kingston, Frontenac County, Queen’s, CFB Kingston and waterfront news every weekday morning.',
-        'regions'            => 'Kingston',
+        'regions'            => json_encode([
+            'kingston'     => 'Kingston',
+            'frontenac'    => 'Frontenac County',
+            'waterfront'   => 'Thousand Islands & Rideau',
+        ]),
     ],
     'desks' => [
-        ['slug' => 'local-news', 'name' => 'Local News', 'description' => 'Kingston & Frontenac reporting'],
-        ['slug' => 'politics', 'name' => 'Politics', 'description' => "City Hall, Frontenac and Queen's Park"],
-        ['slug' => 'business', 'name' => 'Business', 'description' => 'Port, CFB Kingston and local commerce'],
-        ['slug' => 'culture', 'name' => 'Culture', 'description' => 'Heritage, arts and waterfront'],
-        ['slug' => 'sports', 'name' => 'Sports', 'description' => 'Frontenacs, Gaels and local leagues'],
-        ['slug' => 'opinion', 'name' => 'Opinion', 'description' => 'Signed commentary']
+        ['slug' => 'local-news', 'name' => 'Local News', 'color' => '#172838', 'description' => 'Kingston & Frontenac reporting'],
+        ['slug' => 'politics',   'name' => 'Politics',   'color' => '#8E2530', 'description' => "City Hall, Frontenac and Queen's Park"],
+        ['slug' => 'business',   'name' => 'Business',   'color' => '#172838', 'description' => 'Port, CFB Kingston and local commerce'],
+        ['slug' => 'culture',    'name' => 'Culture',    'color' => '#265E6E', 'description' => 'Heritage, arts and waterfront'],
+        ['slug' => 'sports',     'name' => 'Sports',     'color' => '#265E6E', 'description' => 'Frontenacs, Gaels and local leagues'],
+        ['slug' => 'opinion',    'name' => 'Opinion',    'color' => '#8E2530', 'description' => 'Signed commentary'],
     ],
     'sources' => [
-        ['name' => 'City of Kingston', 'url' => 'https://www.cityofkingston.ca/rss', 'desk' => 'local-news']
+        ['City of Kingston', 'https://www.cityofkingston.ca/rss', 'kingston'],
     ],
     'stories' => [
         [

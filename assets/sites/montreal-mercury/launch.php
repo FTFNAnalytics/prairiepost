@@ -10,18 +10,22 @@ return [
         'contact_email'      => 'tips@montrealmercury.ca',
         'newsletter_heading' => 'The Mount Royal Brief',
         'newsletter_copy'    => 'Montreal civic news, business, transit and culture every weekday morning.',
-        'regions'            => 'Montreal',
+        'regions'            => json_encode([
+            'montreal'     => 'Montreal',
+            'west-island'  => 'West Island',
+            'south-shore'  => 'South Shore & Laval',
+        ]),
     ],
     'desks' => [
-        ['slug' => 'local-news', 'name' => 'Local News', 'description' => 'Montreal civic reporting'],
-        ['slug' => 'politics', 'name' => 'Politics', 'description' => 'City Hall, boroughs and Quebec City'],
-        ['slug' => 'business', 'name' => 'Business', 'description' => 'Port of Montreal, tech and commerce'],
-        ['slug' => 'culture', 'name' => 'Culture', 'description' => 'Arts, music and festivals'],
-        ['slug' => 'sports', 'name' => 'Sports', 'description' => 'Habs, Alouettes, CF Montreal and local sport'],
-        ['slug' => 'opinion', 'name' => 'Opinion', 'description' => 'Signed commentary']
+        ['slug' => 'local-news', 'name' => 'Local News', 'color' => '#141A24', 'description' => 'Montreal civic reporting'],
+        ['slug' => 'politics',   'name' => 'Politics',   'color' => '#A61E2B', 'description' => 'City Hall, boroughs and Quebec City'],
+        ['slug' => 'business',   'name' => 'Business',   'color' => '#141A24', 'description' => 'Port of Montreal, tech and commerce'],
+        ['slug' => 'culture',    'name' => 'Culture',    'color' => '#2F5572', 'description' => 'Arts, music and festivals'],
+        ['slug' => 'sports',     'name' => 'Sports',     'color' => '#2F5572', 'description' => 'Habs, Alouettes, CF Montreal and local sport'],
+        ['slug' => 'opinion',    'name' => 'Opinion',    'color' => '#A61E2B', 'description' => 'Signed commentary'],
     ],
     'sources' => [
-        ['name' => 'City of Montreal', 'url' => 'https://montreal.ca/en/rss.xml', 'desk' => 'local-news']
+        ['City of Montreal', 'https://montreal.ca/en/rss.xml', 'montreal'],
     ],
     'stories' => [
         [

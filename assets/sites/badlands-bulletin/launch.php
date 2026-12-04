@@ -10,18 +10,22 @@ return [
         'contact_email'      => 'tips@badlandsbulletin.com',
         'newsletter_heading' => 'The Coulee Morning',
         'newsletter_copy'    => 'Drumheller, Hanna, Brooks and Alberta Badlands news every weekday morning.',
-        'regions'            => 'Drumheller',
+        'regions'            => json_encode([
+            'drumheller'   => 'Drumheller',
+            'hanna'        => 'Hanna & Special Areas',
+            'brooks'       => 'Brooks & Newell',
+        ]),
     ],
     'desks' => [
-        ['slug' => 'local-news', 'name' => 'Local News', 'description' => 'Red Deer Valley & Badlands reporting'],
-        ['slug' => 'agriculture', 'name' => 'Agriculture', 'description' => 'Ranching, grain and water'],
-        ['slug' => 'business', 'name' => 'Business', 'description' => 'Energy, tourism and main street'],
-        ['slug' => 'politics', 'name' => 'Politics', 'description' => 'Town councils, counties and Edmonton'],
-        ['slug' => 'communities', 'name' => 'Communities', 'description' => 'Drumheller, Hanna, Brooks and Three Hills'],
-        ['slug' => 'opinion', 'name' => 'Opinion', 'description' => 'Signed commentary']
+        ['slug' => 'local-news',  'name' => 'Local News',  'color' => '#261C15', 'description' => 'Red Deer Valley & Badlands reporting'],
+        ['slug' => 'agriculture', 'name' => 'Agriculture', 'color' => '#4E6341', 'description' => 'Ranching, grain and water'],
+        ['slug' => 'business',    'name' => 'Business',    'color' => '#B34A22', 'description' => 'Energy, tourism and main street'],
+        ['slug' => 'politics',    'name' => 'Politics',    'color' => '#8A3315', 'description' => 'Town councils, counties and Edmonton'],
+        ['slug' => 'communities', 'name' => 'Communities', 'color' => '#261C15', 'description' => 'Drumheller, Hanna, Brooks and Three Hills'],
+        ['slug' => 'opinion',     'name' => 'Opinion',     'color' => '#B34A22', 'description' => 'Signed commentary'],
     ],
     'sources' => [
-        ['name' => 'Town of Drumheller', 'url' => 'https://www.drumheller.ca/rss', 'desk' => 'local-news']
+        ['Town of Drumheller', 'https://www.drumheller.ca/rss', 'drumheller'],
     ],
     'stories' => [
         [
