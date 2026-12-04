@@ -9,18 +9,11 @@ $chip = static function (array $p): string { $sl = (string) ($p['category_slug']
 ?>
 <?php if (!$hero): ?>
 <div class="ww-wrap" style="padding-top:24px"><div class="ww-empty">Western Wire newsroom is preparing today’s edition.</div></div>
-<?php elseif ($hero['image']): ?>
-<div class="ww-hero"><img class="bg" src="<?= e($hero['image']) ?>" alt=""><div class="scrim"></div><div class="pad">
+<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
+<div class="ww-hero"><img class="bg" src="<?= e($heroImg) ?>" alt=""><div class="scrim"></div><div class="pad">
   <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'The West'))) ?></span>
   <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
   <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
-  <a class="ww-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Wire &rarr;</a>
-</div></div>
-<?php else: ?>
-<div class="ww-hero ww-hero--noart"><img class="wm" src="<?= e(site_asset('mark-reversed.svg')) ?>" alt=""><div class="pad">
-  <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'The West'))) ?></span>
-  <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-  <?php if ($hero['lede']): ?><span class="meta"><?= e($hero['lede']) ?></span><?php endif; ?>
   <a class="ww-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Wire &rarr;</a>
 </div></div>
 <?php endif; ?>

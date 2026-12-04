@@ -10,18 +10,11 @@ $chip = static function (array $pItem): string { $sl = (string) ($pItem['categor
 ?>
 <?php if (!$hero): ?>
 <div class="mtl-wrap" style="padding-top:24px"><div class="mtl-empty">Montreal Mercury’s inaugural edition is being set.</div></div>
-<?php elseif ($hero['image']): ?>
-<div class="mtl-hero"><img class="bg" src="<?= e($hero['image']) ?>" alt=""><div class="scrim"></div><div class="pad">
+<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
+<div class="mtl-hero"><img class="bg" src="<?= e($heroImg) ?>" alt=""><div class="scrim"></div><div class="pad">
   <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Montreal'))) ?></span>
   <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
   <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
-  <a class="mtl-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
-</div></div>
-<?php else: ?>
-<div class="mtl-hero mtl-hero--noart"><img class="wm" src="<?= e(site_asset('mark-reversed.svg')) ?>" alt=""><div class="pad">
-  <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Montreal'))) ?></span>
-  <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-  <?php if ($hero['lede']): ?><span class="meta"><?= e($hero['lede']) ?></span><?php endif; ?>
   <a class="mtl-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
 </div></div>
 <?php endif; ?>

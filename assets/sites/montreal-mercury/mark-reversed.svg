@@ -1,20 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Montreal Mercury emblem — Mount Royal and Winged Mercury Seal">
-  <circle cx="100" cy="100" r="96" fill="#142347" stroke="#F4F4F0" stroke-width="4"/>
-  <circle cx="100" cy="100" r="88" fill="none" stroke="#E8C068" stroke-width="2.5"/>
-  <circle cx="100" cy="100" r="82" fill="#1B3163"/>
-  <!-- Copper twilight horizon -->
-  <path d="M36,120 A64,64 0 0,1 164,120 Z" fill="#B84A27"/>
-  <path d="M56,120 A44,44 0 0,1 144,120 Z" fill="#E8C068" opacity="0.8"/>
-  <!-- Mount Royal silhouette & summit cross -->
-  <path d="M19,122 Q62,74 100,82 Q138,74 181,122 L181,134 L19,134 Z" fill="#1E5C48"/>
-  <rect x="97" y="42" width="6" height="40" fill="#FFFFFF"/>
-  <rect x="87" y="52" width="26" height="5" fill="#FFFFFF"/>
-  <!-- Winged Mercury chevrons flanking summit -->
-  <path d="M46,66 L80,76 L58,82 L82,86 L66,92" fill="none" stroke="#E8C068" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M154,66 L120,76 L142,82 L118,86 L134,92" fill="none" stroke="#E8C068" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- St. Lawrence River base -->
-  <path d="M19,122 L181,122 A82,82 0 0,1 19,122 Z" fill="#142347"/>
-  <path d="M40,144 Q70,137 100,144 T160,144" fill="none" stroke="#8FB8DE" stroke-width="4" stroke-linecap="round"/>
-  <path d="M58,158 Q80,153 100,158 T142,158" fill="none" stroke="#E8C068" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="100" cy="100" r="82" fill="none" stroke="#142347" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Montreal Mercury heraldic flag seal">
+  <defs>
+    <clipPath id="mtl-shield">
+      <rect x="8" y="8" width="104" height="104" rx="18"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="22" fill="#FFFFFF"/>
+  <g clip-path="url(#mtl-shield)">
+    <rect x="8" y="8" width="104" height="104" fill="#FFFFFF"/>
+    <rect x="48" y="8" width="24" height="104" fill="#AF1E2D"/>
+    <rect x="8" y="48" width="104" height="24" fill="#AF1E2D"/>
+    <rect x="46" y="8" width="2" height="104" fill="#192168" opacity="0.22"/>
+    <rect x="72" y="8" width="2" height="104" fill="#192168" opacity="0.22"/>
+    <rect x="8" y="46" width="104" height="2" fill="#192168" opacity="0.22"/>
+    <rect x="8" y="72" width="104" height="2" fill="#192168" opacity="0.22"/>
+    <g transform="translate(27,27)" fill="#192168">
+      <path d="M0,-11 C2.5,-7 2.5,-2 0,3 C-2.5,-2 -2.5,-7 0,-11 Z"/>
+      <path d="M-1,1 C-5,-4 -10,-3 -9,2 C-8,5 -4,4 -1,3 Z"/>
+      <path d="M1,1 C5,-4 10,-3 9,2 C8,5 4,4 1,3 Z"/>
+      <rect x="-5" y="3.5" width="10" height="2" rx="1"/>
+      <path d="M-2,6 L2,6 L0,10 Z"/>
+    </g>
+    <g transform="translate(93,27)">
+      <circle cx="0" cy="-5.5" r="4.2" fill="#AF1E2D"/>
+      <circle cx="5.2" cy="-1.7" r="4.2" fill="#AF1E2D"/>
+      <circle cx="3.2" cy="4.5" r="4.2" fill="#AF1E2D"/>
+      <circle cx="-3.2" cy="4.5" r="4.2" fill="#AF1E2D"/>
+      <circle cx="-5.2" cy="-1.7" r="4.2" fill="#AF1E2D"/>
+      <circle cx="0" cy="0" r="3.1" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="1.8" fill="#192168"/>
+    </g>
+    <g transform="translate(27,93)">
+      <path d="M-5,-2 L-2,-9 L0,-5 L2,-9 L5,-2 Z" fill="#AF1E2D"/>
+      <ellipse cx="0" cy="1.5" rx="5.5" ry="4.5" fill="#192168"/>
+      <path d="M-7,4 L-2,6 L0,10 L2,6 L7,4 L2,2 L-2,2 Z" fill="#1B5E3A"/>
+    </g>
+    <g transform="translate(93,93)" fill="#1B5E3A">
+      <circle cx="0" cy="-4.8" r="4.4"/>
+      <circle cx="-4.8" cy="1.5" r="4.4"/>
+      <circle cx="4.8" cy="1.5" r="4.4"/>
+      <path d="M-1.2,2 L1.2,2 L1.8,9.5 L-1.8,9.5 Z"/>
+    </g>
+    <circle cx="60" cy="60" r="22" fill="#192168"/>
+    <circle cx="60" cy="60" r="18.5" fill="#FFFFFF"/>
+    <g fill="#1B5E3A">
+      <polygon points="60,44 53,53 56.5,53 50.5,61 55,61 48.5,69 71.5,69 65,61 69.5,61 63.5,53 67,53"/>
+      <rect x="58.2" y="69" width="3.6" height="5.5" rx="0.8"/>
+    </g>
+  </g>
+  <rect x="8" y="8" width="104" height="104" rx="18" fill="none" stroke="#FFFFFF" stroke-width="2"/>
 </svg>

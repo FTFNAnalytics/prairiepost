@@ -18,24 +18,14 @@ $eeChip = static function (array $p): string {
 <div class="ee-wrap" style="padding-top:24px">
   <div class="ee-empty">The Edmonton Echo newsroom is preparing today's edition. Sign in at <a href="/admin/">/admin/</a> to publish.</div>
 </div>
-<?php elseif ($hero['image']): ?>
+<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
 <div class="ee-hero">
-  <img class="bg" src="<?= e($hero['image']) ?>" alt="">
+  <img class="bg" src="<?= e($heroImg) ?>" alt="">
   <div class="scrim"></div>
   <div class="pad">
     <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Edmonton'))) ?></span>
     <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
     <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
-    <a class="ee-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
-  </div>
-</div>
-<?php else: ?>
-<div class="ee-hero ee-hero--noart">
-  <img class="wm" src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="">
-  <div class="pad">
-    <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Edmonton'))) ?></span>
-    <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-    <?php if ($hero['lede']): ?><span class="meta"><?= e($hero['lede']) ?></span><?php endif; ?>
     <a class="ee-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
   </div>
 </div>
