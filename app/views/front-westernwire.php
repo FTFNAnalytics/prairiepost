@@ -9,7 +9,7 @@ $chip = static function (array $p): string { $sl = (string) ($p['category_slug']
 ?>
 <?php if (!$hero): ?>
 <div class="ww-wrap" style="padding-top:24px"><div class="ww-empty">Western Wire newsroom is preparing today’s edition.</div></div>
-<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
 <div class="ww-hero"><img class="bg" src="<?= e($heroImg) ?>" alt=""><div class="scrim"></div><div class="pad">
   <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'The West'))) ?></span>
   <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>

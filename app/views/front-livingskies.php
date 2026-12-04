@@ -18,7 +18,7 @@ $lslChip = static function (array $p): string {
 <div class="lsl-wrap" style="padding-top:24px">
   <div class="lsl-empty">Living Skies Ledger's first provincial edition is being set. Sign in at <a href="/admin/">/admin/</a> to file the opening dispatch.</div>
 </div>
-<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
 <div class="lsl-hero">
   <img class="bg" src="<?= e($heroImg) ?>" alt="">
   <div class="scrim"></div>

@@ -12,7 +12,7 @@ $chip = static function (array $p): string { $sl = (string) ($p['category_slug']
 <div class="bsn-wrap" style="padding-top:24px">
   <div class="bsn-empty">The Bison Bulletin newsroom is setting today’s Manitoba edition.</div>
 </div>
-<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
 <div class="bsn-hero">
   <img class="bg" src="<?= e($heroImg) ?>" alt="">
   <div class="scrim"></div>

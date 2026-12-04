@@ -31,7 +31,7 @@ $boChipClass = static function (array $p): string {
 <div class="bo-wrap" style="padding-top:24px">
   <div class="bo-empty">Borealis Bulletin's first edition is being set. The newsroom signs in at <a href="/admin/">/admin/</a> and files the first dispatch — above the 60th, on the record.</div>
 </div>
-<?php else: $heroImg = $hero['image'] ?: site_asset('hero-default.jpg'); ?>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
 <div class="bo-hero">
   <img class="bg" src="<?= e($heroImg) ?>" alt="">
   <div class="scrim"></div>
