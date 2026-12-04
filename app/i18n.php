@@ -22,6 +22,49 @@
  *              These wrap it and fall back to date() when intl is absent.
  */
 
+/** Read a specific site's palette.json chrome.lang without switching global site context. */
+function pp_site_default_lang_for(string $siteSlug): string
+{
+    static $cache = [];
+    if (isset($cache[$siteSlug])) {
+        return $cache[$siteSlug];
+    }
+    $path = PP_ROOT . '/assets/sites/' . basename($siteSlug) . '/palette.json';
+    $l = 'en';
+    if ($siteSlug !== '' && is_file($path)) {
+        $data = json_decode((string) file_get_contents($path), true);
+        if (is_array($data)) {
+            $l = (string) ($data['chrome']['lang'] ?? 'en');
+        }
+    }
+    return $cache[$siteSlug] = preg_match('/^[a-z]{2}(-[A-Za-z]{2})?$/', $l) ? $l : 'en';
+}
+
+/** Read a specific site's allowed language list from palette.json (default first). */
+function pp_site_languages_for(string $siteSlug): array
+{
+    static $cache = [];
+    if (isset($cache[$siteSlug])) {
+        return $cache[$siteSlug];
+    }
+    $def = pp_site_default_lang_for($siteSlug);
+    $langs = [$def];
+    $path = PP_ROOT . '/assets/sites/' . basename($siteSlug) . '/palette.json';
+    if ($siteSlug !== '' && is_file($path)) {
+        $data = json_decode((string) file_get_contents($path), true);
+        $raw = is_array($data) ? ($data['chrome']['languages'] ?? null) : null;
+        if (is_array($raw)) {
+            foreach ($raw as $code) {
+                $code = strtolower(trim((string) $code));
+                if (preg_match('/^[a-z]{2}$/', $code) && !in_array($code, $langs, true)) {
+                    $langs[] = $code;
+                }
+            }
+        }
+    }
+    return $cache[$siteSlug] = $langs;
+}
+
 /** The current paper's default language tag from palette.json ('en' unless set). */
 function pp_default_lang(): string
 {
@@ -118,11 +161,12 @@ function pp_lang_label(string $code): string
     };
 }
 
-/** Build a relative URL for a specific language edition. */
-function pp_lang_url(string $code, string $path = ''): string
+/** Build a relative URL for a specific language edition on the current paper. */
+function pp_lang_url(string $code, string $path = '', ?string $defaultLang = null): string
 {
     $clean = ltrim($path, '/');
-    if ($code === pp_default_lang()) {
+    $def = $defaultLang ?? pp_default_lang();
+    if ($code === $def) {
         return '/' . $clean;
     }
     return $clean === '' ? '/' . $code . '/' : '/' . $code . '/' . $clean;
@@ -144,40 +188,66 @@ function pp_lang_switcher_html(?array $post = null): string
     }
     $parts = [];
     foreach (pp_site_languages() as $code) {
-        $href = isset($trans[$code])
+        $hasArticle = isset($trans[$code]);
+        $href = $hasArticle
             ? pp_lang_url($code, 'story/' . $trans[$code])
             : pp_lang_url($code, '');
         $label = e(pp_lang_label($code));
         if ($code === $active) {
             $parts[] = '<span class="pp-lang-cur" lang="' . e($code) . '" aria-current="true">' . $label . '</span>';
         } else {
-            $parts[] = '<a class="pp-lang-link" href="' . e($href) . '" hreflang="' . e(pp_hreflang($code)) . '" lang="' . e($code) . '">' . $label . '</a>';
+            $titleAttr = ($post && !$hasArticle) ? ' title="' . e(pp_lang_label($code) . ' edition front page') . '"' : '';
+            $parts[] = '<a class="pp-lang-link" href="' . e($href) . '" hreflang="' . e(pp_hreflang($code)) . '" lang="' . e($code) . '"' . $titleAttr . '>' . $label . '</a>';
         }
     }
     return '<span class="pp-lang-switch" role="navigation" aria-label="Language">' . implode('<span class="pp-lang-sep" aria-hidden="true">·</span>', $parts) . '</span>';
 }
 
-/** Emit <link rel="alternate" hreflang="..."> tags on multilingual papers. */
+/**
+ * Emit <link rel="alternate" hreflang="..."> tags on multilingual papers.
+ * On article pages, emit ONLY real published counterparts (including self) —
+ * never point an article alternate at a homepage, draft, or 404.
+ */
 function pp_hreflang_links_html(?array $post = null): string
 {
     if (!pp_is_multilingual() || !function_exists('site_url')) {
         return '';
     }
-    $trans = [];
-    if ($post && !empty($post['translation_group']) && function_exists('post_translations')) {
-        $trans = post_translations((string) $post['translation_group']);
+    $allowed = pp_site_languages();
+    if ($post !== null) {
+        $postLang = (string) ($post['lang'] ?? pp_default_lang());
+        $trans = [];
+        if (!empty($post['translation_group']) && function_exists('post_translations')) {
+            $trans = post_translations((string) $post['translation_group']);
+        }
+        // Only emit article alternates when at least one real published
+        // counterpart exists alongside self.
+        $valid = [];
+        foreach ($allowed as $code) {
+            if ($code === $postLang && !empty($post['slug'])) {
+                $valid[$code] = (string) $post['slug'];
+            } elseif (isset($trans[$code])) {
+                $valid[$code] = $trans[$code];
+            }
+        }
+        if (count($valid) < 2) {
+            return '';
+        }
+        $out = '';
+        foreach ($valid as $code => $slug) {
+            $rel = pp_lang_url($code, 'story/' . $slug);
+            $out .= '<link rel="alternate" hreflang="' . e(pp_hreflang($code)) . '" href="' . e(site_url() . $rel) . '">' . "\n";
+        }
+        return $out;
+    }
+    // Edition front page alternates (only emitted on front pages).
+    if (empty($GLOBALS['pp_front_page'])) {
+        return '';
     }
     $out = '';
-    foreach (pp_site_languages() as $code) {
-        if ($post) {
-            if (!isset($trans[$code])) {
-                continue;
-            }
-            $rel = pp_lang_url($code, 'story/' . $trans[$code]);
-        } else {
-            $rel = pp_lang_url($code, '');
-        }
-        $out .= '<link rel="alternate" hreflang="' . e(pp_hreflang($code)) . '" href="' . e(site_url($rel)) . '">' . "\n";
+    foreach ($allowed as $code) {
+        $rel = pp_lang_url($code, '');
+        $out .= '<link rel="alternate" hreflang="' . e(pp_hreflang($code)) . '" href="' . e(site_url() . $rel) . '">' . "\n";
     }
     return $out;
 }

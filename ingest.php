@@ -140,13 +140,19 @@ $sourceStoryId = trim((string) ($in['source_story_id'] ?? ''));
 if ($sourceStoryId !== '' && (mb_strlen($sourceStoryId) > 120 || preg_match('/[\x00-\x1f\x7f]/', $sourceStoryId))) {
     pp_ingest_respond(422, ['ok' => false, 'error' => 'source_story_id is at most 120 visible characters']);
 }
-$lang = strtolower(trim((string) ($in['lang'] ?? 'en')));
-if (!in_array($lang, ['en', 'fr', 'pa', 'zh', 'ko'], true)) {
-    pp_ingest_respond(422, ['ok' => false, 'error' => "unsupported lang '{$lang}' — expected one of: en, fr, pa, zh, ko"]);
+$siteDefaultLang = pp_site_default_lang_for($siteSlug);
+$siteAllowedLangs = pp_site_languages_for($siteSlug);
+$rawLang = array_key_exists('lang', $in) && $in['lang'] !== null && trim((string) $in['lang']) !== ''
+    ? strtolower(trim((string) $in['lang']))
+    : '';
+$lang = $rawLang !== '' ? $rawLang : $siteDefaultLang;
+if (!in_array($lang, $siteAllowedLangs, true)) {
+    pp_ingest_respond(422, ['ok' => false,
+        'error' => "unsupported lang '{$lang}' for site '{$siteSlug}' — allowed: " . implode(', ', $siteAllowedLangs)]);
 }
 $translationGroup = trim((string) ($in['translation_group'] ?? ''));
-if ($translationGroup !== '' && (strlen($translationGroup) > 64 || !preg_match('/^[a-zA-Z0-9._-]+$/', $translationGroup))) {
-    pp_ingest_respond(422, ['ok' => false, 'error' => 'translation_group must be at most 64 URL-safe characters [a-zA-Z0-9._-]']);
+if ($translationGroup !== '' && (strlen($translationGroup) > 64 || !preg_match('/^[a-zA-Z0-9._\/-]+$/', $translationGroup))) {
+    pp_ingest_respond(422, ['ok' => false, 'error' => 'translation_group must be at most 64 URL-safe characters [a-zA-Z0-9._/-]']);
 }
 
 // Optional image, two forms. An `/uploads/…` path is one this install
@@ -195,8 +201,18 @@ foreach ((array) ($in['sources'] ?? []) as $i => $src) {
    constraint on ingest_receipts (site_id, source_story_id) is what makes
    two SIMULTANEOUS first submissions create exactly one article — the
    loser's insert fails and is answered from the winner's receipt. */
-$payloadHash = hash('sha256', json_encode([
+// Versioned retry fingerprint includes normalized lang and translation_group so
+// changing only lang or translation_group under the same source_story_id is a
+// 409 conflict. $legacyPayloadHash preserves retries of pre-v30 default-edition
+// receipts that had no lang/translation_group in their stored hash.
+$legacyPayloadHash = hash('sha256', json_encode([
     $siteSlug, $deskSlug, $title, $lede, $body,
+    $imageUrl, $imageCaption, $imageCredit, !empty($in['publish_on_image']),
+    $dateline, $tags, trim((string) ($in['suggested_slug'] ?? '')),
+    array_column($sources, 'url'),
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+$payloadHash = hash('sha256', json_encode([
+    'v2', $siteSlug, $deskSlug, $lang, $translationGroup, $title, $lede, $body,
     $imageUrl, $imageCaption, $imageCredit, !empty($in['publish_on_image']),
     $dateline, $tags, trim((string) ($in['suggested_slug'] ?? '')),
     array_column($sources, 'url'),
@@ -207,9 +223,11 @@ $payloadHash = hash('sha256', json_encode([
  * identical retry, 409 for different content under the same id. Editorial
  * edits are never overwritten — this path writes nothing.
  */
-function pp_ssid_answer(array $receipt, string $payloadHash, string $siteSlug, array $agent): never
+function pp_ssid_answer(array $receipt, string $payloadHash, string $legacyHash, bool $allowLegacy, string $siteSlug, array $agent): never
 {
-    if (!hash_equals((string) $receipt['payload_hash'], $payloadHash)) {
+    $stored = (string) $receipt['payload_hash'];
+    $matched = hash_equals($stored, $payloadHash) || ($allowLegacy && hash_equals($stored, $legacyHash));
+    if (!$matched) {
         pp_ingest_audit((int) $receipt['site_id'], (string) $agent['name'], 'ingest-conflict',
             mb_substr((string) $receipt['source_story_id'], 0, 160),
             'refused 409: source_story_id already filed with different content (post #' . (int) $receipt['post_id'] . ' untouched)',
@@ -219,22 +237,27 @@ function pp_ssid_answer(array $receipt, string $payloadHash, string $siteSlug, a
     }
     $out = ['ok' => true, 'duplicate' => true,
         'id' => (int) $receipt['post_id'], 'slug' => (string) $receipt['slug']];
-    $p = db()->prepare('SELECT status, slug FROM posts WHERE id = ?');
+    $p = db()->prepare('SELECT status, slug, lang, translation_group FROM posts WHERE id = ?');
     $p->execute([(int) $receipt['post_id']]);
     if ($row = $p->fetch()) {
         $out['status'] = (string) $row['status'];
+        $out['lang'] = (string) ($row['lang'] ?: 'en');
+        if (!empty($row['translation_group'])) {
+            $out['translation_group'] = (string) $row['translation_group'];
+        }
         if ($row['status'] === 'published') {
-            $out['url'] = pp_story_public_url($siteSlug, (string) $row['slug']);
+            $out['url'] = pp_story_public_url($siteSlug, (string) $row['slug'], $out['lang']);
         }
     }
     pp_ingest_respond(200, $out);
 }
 
+$allowLegacyReceipt = ($lang === $siteDefaultLang && $translationGroup === '');
 if ($sourceStoryId !== '') {
     $stmt = db()->prepare('SELECT * FROM ingest_receipts WHERE site_id = ? AND source_story_id = ?');
     $stmt->execute([$siteId, $sourceStoryId]);
     if ($receipt = $stmt->fetch()) {
-        pp_ssid_answer($receipt, $payloadHash, $siteSlug, $agent);
+        pp_ssid_answer($receipt, $payloadHash, $legacyPayloadHash, $allowLegacyReceipt, $siteSlug, $agent);
     }
 }
 
@@ -252,16 +275,41 @@ if ((int) $stmt->fetchColumn() >= $limit) {
     pp_ingest_respond(429, ['ok' => false, 'error' => "rate limit: at most {$limit} filings per hour for this token"]);
 }
 
-/* --- Dedup: an exact re-file is confirmed, never duplicated --------------- */
-$hash = $externalId !== ''
+/* --- Dedup: language-scoped exact re-file is confirmed, never duplicated -- */
+$legacyHash = $externalId !== ''
     ? hash('sha256', $agent['name'] . '|' . $siteSlug . '|' . $externalId)
     : hash('sha256', $siteSlug . '|' . $title . '|' . $body);
-$stmt = db()->prepare('SELECT p.id, p.slug FROM posts p
+$hash = $externalId !== ''
+    ? hash('sha256', $agent['name'] . '|' . $siteSlug . '|' . $lang . '|' . $externalId)
+    : hash('sha256', $siteSlug . '|' . $lang . '|' . $title . '|' . $body);
+$stmt = db()->prepare('SELECT p.id, p.slug, p.status, p.lang, p.translation_group FROM posts p
     JOIN post_sites ps ON ps.post_id = p.id AND ps.site_id = ?
-    WHERE p.content_hash = ? LIMIT 1');
-$stmt->execute([$siteId, $hash]);
+    WHERE (p.content_hash = ? OR (? = 1 AND p.content_hash = ? AND p.lang = ?)) LIMIT 1');
+$stmt->execute([$siteId, $hash, $allowLegacyReceipt ? 1 : 0, $legacyHash, $lang]);
 if ($dup = $stmt->fetch()) {
-    pp_ingest_respond(200, ['ok' => true, 'duplicate' => true, 'id' => (int) $dup['id'], 'slug' => $dup['slug']]);
+    $dupOut = ['ok' => true, 'duplicate' => true, 'id' => (int) $dup['id'], 'slug' => $dup['slug'],
+        'status' => (string) $dup['status'], 'lang' => (string) ($dup['lang'] ?: $siteDefaultLang)];
+    if (!empty($dup['translation_group'])) {
+        $dupOut['translation_group'] = (string) $dup['translation_group'];
+    }
+    if ($dup['status'] === 'published') {
+        $dupOut['url'] = pp_story_public_url($siteSlug, (string) $dup['slug'], $dupOut['lang']);
+    }
+    pp_ingest_respond(200, $dupOut);
+}
+
+/* --- Translation group uniqueness: at most one active member per (site, group, lang) --- */
+if ($translationGroup !== '') {
+    $tgStmt = db()->prepare("SELECT p.id, p.slug, p.status FROM posts p
+        JOIN post_sites ps ON ps.post_id = p.id AND ps.site_id = ?
+        WHERE p.translation_group = ? AND p.lang = ? AND p.status != 'archived' LIMIT 1");
+    $tgStmt->execute([$siteId, $translationGroup, $lang]);
+    if ($existing = $tgStmt->fetch()) {
+        pp_ingest_respond(409, ['ok' => false,
+            'error' => "translation_group '{$translationGroup}' already has an active '{$lang}' article on '{$siteSlug}' (post #{$existing['id']})",
+            'existing_id' => (int) $existing['id'],
+            'existing_slug' => (string) $existing['slug']]);
+    }
 }
 
 /* --- Slug: allocated here, auto-suffixed, never silently skipped ---------- */
@@ -407,7 +455,7 @@ try {
         $stmt = $pdo->prepare('SELECT * FROM ingest_receipts WHERE site_id = ? AND source_story_id = ?');
         $stmt->execute([$siteId, $sourceStoryId]);
         if ($receipt = $stmt->fetch()) {
-            pp_ssid_answer($receipt, $payloadHash, $siteSlug, $agent);
+            pp_ssid_answer($receipt, $payloadHash, $legacyPayloadHash, $allowLegacyReceipt, $siteSlug, $agent);
         }
     }
     throw $e;
@@ -428,7 +476,10 @@ pp_ingest_audit($siteId, (string) $agent['name'], 'ingest', $slug,
                 : 'filed as draft')),
     $postId, $now);
 
-$out = ['ok' => true, 'id' => $postId, 'slug' => $slug, 'status' => $status];
+$out = ['ok' => true, 'id' => $postId, 'slug' => $slug, 'status' => $status, 'lang' => $lang];
+if ($translationGroup !== '') {
+    $out['translation_group'] = $translationGroup;
+}
 if ($draftReason !== '') {
     $out['reason'] = $draftReason;
 }
@@ -436,7 +487,7 @@ if ($awaitingImage === 1) {
     $out['awaiting_image'] = true;
 }
 if ($status === 'published') {
-    $out['url'] = pp_story_public_url($siteSlug, $slug);
+    $out['url'] = pp_story_public_url($siteSlug, $slug, $lang);
 }
 if ($imageUrl !== '') {
     $out['image'] = $imagePath !== '' ? $imagePath : $imageNote;

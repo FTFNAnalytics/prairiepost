@@ -434,3 +434,16 @@ function pp_site_url_resolve(string $configured): string
     $own = pp_site_canonical_host((string) $site['slug'], (string) ($site['domain'] ?? ''));
     return $own === '' ? $configured : 'https://' . $own;
 }
+
+// Reject an explicit language prefix (/pa/, /zh/, /ko/) on any paper that does
+// not declare it in chrome.languages, instead of silently rendering the default
+// edition at a misleading URL.
+if (PHP_SAPI !== 'cli' && isset($_GET['_lang']) && $_GET['_lang'] !== '') {
+    $reqLang = strtolower(trim((string) $_GET['_lang']));
+    if (!in_array($reqLang, pp_site_languages(), true)) {
+        http_response_code(404);
+        header('Content-Type: text/plain; charset=utf-8');
+        echo "Edition not available on this publication.\n";
+        exit;
+    }
+}

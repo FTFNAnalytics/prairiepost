@@ -1699,10 +1699,19 @@ function pp_ops_latest(): array
  * hostname mapped to the site — and falling back to a relative path
  * when the site has no domain yet (pre-launch fixtures).
  */
-function pp_story_public_url(string $siteSlug, string $storySlug): string
+function pp_story_public_url(string $siteSlug, string $storySlug, ?string $lang = null): string
 {
     $stmt = db()->prepare('SELECT hostname FROM domains WHERE site_slug = ? ORDER BY id LIMIT 1');
     $stmt->execute([$siteSlug]);
     $host = (string) ($stmt->fetchColumn() ?: '');
-    return ($host !== '' ? 'https://' . $host : '') . '/story/' . $storySlug;
+    if ($lang === null) {
+        $lStmt = db()->prepare('SELECT lang FROM posts WHERE slug = ? LIMIT 1');
+        $lStmt->execute([$storySlug]);
+        $lang = (string) ($lStmt->fetchColumn() ?: '');
+    }
+    $defLang = function_exists('pp_site_default_lang_for') ? pp_site_default_lang_for($siteSlug) : 'en';
+    $allowed = function_exists('pp_site_languages_for') ? pp_site_languages_for($siteSlug) : [$defLang];
+    $useLang = ($lang !== '' && in_array($lang, $allowed, true)) ? $lang : $defLang;
+    $path = ($useLang !== $defLang) ? '/' . $useLang . '/story/' . $storySlug : '/story/' . $storySlug;
+    return ($host !== '' ? 'https://' . $host : '') . $path;
 }
