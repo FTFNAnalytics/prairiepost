@@ -37,7 +37,7 @@ return [
 
     /* Every public hostname this paper answers on. The seeder writes these
        into the domains table, which bootstrap resolves tenants from. */
-    'domains' => ['borealisbulletin.ca', 'www.borealisbulletin.ca'],
+    'domains' => ['borealisbulletin.com', 'www.borealisbulletin.com'],
 
     'desks' => [
         ['name' => 'Territories',    'slug' => 'local-news',   'color' => '#0F5243', 'description' => 'Yukon, the Northwest Territories and Nunavut: assemblies, councils, courts and daily life above 60°.'],

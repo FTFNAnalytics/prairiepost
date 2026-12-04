@@ -1,4 +1,4 @@
-# Taking borealisbulletin.ca live — deployment runbook (BRANDED; launch waits on the domain and the roll)
+# Taking borealisbulletin.com live — deployment runbook (BRANDED; launch waits on the domain and the roll)
 
 Borealis Bulletin (slug `borealis-bulletin`, template `borealis`) covers
 the North: Yukon, the Northwest Territories and Nunavut, with Inuit
@@ -14,13 +14,13 @@ changes `docs/brand-packages.md` lists. Its six-story inaugural edition
 is written, and the owner's last answers came on 30 Nov. **Do not launch
 it until steps 1 and 2 hold.** Before any launch order:
 
-1. **The domain is registered (the owner's step).** `borealisbulletin.ca`
+1. **The domain is registered (the owner's step).** `borealisbulletin.com`
    was unregistered on 28 Nov 2026 (RDAP), and so was
    borealisbulletin.com. The owner registers it and points it at the VPS
    with A records only: the network publishes no AAAA record until
    PLAN.md 9.2's audit of both address families (the package's own
    runbook asks for A and AAAA). A launch brief checks DNS from the box
-   first, and stops if `borealisbulletin.ca` and `www.borealisbulletin.ca`
+   first, and stops if `borealisbulletin.com` and `www.borealisbulletin.com`
    don't both resolve to it.
 2. **The live release carries this paper.** The VPS does not pull: this
    paper's templates, stylesheet, marks and launch pack reach production
@@ -81,7 +81,7 @@ flow, run by the VPS agent from a launch brief:
   families;
 - `PP_SITE=borealis-bulletin php tools/seed-launch.php`;
 - verify the served bytes, pinning every request to the box with
-  `curl --resolve`, the front's canonical naming `https://borealisbulletin.ca`
+  `curl --resolve`, the front's canonical naming `https://borealisbulletin.com`
   among them (lesson 10b).
 
 ## Pre-seed expectation table
