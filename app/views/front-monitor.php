@@ -1,113 +1,38 @@
 <?php
-/**
- * The Mississauga Monitor — front page (design canvas §01).
- * Included by index.php after page_header(); $hero is already resolved.
- *
- * Navy hero (featured post over its photo, blue section chip), the
- * Featured-story card with a ward-brief list beneath it, then the
- * "Latest GTA stories" card grid and the newsletter card.
- */
-
-$vus = $hero ? [(int) $hero['id']] : [];
-// The Featured-story card takes what an editor placed in the featured
-// band, and falls back to the newest story when the band is empty.
-$featStory = front_featured_posts($vus, 1)[0] ?? latest_posts(1, $vus)[0] ?? null;
-if ($featStory) {
-    $vus[] = (int) $featStory['id'];
-}
-$briefs = latest_posts(3, $vus);
-$vus = array_merge($vus, array_map('intval', array_column($briefs, 'id')));
-$latest = latest_posts(8, $vus);
-
-/** The ward chip: "W7" from a "Ward 7" dateline; "Green" for environment. */
-$mmChip = function (array $p): array {
-    if (($p['category_slug'] ?? '') === 'environment') {
-        return ['Green', 'w--green'];
-    }
-    if (preg_match('/ward\s*(\d+)/i', (string) ($p['dateline'] ?? ''), $m)) {
-        return ['W' . $m[1], ''];
-    }
-    return [pp_desk_label($p['category_slug'] ?? null, $p['category_name'] ?? '') ?: 'News', ''];
-};
+/* The Mississauga Monitor — front page (Toronto Telegraph style, Dec 2026). */
+$seen = $hero ? [(int) $hero['id']] : [];
+$grid = latest_posts(3, $seen);
+$seen = array_merge($seen, array_column($grid, 'id'));
+$more = latest_posts(6, $seen);
+$trend = latest_posts(5, []);
+$wLine = array_pad(explode('|', pp_weather_line()), 2, '');
+$chip = static function (array $pItem): string { $sl = (string) ($pItem['category_slug'] ?? ''); if ($sl === 'opinion' || $sl === 'business') return 'mm-chip mm-chip--acc'; if ($sl === 'sports' || $sl === 'communities' || $sl === 'community') return 'mm-chip mm-chip--sec'; return 'mm-chip'; };
 ?>
-
-<div class="mm-page mm-front">
-  <div class="mm-top">
-    <?php if ($hero): ?>
-    <div class="mm-hero">
-      <?php if ($hero['image']): ?><span class="ph"><img src="<?= e($hero['image']) ?>" alt=""></span><?php endif; ?>
-      <span class="scrim" aria-hidden="true"></span>
-      <div class="txt">
-        <?php if ($hero['category_name']): ?><span class="chip"><?= e(pp_desk_label($hero['category_slug'], $hero['category_name'])) ?></span><?php endif; ?>
-        <h1><a class="more" style="font:inherit" href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-        <?php if ($hero['lede']): ?><p><?= e(excerpt($hero['lede'], 170)) ?></p><?php endif; ?>
-        <a class="more" href="<?= e(url('story/' . $hero['slug'])) ?>">Read more &rarr;</a>
-      </div>
-    </div>
+<?php if (!$hero): ?>
+<div class="mm-wrap" style="padding-top:24px"><div class="mm-empty">The Mississauga Monitor is preparing today’s edition.</div></div>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
+<div class="mm-hero"><img class="bg" src="<?= e($heroImg) ?>" alt=""><div class="scrim"></div><div class="pad">
+  <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'City Hall'))) ?></span>
+  <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
+  <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
+  <a class="mm-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
+</div></div>
+<?php endif; ?>
+<?php if ($hero): ?>
+<div class="mm-wrap"><div class="mm-home">
+  <div>
+    <div class="mm-ttl"><h2>Featured Stories</h2></div>
+    <?php if ($grid): ?><div class="mm-grid">
+      <?php foreach ($grid as $pItem): ?><article class="mm-card<?= $pItem['image'] ? '' : ' noart' ?>"><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?><div class="txt"><span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) ($pItem['category_name'] ?: 'City Hall'))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 95)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div></article><?php endforeach; ?>
+    </div><?php endif; ?>
+    <?php if ($more): ?><div class="mm-ttl"><h2>More Headlines</h2></div>
+      <?php foreach ($more as $pItem): ?><article class="mm-row<?= $pItem['image'] ? '' : ' noart' ?>"><div><span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) $pItem['category_name'])) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 135)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?></article><?php endforeach; ?>
     <?php endif; ?>
-
-    <div class="mm-feat">
-      <?php if ($featStory): ?>
-      <div class="mm-card lead">
-        <span class="mm-kicker mm-kicker--muted" style="color:var(--mm-org-dk)">Featured story</span>
-        <h2><a href="<?= e(url('story/' . $featStory['slug'])) ?>"><?= e($featStory['title']) ?></a></h2>
-        <?php if ($featStory['lede']): ?><p><?= e(excerpt($featStory['lede'], 180)) ?></p><?php endif; ?>
-        <p class="mm-meta">
-          <?php if ($featStory['byline']): ?>By <strong><?= e($featStory['byline']) ?></strong> &middot; <?php endif; ?>
-          <?= e(read_minutes($featStory)) ?> min read
-        </p>
-      </div>
-      <?php endif; ?>
-      <?php if ($briefs): ?>
-      <div class="mm-card mm-briefs">
-        <?php foreach ($briefs as $p): ?>
-        <?php [$chip, $mod] = $mmChip($p); ?>
-        <div class="b">
-          <span class="w <?= e($mod) ?>"><?= e($chip) ?></span>
-          <a style="color:inherit" href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a>
-        </div>
-        <?php endforeach; ?>
-      </div>
-      <?php endif; ?>
-    </div>
   </div>
-
-  <?php if ($latest): ?>
-  <section class="mm-latest" aria-label="Latest GTA stories">
-    <h2 class="mm-h">Latest GTA stories</h2>
-    <div class="grid">
-      <?php foreach ($latest as $p): ?>
-      <article class="mm-card">
-        <span class="mm-kicker"><?= e(pp_desk_label($p['category_slug'] ?? null, $p['category_name'] ?? '')) ?></span>
-        <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-        <?php if ($p['lede']): ?><p><?= e(excerpt($p['lede'], 110)) ?></p><?php endif; ?>
-        <span class="mm-meta"><?= e(fmt_date($p['published_at'])) ?></span>
-      </article>
-      <?php endforeach; ?>
-    </div>
-  </section>
-  <?php endif; ?>
-
-  <?php if (!$hero && !$featStory && !$latest): ?>
-  <div class="mm-card">
-    <h2>Nothing filed yet.</h2>
-    <p class="mm-meta">The newsroom signs in at <a href="/admin/">/admin/</a> to publish the first story.</p>
-  </div>
-  <?php endif; ?>
-
-  <?= ad_slot('top') ?>
-
-  <section class="mm-news" aria-label="Newsletter">
-    <h3><?= e(setting('newsletter_heading', 'Newsletter signup')) ?></h3>
-    <?php if (isset($_GET['subscribed'])): ?>
-    <p>You're on the list.</p>
-    <?php else: ?>
-    <p><?= e(setting('newsletter_copy', 'Get the latest local news delivered to your inbox.')) ?></p>
-    <form method="post" action="<?= e(url('subscribe')) ?>">
-      <input type="email" name="email" required placeholder="Enter your email address" aria-label="Email address">
-      <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="mm-subscribe" type="submit" style="margin-left:0">Subscribe</button>
-    </form>
-    <?php endif; ?>
-  </section>
-</div>
+  <aside class="mm-rail">
+    <?php if (pp_weather_line() !== ''): ?><div class="mm-box mm-weather"><div class="hd"><h3>Mississauga Weather</h3><span>ECCC</span></div><div class="now"><span class="temp"><?= e(trim($wLine[0])) ?></span><span class="cond"><?= e(trim($wLine[1])) ?></span></div><div class="src"><?= pp_weather_source_html() ?></div></div><?php endif; ?>
+    <?php if ($trend): ?><div class="mm-box mm-trend"><div class="hd"><h3>Most Read</h3><span>Trending</span></div><ol><?php $n=0; foreach ($trend as $pItem): $n++; ?><li><span class="n"><?= $n ?></span><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></li><?php endforeach; ?></ol></div><?php endif; ?>
+    <div class="mm-subbox"><div class="kick">Weekday Morning Edition</div><h3><?= e(setting('newsletter_heading', "The Peel Morning Brief")) ?></h3><p><?= e(setting('newsletter_copy', "Mississauga City Hall, transit, development, courts and Peel Region news every weekday morning.")) ?></p><a class="mm-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a></div>
+  </aside>
+</div></div>
+<?php endif; ?>

@@ -1,92 +1,38 @@
 <?php
-/* The Red River Register — front page (brand build; the Rideau chassis
-   as the Register's own identity). $hero resolved by index.php:
-   two-column Globe-gravity front — leads with art left, the "More top
-   stories" rail right (the mark as the rail tick), the "Across the
-   valley" desk band, then the clay promo well (the one place solid
-   clay is allowed). Renders the empty state cleanly. */
-$rgSeen = $hero ? [(int) $hero['id']] : [];
-$rgSecond = latest_posts(1, $rgSeen);
-$rgSecond = $rgSecond ? $rgSecond[0] : null;
-if ($rgSecond) { $rgSeen[] = (int) $rgSecond['id']; }
-$rgList = latest_posts(2, $rgSeen);
-$rgSeen = array_merge($rgSeen, array_column($rgList, 'id'));
-$rgRail = latest_posts(4, $rgSeen);
-$rgSeen = array_merge($rgSeen, array_column($rgRail, 'id'));
-$rgMins = fn (array $p) => max(1, (int) ceil(str_word_count(strip_tags((string) $p['body'])) / 220));
+/* The Red River Register — front page (Toronto Telegraph style, Dec 2026). */
+$seen = $hero ? [(int) $hero['id']] : [];
+$grid = latest_posts(3, $seen);
+$seen = array_merge($seen, array_column($grid, 'id'));
+$more = latest_posts(6, $seen);
+$trend = latest_posts(5, []);
+$wLine = array_pad(explode('|', pp_weather_line()), 2, '');
+$chip = static function (array $pItem): string { $sl = (string) ($pItem['category_slug'] ?? ''); if ($sl === 'opinion' || $sl === 'business') return 'rrr-chip rrr-chip--acc'; if ($sl === 'sports' || $sl === 'communities' || $sl === 'community') return 'rrr-chip rrr-chip--sec'; return 'rrr-chip'; };
 ?>
-<div class="rg-wrap">
-  <?php if (!$hero): ?>
-  <div style="padding:28px 0 12px">
-    <div class="rg-empty">The Register is between entries. The newsroom signs in at <a href="/admin/">/admin/</a> and files the first story — the valley, on the record.</div>
+<?php if (!$hero): ?>
+<div class="rrr-wrap" style="padding-top:24px"><div class="rrr-empty">The Red River Register is preparing today’s edition.</div></div>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
+<div class="rrr-hero"><img class="bg" src="<?= e($heroImg) ?>" alt=""><div class="scrim"></div><div class="pad">
+  <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'The Valley'))) ?></span>
+  <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
+  <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
+  <a class="rrr-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
+</div></div>
+<?php endif; ?>
+<?php if ($hero): ?>
+<div class="rrr-wrap"><div class="rrr-home">
+  <div>
+    <div class="rrr-ttl"><h2>Featured Stories</h2></div>
+    <?php if ($grid): ?><div class="rrr-grid">
+      <?php foreach ($grid as $pItem): ?><article class="rrr-card<?= $pItem['image'] ? '' : ' noart' ?>"><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?><div class="txt"><span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) ($pItem['category_name'] ?: 'The Valley'))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 95)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div></article><?php endforeach; ?>
+    </div><?php endif; ?>
+    <?php if ($more): ?><div class="rrr-ttl"><h2>More Headlines</h2></div>
+      <?php foreach ($more as $pItem): ?><article class="rrr-row<?= $pItem['image'] ? '' : ' noart' ?>"><div><span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) $pItem['category_name'])) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 135)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?></article><?php endforeach; ?>
+    <?php endif; ?>
   </div>
-  <?php else: ?>
-  <div class="rg-home">
-    <div>
-      <?php foreach (array_filter([$hero, $rgSecond]) as $p): ?>
-      <article class="rg-lead<?= $p['image'] ? '' : ' noart' ?>">
-        <div>
-          <span class="rg-kicker"><?= e(pp_desk_label((string) $p['category_slug'], (string) ($p['category_name'] ?: 'News'))) ?></span>
-          <h2><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h2>
-          <?php if ($p['lede']): ?><p class="rg-dek"><?= e($p['lede']) ?></p><?php endif; ?>
-          <div class="rg-meta"><span><?= dateline($p) ?></span><span><?= e($rgMins($p)) ?> min read</span></div>
-        </div>
-        <?php if ($p['image']): ?><a href="<?= e(url('story/' . $p['slug'])) ?>"><img src="<?= e($p['image']) ?>" alt=""></a><?php endif; ?>
-      </article>
-      <?php endforeach; ?>
-      <?php foreach ($rgList as $p): ?>
-      <article class="rg-story">
-        <span class="rg-kicker"><?= e(pp_desk_label((string) $p['category_slug'], (string) ($p['category_name'] ?: 'News'))) ?></span>
-        <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-        <div class="rg-meta"><span><?= dateline($p) ?></span><span><?= e($rgMins($p)) ?> min read</span></div>
-      </article>
-      <?php endforeach; ?>
-    </div>
-    <aside>
-      <h2 class="rg-railhead">More top stories</h2>
-      <?php foreach ($rgRail as $p): ?>
-      <article class="rg-railitem<?= $p['image'] ? '' : ' noart' ?>">
-        <div>
-          <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-          <div class="rg-meta"><span><?= e(pp_desk_label((string) $p['category_slug'], (string) $p['category_name'])) ?></span><span><?= e($rgMins($p)) ?> min</span></div>
-        </div>
-        <?php if ($p['image']): ?><img src="<?= e($p['image']) ?>" alt=""><?php endif; ?>
-      </article>
-      <?php endforeach; ?>
-      <?php if (!$rgRail): ?><p style="color:var(--rg-muted);font-size:14px">Nothing further filed yet.</p><?php endif; ?>
-    </aside>
-  </div>
-  <?php endif; ?>
-
-  <section class="rg-pack">
-    <h2 class="rg-packtitle">Across the valley</h2>
-    <div class="rg-three">
-      <?php foreach (array_slice(pp_nav_categories(), 0, 3) as $cat): ?>
-      <?php $rgTop = posts_in_category((int) $cat['id'], 1, $rgSeen); $rgTop = $rgTop ? $rgTop[0] : null; ?>
-      <div class="rg-card">
-        <?php if ($rgTop && $rgTop['image']): ?><a href="<?= e(url('story/' . $rgTop['slug'])) ?>"><img src="<?= e($rgTop['image']) ?>" alt=""></a><?php endif; ?>
-        <span class="rg-kicker"><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></span>
-        <?php if ($rgTop): ?>
-        <h3><a href="<?= e(url('story/' . $rgTop['slug'])) ?>"><?= e($rgTop['title']) ?></a></h3>
-        <?php if ($rgTop['lede']): ?><p><?= e($rgTop['lede']) ?></p><?php endif; ?>
-        <?php else: ?>
-        <h3><a href="<?= e(url('desk/' . $cat['slug'])) ?>"><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?> opens its notebook shortly</a></h3>
-        <p>Nothing on this desk yet — the newsroom is on it.</p>
-        <?php endif; ?>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </section>
-
-  <section class="rg-promo">
-    <div class="rg-promo-left">
-      <h2>The valley,<br>on the record</h2>
-      <p>Independent journalism for the Red River Valley.</p>
-    </div>
-    <div class="rg-promo-right">
-      <div class="tag">Beyond the Perimeter. Along the river.</div>
-      <div class="place">The Red River Valley &middot; Manitoba</div>
-      <p><a href="<?= e(url('newsletter/')) ?>" class="rg-btn-sub"><?= e(setting('newsletter_heading', 'The Morning Record')) ?></a></p>
-    </div>
-  </section>
-</div>
+  <aside class="rrr-rail">
+    <?php if (pp_weather_line() !== ''): ?><div class="rrr-box rrr-weather"><div class="hd"><h3>Winnipeg Weather</h3><span>ECCC</span></div><div class="now"><span class="temp"><?= e(trim($wLine[0])) ?></span><span class="cond"><?= e(trim($wLine[1])) ?></span></div><div class="src"><?= pp_weather_source_html() ?></div></div><?php endif; ?>
+    <?php if ($trend): ?><div class="rrr-box rrr-trend"><div class="hd"><h3>Most Read</h3><span>Trending</span></div><ol><?php $n=0; foreach ($trend as $pItem): $n++; ?><li><span class="n"><?= $n ?></span><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></li><?php endforeach; ?></ol></div><?php endif; ?>
+    <div class="rrr-subbox"><div class="kick">Weekday Morning Edition</div><h3><?= e(setting('newsletter_heading', "The Valley Morning")) ?></h3><p><?= e(setting('newsletter_copy', "Red River Valley civic news, communities, business and sports every weekday morning.")) ?></p><a class="rrr-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a></div>
+  </aside>
+</div></div>
+<?php endif; ?>

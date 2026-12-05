@@ -1,34 +1,57 @@
 {
   "zone": "America/Toronto",
   "palette": {
-    "ink":     "#231F20",
-    "paper":   "#FFFFFF",
-    "surface": "#E7D2AD",
-    "accent":  "#FCB525",
-    "navy":    "#073674",
-    "crimson": "#A8353A",
-    "steel":   "#4A4A4A",
-    "muted":   "#4A4A4A",
-    "line":    "#E4E2DD"
+    "ink": "#15171A",
+    "paper": "#FFFFFF",
+    "wash": "#F5F4F0",
+    "main": "#141619",
+    "accent": "#F2A900",
+    "muted": "#52575E",
+    "line": "#D4D2CC"
   },
   "desks": {
     "local-news": "#073674",
-    "sports":     "#073674",
-    "community":  "#073674",
-    "opinion":    "#073674"
+    "sports": "#073674",
+    "community": "#073674",
+    "opinion": "#073674"
   },
   "chrome": {
     "template": "steeltown",
-    "nav": ["local-news", "sports", "community", "opinion"]
+    "nav": [
+      "local-news",
+      "sports",
+      "community",
+      "opinion"
+    ]
   },
   "admin": {
-    "accent": "#073674",
-    "spot": "#A8353A",
-    "strip": ["#231F20", "#E7D2AD"],
-    "band": ["#FFFFFF", "#073674"],
-    "nav": ["#073674", "#FFFFFF", "#FCB525", "#231F20"],
-    "mark": "mark.svg",
-    "wordmark": {"font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif", "weight": 700, "case": "uppercase", "spacing": "0.01em"},
-    "fonts": {"heading": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif", "body": "'Source Serif 4', Georgia, serif"}
-  }
+    "accent": "#141619",
+    "spot": "#F2A900",
+    "strip": [
+      "#0B0C0E",
+      "#F2A900"
+    ],
+    "band": [
+      "#141619",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#0B0C0E",
+      "#FFFFFF",
+      "#F2A900",
+      "#141619"
+    ],
+    "mark": "mark-reversed.svg",
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.02em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
+  },
+  "theme": "#141619"
 }

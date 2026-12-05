@@ -1,29 +1,22 @@
 <?php
-/* Steeltown Standard — article (brand build; $post resolved). Gold
-   kicker over the condensed uppercase headline, gold-ruled byline
-   strip, serif body; the camel navy-ruled blockquote comes from the
-   stylesheet. */ ?>
-<div class="st-wrap">
-  <article class="st-article">
-    <span class="st-kick"><?= e(pp_desk_label((string) $post['category_slug'], (string) ($post['category_name'] ?: 'Local News'))) ?></span>
+/* Steeltown Standard — article page (Toronto Telegraph style, Dec 2026). */
+?>
+<div class="sts-wrap">
+  <article class="sts-article">
+    <?php if (!empty($post['category_slug'])): ?><a class="sts-chip" href="<?= e(url('desk/' . $post['category_slug'])) ?>"><?= e(pp_desk_label((string) $post['category_slug'], (string) $post['category_name'])) ?></a><?php endif; ?>
     <h1><?= e($post['title']) ?></h1>
-    <?php if ($post['lede']): ?><p class="lede"><?= e($post['lede']) ?></p><?php endif; ?>
-    <p class="st-byline"><?= dateline($post) ?> &middot; <?= e(max(1, (int) ceil(str_word_count(strip_tags((string) $post['body'])) / 220))) ?> min read</p>
-    <?= story_photo($post, true) ?>
+    <?php if (!empty($post['lede'])): ?><p class="lede"><?= e($post['lede']) ?></p><?php endif; ?>
+    <div class="sts-byline"><?= dateline($post) ?></div>
+    <?php if (!empty($post['correction'])): ?>
+      <div class="sts-corr" role="note"><strong>Correction<?php if (!empty($post['corrected_at'])): ?> (<?= e(pp_date('M j, Y', strtotime((string) $post['corrected_at']))) ?>)<?php endif; ?>:</strong> <?= e($post['correction']) ?></div>
+    <?php endif; ?>
+    <?php if (!empty($post['image'])): ?><figure style="margin:0 0 22px"><img src="<?= e($post['image']) ?>" alt="<?= e((string) ($post['image_alt'] ?? '')) ?>"><?php if (!empty($post['image_caption']) || !empty($post['image_credit'])): ?><figcaption style="font-size:13.5px;color:var(--sts-muted);margin-top:6px"><?= e((string) ($post['image_caption'] ?? '')) ?><?php if (!empty($post['image_credit'])): ?> <span style="opacity:.8">(<?= e((string) $post['image_credit']) ?>)</span><?php endif; ?></figcaption><?php endif; ?></figure><?php endif; ?>
     <div class="body"><?= sanitize_html((string) $post['body']) ?></div>
+    <?php if (function_exists('pp_article_sources_html')): echo pp_article_sources_html((int) $post['id']); endif; ?>
   </article>
-  <?php $stRel = related_posts($post['category_id'] ? (int) $post['category_id'] : null, (int) $post['id']); ?>
-  <?php if ($stRel): ?>
-  <div class="st-related">
-    <div class="st-ttl"><h2>More from the Standard</h2></div>
-    <?php foreach ($stRel as $p): ?>
-    <article class="st-row noart">
-      <div>
-        <span class="st-kick"><?= e(pp_desk_label((string) $p['category_slug'], (string) $p['category_name'])) ?></span>
-        <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-      </div>
-    </article>
-    <?php endforeach; ?>
-  </div>
+  <?php if (!empty($related)): ?>
+  <section class="sts-related"><div class="sts-ttl"><h2>Related Reporting</h2></div>
+    <?php foreach ($related as $r): ?><article class="sts-row noart"><div><h3><a href="<?= e(url('story/' . $r['slug'])) ?>"><?= e($r['title']) ?></a></h3><?php if (!empty($r['lede'])): ?><p><?= e(excerpt($r['lede'], 130)) ?></p><?php endif; ?><span class="meta"><?= dateline($r) ?></span></div></article><?php endforeach; ?>
+  </section>
   <?php endif; ?>
 </div>

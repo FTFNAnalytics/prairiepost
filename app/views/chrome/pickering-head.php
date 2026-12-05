@@ -1,37 +1,21 @@
 <?php
-// The tile lockup leads, because that is what the masthead uses. The name
-// splits into "The" over the rest so the two lines set flush beside the tile.
-$pkWords = preg_split('/\s+/', trim($siteTitle));
-$pkThe   = (strcasecmp($pkWords[0] ?? '', 'The') === 0) ? array_shift($pkWords) : '';
-$pkName  = implode(' ', $pkWords);
-$pkInit  = mb_strtoupper(mb_substr($pkName !== '' ? $pkName : $siteTitle, 0, 1));
-// A section front replaces the tile masthead with the centred nameplate;
-// section.php sets these before page_header() runs.
-$pkMode  = $GLOBALS['ppPkMode'] ?? 'full';
+/* The Pickering Post — masthead chrome (Toronto Telegraph style, Dec 2026). */
+$w = pp_weather_line();
 ?>
-<div class="pk-page">
-  <div class="pk-util">
-    <span><?= e(setting('tagline')) ?> &middot; <?= e(pp_date('l, F j, Y')) ?></span>
-    <span class="grp">
-      <a href="<?= e(url('newsletter/')) ?>">Newsletter</a>
-      <a href="<?= e(url('tips')) ?>">Contact</a>
-      <a href="/admin/">Sign in</a>
-    </span>
-  </div>
-  <header class="pk-mast">
-    <a class="pk-lock" href="/" aria-label="<?= e($siteTitle) ?> — front page">
-      <span class="pk-tile" aria-hidden="true"><?= e($pkInit) ?></span>
-      <span>
-        <?php if ($pkThe !== ''): ?><span class="sub" style="display:block"><?= e($pkThe) ?></span><?php endif; ?>
-        <span class="pk-name"><?= e($pkName !== '' ? $pkName : $siteTitle) ?></span>
-      </span>
-    </a>
-    <a class="pk-btn" href="<?= e(url('subscribe')) ?>">Subscribe</a>
-  </header>
-  <nav class="pk-nav" aria-label="Sections">
-    <a href="/"<?= ($GLOBALS['pp_front_page'] ?? false) ? ' aria-current="page"' : '' ?>>Home</a>
+<div class="pkp-util"><div class="in">
+  <div><span class="badge">PICKERING · DURHAM · ON</span><span class="sep">|</span><span><?= e(pp_date('l, F j, Y')) ?></span><?php if ($w !== ''): ?><span class="sep">|</span><span><?= pp_weather_link(e(str_replace('|', ' · ', $w)), 'pp-wx') ?></span><?php endif; ?></div>
+  <div><a href="<?= e(url('tips')) ?>">Send a tip</a><span class="sep">·</span><a href="<?= e(url('about')) ?>">About</a><span class="sep">·</span><a href="<?= e(url('search')) ?>">Search</a><span class="sep">·</span><a href="/admin/">Sign in</a></div>
+</div></div>
+<header class="pkp-head"><div class="in">
+  <a class="pkp-lock" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
+    <img src="<?= e(site_asset('mark.svg')) ?>" alt="" width="54" height="54">
+    <span class="pkp-name"><span class="top">The Pickering</span><span class="mid">Post</span><span class="sub"><?= e($tagline ?: "Durham Region's daily") ?></span></span>
+  </a>
+  <nav class="pkp-nav" aria-label="Sections">
     <?php foreach (pp_nav_categories() as $cat): ?>
     <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
     <?php endforeach; ?>
-    <a href="<?= e(url('contact')) ?>"<?= $activeDesk === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a>
+    <a class="pkp-sub-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a>
   </nav>
+</div></header>
+<main id="content">

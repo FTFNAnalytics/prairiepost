@@ -1,25 +1,23 @@
 {
   "zone": "America/Toronto",
   "palette": {
-    "ink":     "#004961",
-    "paper":   "#F3F2F2",
-    "board":   "#EAE9E9",
-    "sky":     "#0088B0",
-    "hill":    "#0A303E",
-    "field":   "#0088B0",
-    "stubble": "#605D5D",
-    "red":     "#D6006C",
-    "muted":   "#605D5D"
+    "ink": "#0F1C22",
+    "paper": "#FFFFFF",
+    "wash": "#F3F7F9",
+    "main": "#004961",
+    "accent": "#C83254",
+    "muted": "#4F6068",
+    "line": "#C9D6DC"
   },
   "desks": {
-    "local-news":  "#0088B0",
-    "community":   "#0088B0",
-    "events":      "#0088B0",
-    "sports":      "#0088B0",
-    "business":    "#0088B0",
-    "opinion":     "#0088B0",
-    "obituaries":  "#605D5D",
-    "breaking":    "#D6006C"
+    "local-news": "#0088B0",
+    "community": "#0088B0",
+    "events": "#0088B0",
+    "sports": "#0088B0",
+    "business": "#0088B0",
+    "opinion": "#0088B0",
+    "obituaries": "#605D5D",
+    "breaking": "#D6006C"
   },
   "desk_labels": {
     "local-news": "Local News"
@@ -27,15 +25,42 @@
   "chrome": {
     "template": "pickering",
     "trending": false,
-    "nav": ["local-news", "community", "events", "sports", "opinion"]
+    "nav": [
+      "local-news",
+      "community",
+      "events",
+      "sports",
+      "opinion"
+    ]
   },
   "admin": {
-    "accent": "#006786",
-    "spot": "#D6006C",
-    "band": ["#FFFFFF", "#004961"],
-    "nav": ["#004961", "#FFFFFF"],
-    "mark": "favicon.svg",
-    "wordmark": {"font": "'Source Serif 4', Georgia, serif", "weight": 600, "spacing": "-0.025em", "color": "#006786"},
-    "fonts": {"heading": "'Source Serif 4', Georgia, serif", "body": "'Source Serif 4', Georgia, serif"}
-  }
+    "accent": "#004961",
+    "spot": "#C83254",
+    "strip": [
+      "#062B3A",
+      "#F5A8BA"
+    ],
+    "band": [
+      "#004961",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#062B3A",
+      "#FFFFFF",
+      "#C83254",
+      "#FFFFFF"
+    ],
+    "mark": "mark-reversed.svg",
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.02em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
+  },
+  "theme": "#004961"
 }
