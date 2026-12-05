@@ -1,26 +1,24 @@
 {
   "zone": "America/Toronto",
   "palette": {
-    "ink":     "#1A1A1A",
-    "paper":   "#FFFFFF",
-    "board":   "#EEF1F5",
-    "sky":     "#5DC3E7",
-    "hill":    "#0B2D4F",
-    "field":   "#006BB6",
-    "stubble": "#5A6472",
-    "red":     "#F5821F",
-    "muted":   "#5A6472"
+    "ink": "#121A24",
+    "paper": "#FFFFFF",
+    "wash": "#F2F6FA",
+    "main": "#0B2D4F",
+    "accent": "#E06D1B",
+    "muted": "#4E5B6B",
+    "line": "#CBD4E0"
   },
   "desks": {
-    "city-hall":   "#006BB6",
-    "transit":     "#006BB6",
+    "city-hall": "#006BB6",
+    "transit": "#006BB6",
     "development": "#006BB6",
-    "courts":      "#006BB6",
-    "business":    "#006BB6",
+    "courts": "#006BB6",
+    "business": "#006BB6",
     "peel-region": "#006BB6",
     "communities": "#006BB6",
     "environment": "#00B862",
-    "live":        "#F5821F"
+    "live": "#F5821F"
   },
   "desk_labels": {
     "business": "Business",
@@ -29,15 +27,44 @@
   },
   "chrome": {
     "template": "monitor",
-    "nav": ["city-hall", "transit", "development", "courts", "business", "peel-region", "communities"]
+    "nav": [
+      "city-hall",
+      "transit",
+      "development",
+      "courts",
+      "business",
+      "peel-region",
+      "communities"
+    ]
   },
   "admin": {
-    "accent": "#006BB6",
-    "spot": "#F5821F",
-    "band": ["#FFFFFF", "#0B2D4F"],
-    "nav": ["#0B2D4F", "#FFFFFF", "#F5821F", "#0B2D4F"],
-    "mark": "mark.svg",
-    "wordmark": {"font": "'Playfair Display', Georgia, serif", "weight": 700, "spacing": "-0.01em"},
-    "fonts": {"heading": "'Playfair Display', Georgia, serif", "body": "'Inter', 'Helvetica Neue', Arial, sans-serif"}
-  }
+    "accent": "#0B2D4F",
+    "spot": "#E06D1B",
+    "strip": [
+      "#061B31",
+      "#F9B982"
+    ],
+    "band": [
+      "#0B2D4F",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#061B31",
+      "#FFFFFF",
+      "#F5821F",
+      "#061B31"
+    ],
+    "mark": "mark-reversed.svg",
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.02em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
+  },
+  "theme": "#0B2D4F"
 }

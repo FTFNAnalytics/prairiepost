@@ -1,42 +1,17 @@
-<?php
-$pkWords = preg_split('/\s+/', trim($siteTitle));
-if (strcasecmp($pkWords[0] ?? '', 'The') === 0) { array_shift($pkWords); }
-$pkName = implode(' ', $pkWords);
-$pkInit = mb_strtoupper(mb_substr($pkName !== '' ? $pkName : $siteTitle, 0, 1));
-?>
-  <footer class="pk-foot">
-    <div class="cols">
-      <div>
-        <span class="lock">
-          <span class="pk-tile" aria-hidden="true"><?= e($pkInit) ?></span>
-          <span class="nm"><?= e($pkName !== '' ? $pkName : $siteTitle) ?></span>
-        </span>
-        <p style="font-size:15px;margin:0;color:color-mix(in srgb,var(--paper) 82%,transparent)"><?= e(setting('footer_line')) ?></p>
-      </div>
-      <div>
-        <h4>Sections</h4>
-        <?php foreach (pp_nav_categories() as $cat): ?>
-        <a href="<?= e(url('desk/' . $cat['slug'])) ?>"><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
-        <?php endforeach; ?>
-      </div>
-      <div>
-        <h4>The paper</h4>
-        <a href="<?= e(url('contact')) ?>">Contact</a>
-        <a href="<?= e(url('corrections')) ?>">Corrections</a>
-        <a href="<?= e(url('search')) ?>">Search the archive</a>
-        <a href="/admin/">Newsroom sign-in</a>
-      </div>
-      <div>
-        <h4>Follow</h4>
-        <a href="<?= e(url('newsletter/')) ?>">The morning email</a>
-        <a href="<?= e(url('feed/')) ?>">RSS</a>
-        <a href="<?= e(url('tips')) ?>">Send a tip</a>
-      </div>
+</main>
+<footer class="pkp-foot">
+  <div class="cols">
+    <div>
+      <a class="pkp-lock" href="<?= e(url('')) ?>">
+        <img src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="" width="50" height="50">
+        <span class="pkp-name"><span class="top">The Pickering</span><span class="mid">Post</span><span class="sub"><?= e(setting('tagline', "Durham Region's daily")) ?></span></span>
+      </a>
+      <p style="margin:12px 0 0;font-size:14px;color:#B8C4D0"><?= e(setting('footer_line', "Pickering and Durham Region civic news, waterfront updates, community and sports.")) ?></p>
     </div>
-    <div class="base">
-      &copy; <?= e(date('Y')) ?> <?= e($siteTitle) ?> &middot; <?= e(setting('footer_line')) ?>
-    </div>
-  </footer>
-</div>
-</body>
-</html>
+    <div><h4>Desks</h4><?php foreach (pp_nav_categories() as $cat): ?><a href="<?= e(url('desk/' . $cat['slug'])) ?>"><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a><?php endforeach; ?></div>
+    <div><h4>Newsroom</h4><a href="<?= e(url('about')) ?>">About</a><a href="<?= e(url('standards')) ?>">Editorial standards</a><a href="<?= e(url('corrections')) ?>">Corrections</a><a href="<?= e(url('tips')) ?>">Send a tip</a><a href="<?= e(url('privacy')) ?>">Privacy</a></div>
+    <div><h4>Connect</h4><a href="<?= e(url('newsletter/')) ?>">Newsletter</a><a href="<?= e(url('feed/')) ?>">RSS Feed</a><a href="<?= e(url('search')) ?>">Search</a></div>
+  </div>
+  <div class="legal"><span>&copy; <?= date('Y') ?> <?= e(setting('site_title', "The Pickering Post")) ?></span><span class="strong">PICKERING · DURHAM · ON</span></div>
+</footer>
+</body></html>

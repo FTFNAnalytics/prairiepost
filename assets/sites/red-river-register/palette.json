@@ -1,23 +1,25 @@
 {
   "zone": "America/Winnipeg",
   "theme": "#7E3517",
-  "weather": {"city": "mb-38", "place": "Winnipeg"},
+  "weather": {
+    "city": "mb-38",
+    "place": "Winnipeg"
+  },
   "palette": {
-    "ink":     "#111111",
-    "text":    "#1A1A1A",
-    "paper":   "#FAF8F2",
-    "wash":    "#F0E9DC",
-    "clay":    "#7E3517",
-    "claydark": "#5C2610",
-    "muted":   "#5C5C5C",
-    "line":    "#D6D6D6"
+    "ink": "#181513",
+    "paper": "#FFFFFF",
+    "wash": "#FAF7F1",
+    "main": "#7E3517",
+    "accent": "#D99B2B",
+    "muted": "#5C5652",
+    "line": "#D8D0C5"
   },
   "desks": {
-    "local-news":  "#7E3517",
+    "local-news": "#7E3517",
     "communities": "#7E3517",
-    "business":    "#7E3517",
-    "sports":      "#7E3517",
-    "opinion":     "#7E3517"
+    "business": "#7E3517",
+    "sports": "#7E3517",
+    "opinion": "#7E3517"
   },
   "desk_labels": {
     "local-news": "The Valley",
@@ -25,15 +27,41 @@
   },
   "chrome": {
     "template": "redriver",
-    "nav": ["local-news", "communities", "business", "sports", "opinion"]
+    "nav": [
+      "local-news",
+      "communities",
+      "business",
+      "sports",
+      "opinion"
+    ]
   },
   "admin": {
     "accent": "#7E3517",
-    "spot": "#3F5A22",
-    "band": ["#FAF8F2", "#1A1A1A"],
-    "nav": ["#F0E9DC", "#1A1A1A", "#7E3517", "#FFFFFF"],
-    "mark": "mark.svg",
-    "wordmark": {"font": "'Playfair Display', Georgia, serif", "weight": 700, "case": "uppercase", "spacing": "0.02em"},
-    "fonts": {"heading": "'Libre Baskerville', Georgia, serif", "body": "'Source Sans 3', 'Helvetica Neue', Arial, sans-serif"}
+    "spot": "#D99B2B",
+    "strip": [
+      "#1B1614",
+      "#F2C76E"
+    ],
+    "band": [
+      "#7E3517",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#1B1614",
+      "#FFFFFF",
+      "#D99B2B",
+      "#1B1614"
+    ],
+    "mark": "mark-reversed.svg",
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.02em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
   }
 }

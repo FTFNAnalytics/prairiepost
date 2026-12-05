@@ -1,42 +1,21 @@
 <?php
-/* The Red River Register — masthead chrome (brand build, Sep 2026; the
-   Rideau chassis as the Register's own identity). In scope from
-   page_header(): $siteTitle, $tagline, $activeDesk. Warm paper ground;
-   the ledger-and-meander mark BEFORE the nameplate; outlined
-   newsletter button, never a solid brick; the active desk carries the
-   clay underline; ONE clay rule under the nav. */
-$rgWeather = pp_weather_line();
+/* The Red River Register — masthead chrome (Toronto Telegraph style, Dec 2026). */
+$w = pp_weather_line();
 ?>
-<div class="rg-util">
-  <div class="in">
-    <div>
-      <span><?= e(pp_date('l, F j, Y')) ?></span>
-      <?php if ($rgWeather !== ''): ?><span class="sep">|</span><span><?= pp_weather_link(e(str_replace('|', ' · ', $rgWeather)), 'pp-wx') ?></span><?php endif; ?>
-    </div>
-    <div>
-      <a href="<?= e(url('tips')) ?>">News tips</a><span class="sep">|</span>
-      <a href="/admin/">Sign in</a>
-    </div>
-  </div>
-</div>
-<header class="rg-header">
-  <div class="rg-wrap rg-top">
-    <div class="rg-tools"><span>Selkirk&nbsp;&middot;&nbsp;Steinbach&nbsp;&middot;&nbsp;The&nbsp;Valley</span></div>
-    <div>
-      <a class="rg-nameplate" href="/" aria-label="<?= e($siteTitle) ?> — front page"><img class="lock-mark" src="<?= e(site_asset('mark.svg')) ?>" alt=""> <?= e($siteTitle) ?></a>
-      <span class="rg-tag"><?= e($tagline) ?></span>
-    </div>
-    <div class="rg-tools right">
-      <a class="rg-btn-sub" href="<?= e(url('newsletter/')) ?>"><?= e(setting('newsletter_heading', 'The Morning Record')) ?></a>
-    </div>
-  </div>
-  <nav class="rg-wrap rg-nav" aria-label="Sections">
-    <a href="/"<?= ($GLOBALS['pp_front_page'] ?? false) ? ' aria-current="page"' : '' ?>>Home</a>
+<div class="rrr-util"><div class="in">
+  <div><span class="badge">RED RIVER VALLEY · MB</span><span class="sep">|</span><span><?= e(pp_date('l, F j, Y')) ?></span><?php if ($w !== ''): ?><span class="sep">|</span><span><?= pp_weather_link(e(str_replace('|', ' · ', $w)), 'pp-wx') ?></span><?php endif; ?></div>
+  <div><a href="<?= e(url('tips')) ?>">Send a tip</a><span class="sep">·</span><a href="<?= e(url('about')) ?>">About</a><span class="sep">·</span><a href="<?= e(url('search')) ?>">Search</a><span class="sep">·</span><a href="/admin/">Sign in</a></div>
+</div></div>
+<header class="rrr-head"><div class="in">
+  <a class="rrr-lock" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
+    <img src="<?= e(site_asset('mark.svg')) ?>" alt="" width="54" height="54">
+    <span class="rrr-name"><span class="top">The Red River</span><span class="mid">Register</span><span class="sub"><?= e($tagline ?: "The valley, on the record") ?></span></span>
+  </a>
+  <nav class="rrr-nav" aria-label="Sections">
     <?php foreach (pp_nav_categories() as $cat): ?>
     <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
     <?php endforeach; ?>
-    <a href="<?= e(url('search')) ?>">Search</a>
+    <a class="rrr-sub-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a>
   </nav>
-  <hr class="rg-rule">
-</header>
+</div></header>
 <main id="content">

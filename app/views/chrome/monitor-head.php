@@ -1,43 +1,24 @@
 <?php
-/* The Mississauga Monitor — masthead chrome (design pkg §2, §4).
-   In scope from page_header(): $siteTitle, $tagline, $activeDesk.
-   The breaking bar is settings-driven: it renders only while the
-   newsroom's banner is live (pp_breaking_live(): a label, a link and an
-   expiry still ahead), and links to breaking_url. */
-$mmWords = preg_split('/\s+/', trim($siteTitle)) ?: [];
-$mmThe   = (strcasecmp($mmWords[0] ?? '', 'The') === 0) ? array_shift($mmWords) : '';
-$mmName  = implode(' ', $mmWords) ?: $siteTitle;
-$mmBreaking = pp_breaking_live() ? trim(setting('breaking_label')) : '';
+/* The Mississauga Monitor — masthead chrome (Toronto Telegraph style, Dec 2026). */
+$w = pp_weather_line();
 ?>
-<div class="mm-mast">
-  <div class="in">
-    <a class="mm-lock" href="/" aria-label="<?= e($siteTitle) ?> — front page">
-      <span class="m"><img src="<?= e(site_asset('mark.svg')) ?>" alt="" width="44" height="38"></span>
-      <span>
-        <?php if ($mmThe !== ''): ?><span class="the"><?= e($mmThe) ?></span><?php endif; ?>
-        <span class="name"><?= e($mmName) ?></span>
-        <span class="tag"><?= e($tagline) ?></span>
-      </span>
-    </a>
-    <nav class="mm-nav" aria-label="Sections">
-      <a href="/"<?= ($GLOBALS['pp_front_page'] ?? false) ? ' aria-current="page"' : '' ?>>Home</a>
-      <?php foreach (pp_nav_categories() as $cat): ?>
-      <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
-      <?php endforeach; ?>
-      <a href="<?= e(url('search')) ?>">Search</a>
-      <a class="mm-subscribe" href="<?= e(url('newsletter/')) ?>">Subscribe</a>
-    </nav>
-  </div>
-</div>
-<?php if ($mmBreaking !== ''): ?>
-<div class="mm-breaking">
-  <div class="in">
-    <span class="bang" aria-hidden="true">!</span>
-    <span class="lbl">Breaking news</span>
-    <?php $mmBUrl = trim(setting('breaking_url')); ?>
-    <?php if ($mmBUrl !== ''): ?><a href="<?= e($mmBUrl) ?>"><?= e($mmBreaking) ?></a>
-    <?php else: ?><span><?= e($mmBreaking) ?></span><?php endif; ?>
-  </div>
-</div>
+<div class="mm-util"><div class="in">
+  <div><span class="badge">MISSISSAUGA · PEEL · ON</span><span class="sep">|</span><span><?= e(pp_date('l, F j, Y')) ?></span><?php if ($w !== ''): ?><span class="sep">|</span><span><?= pp_weather_link(e(str_replace('|', ' · ', $w)), 'pp-wx') ?></span><?php endif; ?></div>
+  <div><a href="<?= e(url('tips')) ?>">Send a tip</a><span class="sep">·</span><a href="<?= e(url('about')) ?>">About</a><span class="sep">·</span><a href="<?= e(url('search')) ?>">Search</a><span class="sep">·</span><a href="/admin/">Sign in</a></div>
+</div></div>
+<header class="mm-head"><div class="in">
+  <a class="mm-lock" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
+    <img src="<?= e(site_asset('mark.svg')) ?>" alt="" width="54" height="54">
+    <span class="mm-name"><span class="top">The Mississauga</span><span class="mid">Monitor</span><span class="sub"><?= e($tagline ?: "Local news. Trusted source.") ?></span></span>
+  </a>
+  <nav class="mm-nav" aria-label="Sections">
+    <?php foreach (pp_nav_categories() as $cat): ?>
+    <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
+    <?php endforeach; ?>
+    <a class="mm-sub-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a>
+  </nav>
+</div></header>
+<?php if (pp_breaking_live()): ?>
+<div class="mm-breaking"><div class="in"><span class="tag">Breaking news</span><a href="<?= e(setting('breaking_url')) ?>"><?= e(setting('breaking_label')) ?></a></div></div>
 <?php endif; ?>
 <main id="content">
