@@ -1,24 +1,21 @@
-<?php /* The Burrard Brief — section front (brand build; $cat, $posts,
-         $page, $pages resolved by section.php). */ ?>
-<div class="bb-wrap bb-section">
-  <header class="bb-sechead">
-    <h1><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></h1>
-    <?php if (!empty($cat['description'])): ?><p><?= e($cat['description']) ?></p><?php endif; ?>
-  </header>
-  <?php foreach ($posts as $p): ?>
-  <div class="bb-row">
-    <img src="<?= e(bb_art($p)) ?>" alt="">
-    <div>
-      <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-      <?php if ($p['lede']): ?><p><?= e($p['lede']) ?></p><?php endif; ?>
-      <p class="bb-byline"><?= dateline($p) ?></p>
-    </div>
-  </div>
-  <?php endforeach; ?>
+<?php
+/* The Burrard Brief — section page (Toronto Telegraph style, Dec 2026). */
+?>
+<div class="bur-wrap">
+  <div class="bur-ttl"><h2><?= e(pp_t(pp_desk_label((string) $category['slug'], (string) $category['name']))) ?></h2></div>
+  <?php if (!empty($category['description'])): ?><p style="color:var(--bur-muted);margin:-8px 0 20px"><?= e($category['description']) ?></p><?php endif; ?>
   <?php if (!$posts): ?>
-  <div class="bb-empty" style="margin-top:16px">Nothing on this desk yet — the newsroom is on it, briefly.</div>
-  <?php endif; ?>
-  <?php if (($pages ?? 1) > 1 && ($page ?? 1) < $pages): ?>
-  <div class="bb-more"><a class="bb-btn" href="<?= e(url('desk/' . $cat['slug'])) ?>?page=<?= (int) $page + 1 ?>">More <?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a></div>
+    <div class="bur-empty"><?= e(pp_t('Nothing filed yet.')) ?></div>
+  <?php else: ?>
+    <?php foreach ($posts as $pItem): ?>
+      <article class="bur-row<?= $pItem['image'] ? '' : ' noart' ?>">
+        <div>
+          <h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3>
+          <?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 145)) ?></p><?php endif; ?>
+          <span class="meta"><?= dateline($pItem) ?></span>
+        </div>
+        <?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?>
+      </article>
+    <?php endforeach; ?>
   <?php endif; ?>
 </div>

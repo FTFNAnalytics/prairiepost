@@ -1,27 +1,21 @@
 <?php
-/* The Rideau Review — section front (brand build; $cat, $posts, $page,
-   $pages resolved by section.php). The prototype's shape: a light
-   48px Baskerville title over a hairline, then rows. Desk
-   descriptions are shared network-wide, so this template does not
-   print them — the desk name is the page. */ ?>
-<div class="rr-wrap rr-section">
-  <h1><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></h1>
-  <hr class="rr-sectionrule">
-  <?php foreach ($posts as $p): ?>
-  <article class="rr-row<?= $p['image'] ? '' : ' noart' ?>">
-    <div>
-      <span class="rr-kicker"><?= e(pp_desk_label((string) $p['category_slug'], (string) $p['category_name'])) ?></span>
-      <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-      <?php if ($p['lede']): ?><p><?= e($p['lede']) ?></p><?php endif; ?>
-      <div class="rr-meta"><span><?= dateline($p) ?></span></div>
-    </div>
-    <?php if ($p['image']): ?><a href="<?= e(url('story/' . $p['slug'])) ?>"><img src="<?= e($p['image']) ?>" alt=""></a><?php endif; ?>
-  </article>
-  <?php endforeach; ?>
+/* The Rideau Review — section page (Toronto Telegraph style, Dec 2026). */
+?>
+<div class="rid-wrap">
+  <div class="rid-ttl"><h2><?= e(pp_t(pp_desk_label((string) $category['slug'], (string) $category['name']))) ?></h2></div>
+  <?php if (!empty($category['description'])): ?><p style="color:var(--rid-muted);margin:-8px 0 20px"><?= e($category['description']) ?></p><?php endif; ?>
   <?php if (!$posts): ?>
-  <div class="rr-empty" style="margin-top:16px">Nothing on this desk yet — the newsroom is on it.</div>
-  <?php endif; ?>
-  <?php if (($pages ?? 1) > 1 && ($page ?? 1) < $pages): ?>
-  <div class="rr-more"><a class="rr-btn-sub" href="<?= e(url('desk/' . $cat['slug'])) ?>?page=<?= (int) $page + 1 ?>">More <?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a></div>
+    <div class="rid-empty"><?= e(pp_t('Nothing filed yet.')) ?></div>
+  <?php else: ?>
+    <?php foreach ($posts as $pItem): ?>
+      <article class="rid-row<?= $pItem['image'] ? '' : ' noart' ?>">
+        <div>
+          <h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3>
+          <?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 145)) ?></p><?php endif; ?>
+          <span class="meta"><?= dateline($pItem) ?></span>
+        </div>
+        <?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?>
+      </article>
+    <?php endforeach; ?>
   <?php endif; ?>
 </div>

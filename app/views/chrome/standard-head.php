@@ -1,36 +1,21 @@
 <?php
-// The wordmark stacks: "The Sudbury" over "STANDARD". The blackletter S is
-// the monogram only — never a word — and it carries its own font.
-$sdWords = preg_split('/\s+/', trim($siteTitle));
-$sdLast  = count($sdWords) > 1 ? array_pop($sdWords) : '';
-$sdFirst = $sdLast !== '' ? implode(' ', $sdWords) : $siteTitle;
-$sdMono  = mb_substr(preg_replace('/^The\s+/i', '', $siteTitle), 0, 1);
+/* The Sudbury Standard — masthead chrome (Toronto Telegraph style, Dec 2026). */
+$w = pp_weather_line();
 ?>
-<div class="sd-util">
-  <div class="in">
-    <span><?= e(pp_chrome('place') ?: setting('tagline')) ?> &middot; <?= e(pp_date('j F Y')) ?></span>
-    <span class="grp">
-      <a href="<?= e(url('newsletter/')) ?>">Newsletter</a>
-      <a href="<?= e(url('tips')) ?>">Tips</a>
-      <a href="/admin/">Sign in</a>
-    </span>
-  </div>
-</div>
-<header class="sd-mast">
-  <div class="in">
-    <a class="lock" href="/" aria-label="<?= e($siteTitle) ?> — front page">
-      <span class="sx" aria-hidden="true"><?= e($sdMono) ?></span>
-      <span>
-        <span class="l1"><?= e($sdFirst) ?></span>
-        <span class="l2"><?= e(mb_strtoupper($sdLast)) ?></span>
-      </span>
-    </a>
-    <nav class="sd-nav" aria-label="Sections">
-      <a href="/"<?= ($GLOBALS['pp_front_page'] ?? false) ? ' aria-current="page"' : '' ?>>Home</a>
-      <?php foreach (pp_nav_categories() as $cat): ?>
-      <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e($cat['name']) ?></a>
-      <?php endforeach; ?>
-      <a href="<?= e(url('about')) ?>"<?= $activeDesk === 'about' ? ' aria-current="page"' : '' ?>>About</a>
-    </nav>
-  </div>
-</header>
+<div class="std-util"><div class="in">
+  <div><span class="badge">SUDBURY · ONTARIO</span><span class="sep">|</span><span><?= e(pp_date('l, F j, Y')) ?></span><?php if ($w !== ''): ?><span class="sep">|</span><span><?= pp_weather_link(e(str_replace('|', ' · ', $w)), 'pp-wx') ?></span><?php endif; ?></div>
+  <div><a href="<?= e(url('tips')) ?>">Send a tip</a><span class="sep">·</span><a href="<?= e(url('about')) ?>">About</a><span class="sep">·</span><a href="<?= e(url('search')) ?>">Search</a><span class="sep">·</span><a href="/admin/">Sign in</a></div>
+</div></div>
+<header class="std-head"><div class="in">
+  <a class="std-lock" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
+    <img src="<?= e(site_asset('mark.svg')) ?>" alt="" width="54" height="54">
+    <span class="std-name"><span class="top">The Sudbury</span><span class="mid">Standard</span><span class="sub"><?= e($tagline ?: "Opinion and argument from the Nickel City") ?></span></span>
+  </a>
+  <nav class="std-nav" aria-label="Sections">
+    <?php foreach (pp_nav_categories() as $cat): ?>
+    <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
+    <?php endforeach; ?>
+    <a class="std-sub-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a>
+  </nav>
+</div></header>
+<main id="content">

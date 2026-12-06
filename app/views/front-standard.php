@@ -1,113 +1,38 @@
 <?php
-/**
- * The standard front page (chrome.template = "standard").
- * Included by index.php after page_header(); $hero is already resolved.
- *
- * Section 06 of the brand package, in order: a photograph under a navy 55%
- * overlay carrying the desk's standing title, then a 1.55fr / 1fr grid —
- * the lead card beside Latest and The Weekly Standard — and a river of the
- * rest below. Content sits on white, the page sits on paper grey, the
- * chrome is navy.
- *
- * Press Red is rationed: the lead's kicker carries it, and nothing else on
- * the page does.
- */
-
-/** "Opinion · Council" — the piece's nature, then its desk. */
-$kicker = function (array $p): string {
-    $desk = $p['category_name'] ?? '';
-    return $desk !== '' ? 'Opinion · ' . $desk : 'Opinion';
-};
-
-/** "By the Editorial Board · 12 min read" */
-$byline = function (array $p): string {
-    $bits = [];
-    if (!empty($p['byline'])) {
-        $bits[] = 'By ' . $p['byline'];
-    }
-    if (!empty($p['published_at'])) {
-        $bits[] = fmt_date($p['published_at'], 'j F Y');
-    }
-    $bits[] = read_minutes($p) . ' min read';
-    return e(implode(' · ', $bits));
-};
-
-$shown = $hero ? [(int) $hero['id']] : [];
-$latest = latest_posts(3, $shown);
-$shown = array_merge($shown, array_map('intval', array_column($latest, 'id')));
-$river = latest_posts(6, $shown);
+/* The Sudbury Standard — front page (Toronto Telegraph style, Dec 2026). */
+$seen = $hero ? [(int) $hero['id']] : [];
+$grid = latest_posts(3, $seen);
+$seen = array_merge($seen, array_column($grid, 'id'));
+$more = latest_posts(6, $seen);
+$trend = latest_posts(5, []);
+$wLine = array_pad(explode('|', pp_weather_line()), 2, '');
+$chip = static function (array $pItem): string { $sl = (string) ($pItem['category_slug'] ?? ''); if ($sl === 'opinion' || $sl === 'business' || $sl === 'politics') return 'std-chip std-chip--acc'; if ($sl === 'sports' || $sl === 'communities' || $sl === 'culture' || $sl === 'environment') return 'std-chip std-chip--sec'; return 'std-chip'; };
 ?>
-
-<div class="sd-hero">
-  <?php $hp = pp_chrome('hero_photo'); if ($hp): ?><img src="<?= e($hp) ?>" alt="" loading="eager"><?php endif; ?>
-  <span class="ov" aria-hidden="true"></span>
-  <div class="in">
-    <p class="eyebrow"><?= e(pp_chrome('hero_eyebrow') ?: 'From the desk') ?></p>
-    <h1><?= e(pp_chrome('hero_title') ?: 'Latest from ' . setting('site_title')) ?></h1>
-  </div>
-</div>
-
-<div class="sd-main">
-  <div class="sd-wrap">
-    <?= ad_slot('top') ?>
-
-    <div class="sd-grid">
-      <div>
-        <?php if ($hero): ?>
-        <?= standard_card($hero, [
-            'kicker' => pp_chrome('lead_kicker') ?: 'The Argument',
-            'red' => true, 'deck' => 200, 'meta' => $byline($hero), 'eager' => true,
-        ]) ?>
-        <?php else: ?>
-        <div class="sd-empty">Nothing filed yet. The desk signs in at <a href="/admin/">/admin/</a> and files the first argument.</div>
-        <?php endif; ?>
-      </div>
-
-      <aside class="sd-rail">
-        <?php if ($latest): ?>
-        <div class="sd-panel">
-          <p class="hd">Latest</p>
-          <div class="items">
-            <?php foreach ($latest as $p): ?>
-            <a class="it" href="<?= e(url('story/' . $p['slug'])) ?>">
-              <h3><?= e($p['title']) ?></h3>
-              <span class="when"><?= e(time_label($p['published_at'])) ?></span>
-            </a>
-            <?php endforeach; ?>
-          </div>
-        </div>
-        <?php endif; ?>
-
-        <div class="sd-news">
-          <h2><?= e(setting('newsletter_heading', 'The Weekly Standard')) ?></h2>
-          <?php if (isset($_GET['subscribed'])): ?>
-          <p class="done"><?= isset($_GET['confirm']) ? 'Nearly there — check your inbox for the confirmation link.' : 'You\'re on the list.' ?></p>
-          <?php else: ?>
-          <p><?= e(setting('newsletter_copy', 'One argument, every Thursday morning.')) ?></p>
-          <form method="post" action="<?= e(url('subscribe')) ?>">
-            <input type="email" name="email" required placeholder="you@example.ca" aria-label="Email address">
-            <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit">Join</button>
-          </form>
-          <?php endif; ?>
-        </div>
-
-        <?= ad_slot('rail') ?>
-      </aside>
-    </div>
-
-    <?php if ($river): ?>
-    <section class="sd-sec" aria-label="More from the desk">
-      <div class="sd-sechead">
-        <h2>More from the desk</h2>
-        <a href="<?= e(url('search')) ?>">The archive</a>
-      </div>
-      <div class="sd-river">
-        <?php foreach ($river as $p): ?>
-        <?= standard_card($p, ['kicker' => $kicker($p), 'deck' => 120, 'meta' => $byline($p)]) ?>
-        <?php endforeach; ?>
-      </div>
-    </section>
+<?php if (!$hero): ?>
+<div class="std-wrap" style="padding-top:24px"><div class="std-empty"><?= e(pp_t('Nothing filed yet.')) ?></div></div>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
+<div class="std-hero"><img class="bg" src="<?= e($heroImg) ?>" alt=""><div class="scrim"></div><div class="pad">
+  <span class="kick"><?= e(pp_t(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Council')))) ?></span>
+  <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
+  <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
+  <a class="std-btn" href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e(pp_t('Read the Story')) ?> &rarr;</a>
+</div></div>
+<?php endif; ?>
+<?php if ($hero): ?>
+<div class="std-wrap"><div class="std-home">
+  <div>
+    <div class="std-ttl"><h2><?= e(pp_t('Featured')) ?></h2></div>
+    <?php if ($grid): ?><div class="std-grid">
+      <?php foreach ($grid as $pItem): ?><article class="std-card<?= $pItem['image'] ? '' : ' noart' ?>"><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?><div class="txt"><span class="<?= $chip($pItem) ?>"><?= e(pp_t(pp_desk_label((string) $pItem['category_slug'], (string) ($pItem['category_name'] ?: 'Council')))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 95)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div></article><?php endforeach; ?>
+    </div><?php endif; ?>
+    <?php if ($more): ?><div class="std-ttl"><h2><?= e(pp_t('More top stories')) ?></h2></div>
+      <?php foreach ($more as $pItem): ?><article class="std-row<?= $pItem['image'] ? '' : ' noart' ?>"><div><span class="<?= $chip($pItem) ?>"><?= e(pp_t(pp_desk_label((string) $pItem['category_slug'], (string) $pItem['category_name']))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 135)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?></article><?php endforeach; ?>
     <?php endif; ?>
   </div>
-</div>
+  <aside class="std-rail">
+    <?php if (pp_weather_line() !== ''): ?><div class="std-box std-weather"><div class="hd"><h3>Sudbury Weather</h3><span>ECCC</span></div><div class="now"><span class="temp"><?= e(trim($wLine[0])) ?></span><span class="cond"><?= e(trim($wLine[1])) ?></span></div><div class="src"><?= pp_weather_source_html() ?></div></div><?php endif; ?>
+    <?php if ($trend): ?><div class="std-box std-trend"><div class="hd"><h3><?= e(pp_t('Trending now')) ?></h3><span>Sudbury</span></div><ol><?php $n=0; foreach ($trend as $pItem): $n++; ?><li><span class="n"><?= $n ?></span><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></li><?php endforeach; ?></ol></div><?php endif; ?>
+    <div class="std-subbox"><div class="kick">Weekday Morning Edition</div><h3><?= e(setting('newsletter_heading', "The Nickel City Brief")) ?></h3><p><?= e(setting('newsletter_copy', "Sudbury council, mining, housing and civic debate every weekday morning.")) ?></p><a class="std-btn" href="<?= e(url('newsletter/')) ?>"><?= e(pp_t('Subscribe')) ?></a></div>
+  </aside>
+</div></div>
+<?php endif; ?>
