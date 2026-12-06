@@ -8,7 +8,7 @@ $w = pp_weather_line();
 </div></div>
 <header class="std-head"><div class="in">
   <a class="std-lock" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
-    <img src="<?= e(site_asset('mark.svg')) ?>" alt="" width="54" height="54">
+    <span class="std-sx" aria-hidden="true">S</span>
     <span class="std-name"><span class="top">The Sudbury</span><span class="mid">Standard</span><span class="sub"><?= e($tagline ?: "Opinion and argument from the Nickel City") ?></span></span>
   </a>
   <nav class="std-nav" aria-label="Sections">

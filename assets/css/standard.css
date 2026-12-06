@@ -1,5 +1,7 @@
 /* The Sudbury Standard — Toronto Telegraph style overhaul (standard, Dec 2026; existing colours & logo preserved). */
 @import url('/assets/css/fonts.css');
+@font-face { font-family:'UnifrakturCook'; font-style:normal; font-weight:700; font-display:swap; src:url('/assets/fonts/unifraktur-cook-700-latin.woff2') format('woff2'); }
+@font-face { font-family:'Playfair Display'; font-style:normal; font-weight:400 800; font-display:swap; src:url('/assets/fonts/playfair-display-latin.woff2') format('woff2'); }
 @font-face { font-family:'Archivo'; font-style:normal; font-weight:100 900; font-stretch:62.5% 125%; font-display:swap; src:url('/assets/fonts/archivo-latin.woff2') format('woff2'); }
 @font-face { font-family:'Archivo Narrow'; font-style:normal; font-weight:700; font-display:swap; src:url('/assets/fonts/archivo-narrow-700-latin.woff2') format('woff2'); }
 @font-face { font-family:'Source Serif 4'; font-style:normal; font-weight:200 900; font-display:swap; src:url('/assets/fonts/source-serif-4-latin.woff2') format('woff2'); }
@@ -35,7 +37,7 @@ body.t-standard { margin:0; background:#FFFFFF; color:var(--std-ink); font-famil
 .std-hero .pad { position:relative; max-width:1140px; margin:0 auto; padding:58px 20px 62px; display:flex; flex-direction:column; gap:14px; } .std-hero .pad > * { max-width:650px; }
 .std-hero .kick { display:inline-flex; align-items:center; gap:8px; font-family:var(--std-mono); font-weight:600; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--std-glow); }
 .std-hero .kick::before { content:""; width:18px; height:3px; background:var(--std-acc); display:inline-block; }
-.std-hero h1 { margin:0; font-family:var(--std-sans); font-weight:800; font-size:43px; line-height:1.05; text-transform:uppercase; } .std-hero h1 a { color:#FFFFFF; }
+.std-hero h1 { margin:0; font-family:var(--std-sans); font-weight:800; font-size:clamp(26px,3.1vw,36px); line-height:1.08; text-transform:uppercase; } .std-hero h1 a { color:#FFFFFF; }
 .std-hero .meta { font-family:var(--std-serif); font-size:17.5px; line-height:1.55; color:#E8ECF2; } .std-hero .std-btn { align-self:flex-start; }
 .std-ttl { display:flex; align-items:center; gap:14px; margin:32px 0 18px; } .std-ttl h2 { margin:0; font-family:var(--std-sans); font-weight:800; font-size:21px; color:var(--std-main); text-transform:uppercase; letter-spacing:.02em; } .std-ttl::after { content:""; flex:1; height:2px; background:linear-gradient(90deg,var(--std-acc) 0 72px,var(--std-line) 72px 100%); }
 .std-home { display:grid; grid-template-columns:1fr 320px; gap:34px; align-items:start; } .std-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -73,3 +75,11 @@ body.t-standard { margin:0; background:#FFFFFF; color:var(--std-ink); font-famil
 .std-foot .legal .strong { font-family:var(--std-mono); font-size:11.5px; letter-spacing:.08em; color:var(--std-glow); text-transform:uppercase; }
 @media (max-width:980px) { .std-home { grid-template-columns:1fr; } .std-grid { grid-template-columns:repeat(2,1fr); } .std-foot .cols { grid-template-columns:1fr 1fr; } .std-hero h1 { font-size:34px; } }
 @media (max-width:620px) { .std-grid,.std-row,.std-foot .cols { grid-template-columns:1fr; } .std-hero h1,.std-article h1 { font-size:28px; } .std-name .top,.std-name .mid { font-size:24px; } }
+
+.std-sx { font-family:'UnifrakturCook','Playfair Display',Georgia,serif; font-weight:700; font-size:48px; line-height:.9; color:var(--std-main); display:inline-block; padding-right:2px; }
+.std-foot .std-sx { color:#FFFFFF; font-size:44px; }
+.std-name .top { font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:18px; letter-spacing:.01em; text-transform:none; color:var(--std-main); line-height:1.05; }
+.std-name .mid { font-family:'Playfair Display',Georgia,serif; font-weight:800; font-size:24px; letter-spacing:.06em; text-transform:uppercase; color:var(--std-main); line-height:1.02; }
+.std-foot .std-name .top { color:#FFFFFF; } .std-foot .std-name .mid { color:#FFFFFF; }
+
+.t-standard a.std-chip,.t-standard a.std-chip:hover { color:#FFFFFF; }

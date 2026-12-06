@@ -35,7 +35,7 @@ body.t-steeltown { margin:0; background:#FFFFFF; color:var(--sts-ink); font-fami
 .sts-hero .pad { position:relative; max-width:1140px; margin:0 auto; padding:58px 20px 62px; display:flex; flex-direction:column; gap:14px; } .sts-hero .pad > * { max-width:650px; }
 .sts-hero .kick { display:inline-flex; align-items:center; gap:8px; font-family:var(--sts-mono); font-weight:600; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--sts-glow); }
 .sts-hero .kick::before { content:""; width:18px; height:3px; background:var(--sts-acc); display:inline-block; }
-.sts-hero h1 { margin:0; font-family:var(--sts-sans); font-weight:800; font-size:43px; line-height:1.05; text-transform:uppercase; } .sts-hero h1 a { color:#FFFFFF; }
+.sts-hero h1 { margin:0; font-family:var(--sts-sans); font-weight:800; font-size:clamp(26px,3.1vw,36px); line-height:1.08; text-transform:uppercase; } .sts-hero h1 a { color:#FFFFFF; }
 .sts-hero .meta { font-family:var(--sts-serif); font-size:17.5px; line-height:1.55; color:#E8ECF2; } .sts-hero .sts-btn { align-self:flex-start; }
 .sts-ttl { display:flex; align-items:center; gap:14px; margin:32px 0 18px; } .sts-ttl h2 { margin:0; font-family:var(--sts-sans); font-weight:800; font-size:21px; color:var(--sts-main); text-transform:uppercase; letter-spacing:.02em; } .sts-ttl::after { content:""; flex:1; height:2px; background:linear-gradient(90deg,var(--sts-acc) 0 72px,var(--sts-line) 72px 100%); }
 .sts-home { display:grid; grid-template-columns:1fr 320px; gap:34px; align-items:start; } .sts-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -73,3 +73,5 @@ body.t-steeltown { margin:0; background:#FFFFFF; color:var(--sts-ink); font-fami
 .sts-foot .legal .strong { font-family:var(--sts-mono); font-size:11.5px; letter-spacing:.08em; color:var(--sts-glow); text-transform:uppercase; }
 @media (max-width:980px) { .sts-home { grid-template-columns:1fr; } .sts-grid { grid-template-columns:repeat(2,1fr); } .sts-foot .cols { grid-template-columns:1fr 1fr; } .sts-hero h1 { font-size:34px; } }
 @media (max-width:620px) { .sts-grid,.sts-row,.sts-foot .cols { grid-template-columns:1fr; } .sts-hero h1,.sts-article h1 { font-size:28px; } .sts-name .top,.sts-name .mid { font-size:24px; } }
+
+.t-steeltown a.sts-chip,.t-steeltown a.sts-chip:hover { color:#FFFFFF; }

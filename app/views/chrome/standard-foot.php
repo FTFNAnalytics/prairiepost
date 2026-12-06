@@ -3,7 +3,7 @@
   <div class="cols">
     <div>
       <a class="std-lock" href="<?= e(url('')) ?>">
-        <img src="<?= e(site_asset('mark-reversed.svg')) ?>" alt="" width="50" height="50">
+        <span class="std-sx" aria-hidden="true">S</span>
         <span class="std-name"><span class="top">The Sudbury</span><span class="mid">Standard</span><span class="sub"><?= e(setting('tagline', "Opinion and argument from the Nickel City")) ?></span></span>
       </a>
       <p style="margin:12px 0 0;font-size:14px;color:#B8C4D0"><?= e(setting('footer_line', "Sudbury council, mining, housing and civic debate every weekday morning.")) ?></p>
