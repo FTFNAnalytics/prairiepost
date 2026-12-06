@@ -1,165 +1,38 @@
 <?php
-/**
- * The bulletin front page (chrome.template = "bulletin").
- * Included by index.php after page_header(); $hero is already resolved.
- *
- * Lead package + The Brief numbered rail → three-up story row (the
- * third cell alternates to Sports/Opinion) → Around the GTA (stories
- * from the chrome-named band desk, kickered by dateline) → the
- * newsletter close. Newsprint structure: rules, never boxes.
- */
-
-$shown = $hero ? [(int) $hero['id']] : [];
-$brief = latest_posts(5, $shown);
-$shown = array_merge($shown, array_map('intval', array_column($brief, 'id')));
-
-$catBySlug = [];
-foreach (categories_all() as $c) {
-    $catBySlug[$c['slug']] = $c;
-}
-$inCat = function (string $slug, int $n, array $skip) use ($catBySlug): array {
-    return isset($catBySlug[$slug]) ? posts_in_category((int) $catBySlug[$slug]['id'], $n, $skip) : [];
-};
-
-$chrome = pp_brand_file()['chrome'] ?? [];
-$bandDesk = is_string($chrome['gta_desk'] ?? null) && $chrome['gta_desk'] !== '' ? $chrome['gta_desk'] : '';
-$bandHead = is_string($chrome['gta_head'] ?? null) && $chrome['gta_head'] !== '' ? $chrome['gta_head'] : 'Around the region';
-
-// Three-up: the next illustrated stories, skipping the band desk.
-$row3 = [];
-foreach (latest_posts(12, $shown) as $p) {
-    if (count($row3) >= 3) {
-        break;
-    }
-    if ($p['category_slug'] === $bandDesk || $p['image'] === '') {
-        continue;
-    }
-    $row3[] = $p;
-    $shown[] = (int) $p['id'];
-}
-
-// Second row: sports, opinion, and the labelled ad slot.
-$sports = $inCat('sports', 1, $shown);
-$shown = array_merge($shown, array_map('intval', array_column($sports, 'id')));
-$opinion = $inCat('opinion', 1, $shown);
-$shown = array_merge($shown, array_map('intval', array_column($opinion, 'id')));
-
-$gta = $bandDesk !== '' ? $inCat($bandDesk, 4, $shown) : [];
-
-$kick = function (array $p): string {
-    if (empty($p['category_name'])) {
-        return '';
-    }
-    return '<span class="bb-kicker">' . e($p['category_name']) . '</span>';
-};
+/* The Brampton Bulletin — front page (Toronto Telegraph style, Dec 2026). */
+$seen = $hero ? [(int) $hero['id']] : [];
+$grid = latest_posts(3, $seen);
+$seen = array_merge($seen, array_column($grid, 'id'));
+$more = latest_posts(6, $seen);
+$trend = latest_posts(5, []);
+$wLine = array_pad(explode('|', pp_weather_line()), 2, '');
+$chip = static function (array $pItem): string { $sl = (string) ($pItem['category_slug'] ?? ''); if ($sl === 'opinion' || $sl === 'business' || $sl === 'politics') return 'bb-chip bb-chip--acc'; if ($sl === 'sports' || $sl === 'communities' || $sl === 'culture' || $sl === 'environment') return 'bb-chip bb-chip--sec'; return 'bb-chip'; };
 ?>
-
-<div class="bb-main">
-  <?= ad_slot('top') ?>
-
-  <section class="bb-lead" aria-label="Lead stories">
-    <?php if ($hero): ?>
-    <article class="bb-hero">
-      <a href="<?= e(url('story/' . $hero['slug'])) ?>">
-        <?php if ($hero['image']): ?>
-        <div class="ph"><img src="<?= e($hero['image']) ?>" alt="" loading="eager"></div>
-        <?php if ($hero['image_caption'] !== ''): ?><p class="cap"><?= e($hero['image_caption']) ?><?= $hero['image_credit'] !== '' ? ' — ' . e($hero['image_credit']) : '' ?></p><?php endif; ?>
-        <?php endif; ?>
-        <?= $kick($hero) ?>
-        <h1><?= e($hero['title']) ?></h1>
-        <?php if ($hero['lede']): ?><p class="dek"><?= e($hero['lede']) ?></p><?php endif; ?>
-        <p class="bb-by"><b><?= e($hero['byline']) ?></b> · <?= e(time_label($hero['published_at'])) ?></p>
-      </a>
-    </article>
-    <?php else: ?>
-    <div class="empty">No stories published yet. The newsroom signs in at <a href="/admin/">/admin/</a> and files the first one.</div>
+<?php if (!$hero): ?>
+<div class="bb-wrap" style="padding-top:24px"><div class="bb-empty"><?= e(pp_t('Nothing filed yet.')) ?></div></div>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
+<div class="bb-hero"><img class="bg" src="<?= e($heroImg) ?>" alt=""><div class="scrim"></div><div class="pad">
+  <span class="kick"><?= e(pp_t(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'City Hall')))) ?></span>
+  <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
+  <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
+  <a class="bb-btn" href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e(pp_t('Read the Story')) ?> &rarr;</a>
+</div></div>
+<?php endif; ?>
+<?php if ($hero): ?>
+<div class="bb-wrap"><div class="bb-home">
+  <div>
+    <div class="bb-ttl"><h2><?= e(pp_t('Featured')) ?></h2></div>
+    <?php if ($grid): ?><div class="bb-grid">
+      <?php foreach ($grid as $pItem): ?><article class="bb-card<?= $pItem['image'] ? '' : ' noart' ?>"><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?><div class="txt"><span class="<?= $chip($pItem) ?>"><?= e(pp_t(pp_desk_label((string) $pItem['category_slug'], (string) ($pItem['category_name'] ?: 'City Hall')))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 95)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div></article><?php endforeach; ?>
+    </div><?php endif; ?>
+    <?php if ($more): ?><div class="bb-ttl"><h2><?= e(pp_t('More top stories')) ?></h2></div>
+      <?php foreach ($more as $pItem): ?><article class="bb-row<?= $pItem['image'] ? '' : ' noart' ?>"><div><span class="<?= $chip($pItem) ?>"><?= e(pp_t(pp_desk_label((string) $pItem['category_slug'], (string) $pItem['category_name']))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 135)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?></article><?php endforeach; ?>
     <?php endif; ?>
-
-    <aside class="bb-brief bb-rulepair" aria-label="The Brief">
-      <div class="bh">
-        <span class="t"><?= e(setting('newsletter_heading', 'The Brief')) ?></span>
-        <span class="s"><?= e(setting('newsletter_copy') !== '' ? explode('—', setting('newsletter_copy'))[0] : 'Five things, every weekday') ?></span>
-      </div>
-      <?php $n = 0; foreach ($brief as $p): $n++; ?>
-      <a class="it" href="<?= e(url('story/' . $p['slug'])) ?>">
-        <span class="no"><?= sprintf('%02d', $n) ?></span>
-        <div>
-          <h3><?= e($p['title']) ?></h3>
-          <?php if ($p['lede']): ?><p><?= e(excerpt($p['lede'], 90)) ?></p><?php endif; ?>
-        </div>
-      </a>
-      <?php endforeach; ?>
-    </aside>
-  </section>
-
-  <?php if ($row3): ?>
-  <section class="bb-row3" aria-label="Top stories">
-    <?php foreach ($row3 as $p): ?>
-    <a class="bb-cell" href="<?= e(url('story/' . $p['slug'])) ?>">
-      <div class="ph"><img src="<?= e($p['image']) ?>" alt="" loading="lazy"></div>
-      <?= $kick($p) ?>
-      <h3><?= e($p['title']) ?></h3>
-      <?php if ($p['lede']): ?><p><?= e(excerpt($p['lede'], 130)) ?></p><?php endif; ?>
-      <p class="bb-by"><?= e($p['byline']) ?></p>
-    </a>
-    <?php endforeach; ?>
-  </section>
-  <?php endif; ?>
-
-  <?php if ($sports || $opinion): ?>
-  <section class="bb-row3" aria-label="Sports and opinion">
-    <?php foreach ($sports as $p): ?>
-    <a class="bb-cell" href="<?= e(url('story/' . $p['slug'])) ?>">
-      <?= $kick($p) ?>
-      <h3><?= e($p['title']) ?></h3>
-      <?php if ($p['lede']): ?><p><?= e(excerpt($p['lede'], 120)) ?></p><?php endif; ?>
-      <p class="bb-by"><?= e($p['byline']) ?></p>
-    </a>
-    <?php endforeach; ?>
-    <?php foreach ($opinion as $p): ?>
-    <a class="bb-cell op" href="<?= e(url('story/' . $p['slug'])) ?>">
-      <?= $kick($p) ?>
-      <h3><?= e($p['title']) ?></h3>
-      <?php if ($p['lede']): ?><p><?= e(excerpt($p['lede'], 120)) ?></p><?php endif; ?>
-      <p class="bb-by">Column · <?= e($p['byline']) ?></p>
-    </a>
-    <?php endforeach; ?>
-    <div><?= ad_slot('rail') ?></div>
-  </section>
-  <?php endif; ?>
-
-  <?php if ($gta): ?>
-  <section class="bb-gta" aria-label="<?= e($bandHead) ?>">
-    <p class="gh"><?= e($bandHead) ?></p>
-    <div class="grid">
-      <?php foreach ($gta as $p): ?>
-      <a href="<?= e(url('story/' . $p['slug'])) ?>">
-        <span class="city"><?= e($p['dateline'] !== '' ? $p['dateline'] : ($p['category_name'] ?? '')) ?></span>
-        <h3><?= e($p['title']) ?></h3>
-      </a>
-      <?php endforeach; ?>
-    </div>
-  </section>
-  <?php endif; ?>
-
-  <section class="bb-news" aria-label="Newsletter">
-    <div class="inner">
-      <div>
-        <span class="bb-kicker"><?= e(setting('newsletter_heading', 'The Brief')) ?></span>
-        <h2>Start the day with the city read in.</h2>
-        <p><?= e(setting('newsletter_copy')) ?></p>
-      </div>
-      <div>
-        <?php if (isset($_GET['subscribed'])): ?>
-        <p class="done"><?= isset($_GET['confirm']) ? 'Nearly there — check your inbox for the confirmation link.' : "You're on the list." ?></p>
-        <?php else: ?>
-        <form method="post" action="<?= e(url('subscribe')) ?>">
-          <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">
-          <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="bb-btn" type="submit">Sign up free</button>
-        </form>
-        <?php endif; ?>
-      </div>
-    </div>
-  </section>
-</div>
+  </div>
+  <aside class="bb-rail">
+    <?php if (pp_weather_line() !== ''): ?><div class="bb-box bb-weather"><div class="hd"><h3>Brampton Weather</h3><span>ECCC</span></div><div class="now"><span class="temp"><?= e(trim($wLine[0])) ?></span><span class="cond"><?= e(trim($wLine[1])) ?></span></div><div class="src"><?= pp_weather_source_html() ?></div></div><?php endif; ?>
+    <?php if ($trend): ?><div class="bb-box bb-trend"><div class="hd"><h3><?= e(pp_t('Trending now')) ?></h3><span>Brampton</span></div><ol><?php $n=0; foreach ($trend as $pItem): $n++; ?><li><span class="n"><?= $n ?></span><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></li><?php endforeach; ?></ol></div><?php endif; ?>
+    <div class="bb-subbox"><div class="kick">Weekday Morning Edition</div><h3><?= e(setting('newsletter_heading', "The Flower City Morning")) ?></h3><p><?= e(setting('newsletter_copy', "Brampton City Hall, Peel courts, transit, housing and GTA reporting every weekday morning.")) ?></p><a class="bb-btn" href="<?= e(url('newsletter/')) ?>"><?= e(pp_t('Subscribe')) ?></a></div>
+  </aside>
+</div></div>
+<?php endif; ?>

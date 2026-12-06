@@ -1,27 +1,22 @@
 <?php
-/* The Rideau Review — article (brand build; $post resolved). Crimson
-   section label over a Baskerville headline; the lede at 20px; crimson
-   in-copy links and the crimson-rule blockquote come from the
-   stylesheet. */ ?>
-<article class="rr-article">
-  <div class="rr-seclabel"><?= e(pp_desk_label((string) $post['category_slug'], (string) ($post['category_name'] ?: 'News'))) ?></div>
-  <h1><?= e($post['title']) ?></h1>
-  <?php if ($post['lede']): ?><p class="rr-lede"><?= e($post['lede']) ?></p><?php endif; ?>
-  <p class="rr-byline"><?= dateline($post) ?> &middot; <?= e(max(1, (int) ceil(str_word_count(strip_tags((string) $post['body'])) / 220))) ?> min read</p>
-  <?= story_photo($post, true) ?>
-  <div class="body"><?= sanitize_html((string) $post['body']) ?></div>
-</article>
-<?php $rrRel = related_posts($post['category_id'] ? (int) $post['category_id'] : null, (int) $post['id']); ?>
-<?php if ($rrRel): ?>
-<div class="rr-related">
-  <h2 class="rr-railhead">More from the Review</h2>
-  <?php foreach ($rrRel as $p): ?>
-  <article class="rr-railitem noart">
-    <div>
-      <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-      <div class="rr-meta"><span><?= e(pp_desk_label((string) $p['category_slug'], (string) $p['category_name'])) ?></span></div>
-    </div>
+/* The Rideau Review — article page (Toronto Telegraph style, Dec 2026). */
+?>
+<div class="rid-wrap">
+  <article class="rid-article">
+    <?php if (!empty($post['category_slug'])): ?><a class="rid-chip" href="<?= e(url('desk/' . $post['category_slug'])) ?>"><?= e(pp_t(pp_desk_label((string) $post['category_slug'], (string) $post['category_name']))) ?></a><?php endif; ?>
+    <h1><?= e($post['title']) ?></h1>
+    <?php if (!empty($post['lede'])): ?><p class="lede"><?= e($post['lede']) ?></p><?php endif; ?>
+    <div class="rid-byline"><?= dateline($post) ?></div>
+    <?php if (!empty($post['correction'])): ?>
+      <div class="rid-corr" role="note"><strong><?= e(pp_t('Correction')) ?><?php if (!empty($post['corrected_at'])): ?> (<?= e(pp_date('M j, Y', strtotime((string) $post['corrected_at']))) ?>)<?php endif; ?>:</strong> <?= e($post['correction']) ?></div>
+    <?php endif; ?>
+    <?php if (!empty($post['image'])): ?><figure style="margin:0 0 22px"><img src="<?= e($post['image']) ?>" alt="<?= e((string) ($post['image_alt'] ?? '')) ?>"><?php if (!empty($post['image_caption']) || !empty($post['image_credit'])): ?><figcaption style="font-size:13.5px;color:var(--rid-muted);margin-top:6px"><?= e((string) ($post['image_caption'] ?? '')) ?><?php if (!empty($post['image_credit'])): ?> <span style="opacity:.8">(<?= e((string) ($post['image_credit']) ) ?>)</span><?php endif; ?></figcaption><?php endif; ?></figure><?php endif; ?>
+    <div class="body"><?= sanitize_html((string) $post['body']) ?></div>
+    <?php if (function_exists('pp_article_sources_html')): echo pp_article_sources_html((int) $post['id']); endif; ?>
   </article>
-  <?php endforeach; ?>
+  <?php if (!empty($related)): ?>
+  <section class="rid-related"><div class="rid-ttl"><h2><?= e(pp_t('More top stories')) ?></h2></div>
+    <?php foreach ($related as $r): ?><article class="rid-row noart"><div><h3><a href="<?= e(url('story/' . $r['slug'])) ?>"><?= e($r['title']) ?></a></h3><?php if (!empty($r['lede'])): ?><p><?= e(excerpt($r['lede'], 130)) ?></p><?php endif; ?><span class="meta"><?= dateline($r) ?></span></div></article><?php endforeach; ?>
+  </section>
+  <?php endif; ?>
 </div>
-<?php endif; ?>

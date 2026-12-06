@@ -1,40 +1,17 @@
-
-
-
-
-
-<footer class="cu-foot">
-  <div class="grid">
-    <div class="brand">
-      <h2><?= e($siteTitle) ?></h2>
-      <p><?= e(setting('footer_line')) ?></p>
+</main>
+<footer class="cur-foot">
+  <div class="cols">
+    <div>
+      <a class="cur-lock" href="<?= e(url('')) ?>">
+        <img src="<?= e(site_asset('favicon.svg')) ?>" alt="" width="50" height="50">
+        <span class="cur-name"><span class="top">Kelowna</span><span class="mid">Current</span><span class="sub"><?= e(setting('tagline', "From the Okanagan. Across British Columbia.")) ?></span></span>
+      </a>
+      <p style="margin:12px 0 0;font-size:14px;color:#B8C4D0"><?= e(setting('footer_line', "Kelowna, Okanagan Valley and British Columbia reporting every weekday morning.")) ?></p>
     </div>
-    <div class="col">
-      <h3>Read</h3>
-      <a href="/">Latest</a>
-      <?php foreach (array_slice(pp_nav_categories(), 0, 4) as $cat): ?>
-      <a href="<?= e(url('desk/' . $cat['slug'])) ?>"><?= e($cat['name']) ?></a>
-      <?php endforeach; ?>
-    </div>
-    <div class="col">
-      <h3>About</h3>
-      <a href="<?= e(url('search')) ?>">Search the archive</a>
-      <a href="<?= e(url('corrections')) ?>">Corrections</a>
-      <a href="/admin/">Newsroom sign-in</a>
-      <a href="<?= e(url('tips')) ?>">Contact</a>
-    </div>
-    <div class="col">
-      <h3>Connect</h3>
-      <a href="<?= e(url('newsletter/')) ?>">Newsletters</a>
-      <a href="<?= e(url('subscribe')) ?>">Membership</a>
-      <a href="<?= e(url('feed/')) ?>">RSS</a>
-      <a href="<?= e(url('tips')) ?>">Send a tip</a>
-    </div>
+    <div><h4>Desks</h4><?php foreach (pp_nav_categories() as $cat): ?><a href="<?= e(url('desk/' . $cat['slug'])) ?>"><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a><?php endforeach; ?></div>
+    <div><h4>Newsroom</h4><a href="<?= e(url('about')) ?>">About</a><a href="<?= e(url('standards')) ?>">Editorial standards</a><a href="<?= e(url('corrections')) ?>">Corrections</a><a href="<?= e(url('tips')) ?>">Send a tip</a><a href="<?= e(url('privacy')) ?>">Privacy</a></div>
+    <div><h4>Connect</h4><a href="<?= e(url('newsletter/')) ?>">Newsletter</a><a href="<?= e(url('feed/')) ?>">RSS Feed</a><a href="<?= e(url('search')) ?>">Search</a></div>
   </div>
-  <div class="bottom">
-    <span>© <?= e(date('Y')) ?> <?= e($siteTitle) ?></span>
-    <span><?= e(setting('tagline')) ?></span>
-  </div>
+  <div class="legal"><span>&copy; <?= date('Y') ?> <?= e(setting('site_title', "Kelowna Current")) ?></span><span class="strong">KELOWNA · OKANAGAN · BC</span></div>
 </footer>
-</body>
-</html>
+</body></html>

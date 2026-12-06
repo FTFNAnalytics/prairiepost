@@ -1,41 +1,24 @@
-<div class="bb-util">
-  <div class="wrap">
-    <div class="grp">
-      <span><?= e(pp_date('l, F j, Y')) ?><?= pp_weather_text() !== '' ? ' · ' . pp_weather_link(e(pp_weather_text()), 'pp-wx') : '' ?></span>
-    </div>
-    <div class="grp">
-      <?= pp_lang_switcher_html($GLOBALS['pp_current_post'] ?? null) ?>
-      <a href="<?= e(url('newsletter/')) ?>"><?= e(pp_t('Newsletters')) ?></a>
-      <a href="/admin/"><?= e(pp_t('Sign in')) ?></a>
-      <a class="bb-btn" href="<?= e(url('subscribe')) ?>"><?= e(pp_t('Subscribe')) ?></a>
-    </div>
-  </div>
-</div>
-<header class="bb-mast">
-  <div class="wrap">
-    <a class="brand" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
-      <img src="<?= e(site_asset('mark.svg')) ?>" alt="">
-      <span class="plate"><?= e(preg_replace('/^The\s+/i', '', $siteTitle)) ?></span>
-    </a>
-    <span></span>
-    <div class="vol">
-      <?= e(pp_chrome('mast_note') ?: 'Independent · reader-funded') ?><br>
-      <?= e($tagline) ?>
-    </div>
-  </div>
-</header>
-<nav class="bb-nav" aria-label="<?= e(pp_t('Sections')) ?>">
-  <div class="wrap">
+<?php
+/* The Brampton Bulletin — masthead chrome (Toronto Telegraph style, Dec 2026). */
+$w = pp_weather_line();
+?>
+<div class="bb-util"><div class="in">
+  <div><span class="badge">BRAMPTON · PEEL · ON</span><span class="sep">|</span><span><?= e(pp_date('l, F j, Y')) ?></span><?php if ($w !== ''): ?><span class="sep">|</span><span><?= pp_weather_link(e(str_replace('|', ' · ', $w)), 'pp-wx') ?></span><?php endif; ?></div>
+  <div><?= pp_lang_switcher_html($GLOBALS['pp_current_post'] ?? null) ?><?php if (pp_is_multilingual()): ?><span class="sep">|</span><?php endif; ?><a href="<?= e(url('tips')) ?>"><?= e(pp_t('Send a tip')) ?></a><span class="sep">·</span><a href="<?= e(url('about')) ?>"><?= e(pp_t('About')) ?></a><span class="sep">·</span><a href="<?= e(url('search')) ?>"><?= e(pp_t('Search')) ?></a><span class="sep">·</span><a href="/admin/"><?= e(pp_t('Sign in')) ?></a></div>
+</div></div>
+<header class="bb-head"><div class="in">
+  <a class="bb-lock" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
+    <img src="<?= e(site_asset('mark.svg')) ?>" alt="" width="54" height="54">
+    <span class="bb-name"><span class="top">The Brampton</span><span class="mid">Bulletin</span><span class="sub"><?= e($tagline ?: "Brampton first. The GTA in full.") ?></span></span>
+  </a>
+  <nav class="bb-nav" aria-label="Sections">
     <?php foreach (pp_nav_categories() as $cat): ?>
-    <a<?= $cat['slug'] === 'opinion' ? ' class="op"' : '' ?> href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_t($cat['name'])) ?></a>
+    <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_t(pp_desk_label($cat['slug'], $cat['name']))) ?></a>
     <?php endforeach; ?>
-    <?php if (pp_breaking_live()): ?>
-    <a class="live" href="<?= e(setting('breaking_url')) ?>">
-      <span class="dot"></span><span class="l">Live</span>
-      <span class="t"><?= e(setting('breaking_label')) ?></span>
-    </a>
-    <?php else: ?>
-    <a class="live" href="<?= e(url('search')) ?>" style="text-decoration:none"><span class="t" style="font-weight:400;color:var(--bb-muted)"><?= e(pp_t('Search')) ?></span></a>
-    <?php endif; ?>
-  </div>
-</nav>
+    <a class="bb-sub-btn" href="<?= e(url('newsletter/')) ?>"><?= e(pp_t('Subscribe')) ?></a>
+  </nav>
+</div></header>
+<?php if (pp_breaking_live()): ?>
+<div class="bb-breaking"><div class="in"><span class="tag">Breaking</span><a href="<?= e(setting('breaking_url')) ?>"><?= e(setting('breaking_label')) ?></a></div></div>
+<?php endif; ?>
+<main id="content">
