@@ -172,4 +172,47 @@ $named = array_merge([$channel[1] ?? ''], $guids[1]);
 ok(count($guids[1]) > 0 && array_filter($named, fn ($u) => !str_starts_with($u, "$own/")) === [],
    'the feed names its own host, for itself and for every item (' . count($guids[1]) . ' items)');
 
+/* --- Dynamic /robots.txt via router.php ------------------------------------- */
+
+$port = 8700 + random_int(0, 90);
+$pid = (int) trim((string) shell_exec(
+    'cd ' . escapeshellarg($root) . ' && PP_CONFIG=' . escapeshellarg($flagship) . ' '
+    . escapeshellarg(PHP_BINARY) . ' -S 127.0.0.1:' . $port . ' router.php >' . escapeshellarg("{$fx['work']}/robots-server.log") . ' 2>&1 & echo $!'
+));
+usleep(700000);
+register_shutdown_function(function () use ($pid) {
+    if ($pid) {
+        @posix_kill($pid, 15);
+    }
+});
+
+foreach ([
+    'torontotelegraph.ca'    => 'https://torontotelegraph.ca/sitemap.xml',
+    'kitchenerchronicle.com' => 'https://kitchenerchronicle.com/sitemap.xml',
+    'prairiedispatch.ca'     => 'https://prairiedispatch.ca/sitemap.xml',
+] as $host => $wantSitemap) {
+    $ch = curl_init("http://127.0.0.1:$port/robots.txt");
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 10,
+        CURLOPT_HEADER => true,
+        CURLOPT_HTTPHEADER => ["Host: $host"],
+    ]);
+    $raw = (string) curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $split = (int) curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+    curl_close($ch);
+    $headers = substr($raw, 0, $split);
+    $body = substr($raw, $split);
+
+    ok($code === 200, "$host /robots.txt returns HTTP 200 (got $code)");
+    ok(stripos($headers, 'Content-Type: text/plain') !== false, "$host /robots.txt sends Content-Type: text/plain");
+    ok(stripos($headers, 'Cache-Control: public, max-age=3600') !== false, "$host /robots.txt sends Cache-Control: public, max-age=3600");
+    ok(stripos($headers, 'X-Robots-Tag') === false, "$host /robots.txt does not send X-Robots-Tag");
+    ok(str_contains($body, "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /app/\nDisallow: /data/\nDisallow: /cron/\n"),
+        "$host /robots.txt emits exact allow/disallow rules");
+    ok(str_contains($body, "Sitemap: $wantSitemap\n"),
+        "$host /robots.txt emits absolute Sitemap: $wantSitemap");
+}
+
 exit($fails ? 1 : 0);

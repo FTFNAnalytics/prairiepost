@@ -106,6 +106,7 @@ $map = [
     '/standards'    => '/standards.php',
     '/standards/'   => '/standards.php',
     '/ads.txt'      => '/ads-txt.php',
+    '/robots.txt'   => '/robots-txt.php',
     '/tips'         => '/tips.php',
     '/tips/'        => '/tips.php',
     '/api/ingest'   => '/ingest.php',

@@ -102,6 +102,7 @@ server {
     rewrite ^/search/?$               /search.php            last;
     rewrite ^/feed/?$                 /feed.php              last;
     rewrite ^/sitemap\.xml$           /sitemap.php           last;
+    rewrite ^/robots\.txt$            /robots-txt.php        last;
     rewrite ^/subscribe/?$            /subscribe.php         last;
     rewrite ^/ad/?$                   /ad.php                last;
     rewrite ^/corrections/?$          /corrections.php       last;
