@@ -227,7 +227,8 @@ function page_header(array $meta = [], string $activeDesk = ''): void
 <?php endif; ?><link rel="canonical" href="<?= e($canonical) ?>">
 <?= pp_hreflang_links_html($GLOBALS['pp_current_post'] ?? null) ?><?php pp_emit_icon_tags(); ?>
 <link rel="alternate" type="application/rss+xml" title="<?= e($siteTitle) ?>" href="<?= e(site_url()) ?>/feed/">
-<link rel="stylesheet" href="/assets/css/prairie.css">
+<?php $ppCssV = static fn (string $rel): string => ($h = @md5_file(PP_ROOT . $rel)) ? $rel . '?v=' . substr($h, 0, 8) : $rel; ?>
+<link rel="stylesheet" href="<?= e($ppCssV('/assets/css/prairie.css')) ?>">
 <?php
 // The paper's stylesheet, by convention rather than by name: a migrated
 // paper ships app/views/chrome/<template>-head.php and its css file. The
@@ -236,9 +237,9 @@ function page_header(array $meta = [], string $activeDesk = ''): void
 $ppTpl = basename((string) pp_chrome('template'));
 $ppCssFile = ['echo-v3' => 'broadsheet'][$ppTpl] ?? $ppTpl;
 $ppHasChrome = $ppTpl !== '' && is_file(PP_ROOT . '/app/views/chrome/' . $ppTpl . '-head.php');
-if ($ppHasChrome && is_file(PP_ROOT . '/assets/css/' . $ppCssFile . '.css')): ?><link rel="stylesheet" href="/assets/css/<?= e($ppCssFile) ?>.css">
-<?php endif; ?><?php if (site_asset('brand.css') !== '/assets/img/brand.css'): ?><link rel="stylesheet" href="<?= e(site_asset('brand.css')) ?>">
-<?php endif; ?><?php foreach ($styles as $css): ?><link rel="stylesheet" href="<?= e($css) ?>">
+if ($ppHasChrome && is_file(PP_ROOT . '/assets/css/' . $ppCssFile . '.css')): ?><link rel="stylesheet" href="<?= e($ppCssV('/assets/css/' . $ppCssFile . '.css')) ?>">
+<?php endif; ?><?php if (site_asset('brand.css') !== '/assets/img/brand.css'): ?><link rel="stylesheet" href="<?= e($ppCssV(site_asset('brand.css'))) ?>">
+<?php endif; ?><?php foreach ($styles as $css): ?><link rel="stylesheet" href="<?= e($ppCssV($css)) ?>">
 <?php endforeach; ?>
 <?php pp_emit_social_tags([
     'site_name'    => $siteTitle,

@@ -35,7 +35,7 @@ body.t-rideau { margin:0; background:#FFFFFF; color:var(--rid-ink); font-family:
 .rid-hero .pad { position:relative; max-width:1140px; margin:0 auto; padding:58px 20px 62px; display:flex; flex-direction:column; gap:14px; } .rid-hero .pad > * { max-width:650px; }
 .rid-hero .kick { display:inline-flex; align-items:center; gap:8px; font-family:var(--rid-mono); font-weight:600; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--rid-glow); }
 .rid-hero .kick::before { content:""; width:18px; height:3px; background:var(--rid-acc); display:inline-block; }
-.rid-hero h1 { margin:0; font-family:var(--rid-sans); font-weight:800; font-size:43px; line-height:1.05; text-transform:uppercase; } .rid-hero h1 a { color:#FFFFFF; }
+.rid-hero h1 { margin:0; font-family:var(--rid-sans); font-weight:800; font-size:clamp(26px,3.1vw,36px); line-height:1.08; text-transform:uppercase; } .rid-hero h1 a { color:#FFFFFF; }
 .rid-hero .meta { font-family:var(--rid-serif); font-size:17.5px; line-height:1.55; color:#E8ECF2; } .rid-hero .rid-btn { align-self:flex-start; }
 .rid-ttl { display:flex; align-items:center; gap:14px; margin:32px 0 18px; } .rid-ttl h2 { margin:0; font-family:var(--rid-sans); font-weight:800; font-size:21px; color:var(--rid-main); text-transform:uppercase; letter-spacing:.02em; } .rid-ttl::after { content:""; flex:1; height:2px; background:linear-gradient(90deg,var(--rid-acc) 0 72px,var(--rid-line) 72px 100%); }
 .rid-home { display:grid; grid-template-columns:1fr 320px; gap:34px; align-items:start; } .rid-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -73,3 +73,5 @@ body.t-rideau { margin:0; background:#FFFFFF; color:var(--rid-ink); font-family:
 .rid-foot .legal .strong { font-family:var(--rid-mono); font-size:11.5px; letter-spacing:.08em; color:var(--rid-glow); text-transform:uppercase; }
 @media (max-width:980px) { .rid-home { grid-template-columns:1fr; } .rid-grid { grid-template-columns:repeat(2,1fr); } .rid-foot .cols { grid-template-columns:1fr 1fr; } .rid-hero h1 { font-size:34px; } }
 @media (max-width:620px) { .rid-grid,.rid-row,.rid-foot .cols { grid-template-columns:1fr; } .rid-hero h1,.rid-article h1 { font-size:28px; } .rid-name .top,.rid-name .mid { font-size:24px; } }
+
+.t-rideau a.rid-chip,.t-rideau a.rid-chip:hover { color:#FFFFFF; }

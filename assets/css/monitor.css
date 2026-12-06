@@ -35,7 +35,7 @@ body.t-monitor { margin:0; background:#FFFFFF; color:var(--mm-ink); font-family:
 .mm-hero .pad { position:relative; max-width:1140px; margin:0 auto; padding:58px 20px 62px; display:flex; flex-direction:column; gap:14px; } .mm-hero .pad > * { max-width:650px; }
 .mm-hero .kick { display:inline-flex; align-items:center; gap:8px; font-family:var(--mm-mono); font-weight:600; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--mm-glow); }
 .mm-hero .kick::before { content:""; width:18px; height:3px; background:var(--mm-acc); display:inline-block; }
-.mm-hero h1 { margin:0; font-family:var(--mm-sans); font-weight:800; font-size:43px; line-height:1.05; text-transform:uppercase; } .mm-hero h1 a { color:#FFFFFF; }
+.mm-hero h1 { margin:0; font-family:var(--mm-sans); font-weight:800; font-size:clamp(26px,3.1vw,36px); line-height:1.08; text-transform:uppercase; } .mm-hero h1 a { color:#FFFFFF; }
 .mm-hero .meta { font-family:var(--mm-serif); font-size:17.5px; line-height:1.55; color:#E8ECF2; } .mm-hero .mm-btn { align-self:flex-start; }
 .mm-ttl { display:flex; align-items:center; gap:14px; margin:32px 0 18px; } .mm-ttl h2 { margin:0; font-family:var(--mm-sans); font-weight:800; font-size:21px; color:var(--mm-main); text-transform:uppercase; letter-spacing:.02em; } .mm-ttl::after { content:""; flex:1; height:2px; background:linear-gradient(90deg,var(--mm-acc) 0 72px,var(--mm-line) 72px 100%); }
 .mm-home { display:grid; grid-template-columns:1fr 320px; gap:34px; align-items:start; } .mm-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -73,3 +73,5 @@ body.t-monitor { margin:0; background:#FFFFFF; color:var(--mm-ink); font-family:
 .mm-foot .legal .strong { font-family:var(--mm-mono); font-size:11.5px; letter-spacing:.08em; color:var(--mm-glow); text-transform:uppercase; }
 @media (max-width:980px) { .mm-home { grid-template-columns:1fr; } .mm-grid { grid-template-columns:repeat(2,1fr); } .mm-foot .cols { grid-template-columns:1fr 1fr; } .mm-hero h1 { font-size:34px; } }
 @media (max-width:620px) { .mm-grid,.mm-row,.mm-foot .cols { grid-template-columns:1fr; } .mm-hero h1,.mm-article h1 { font-size:28px; } .mm-name .top,.mm-name .mid { font-size:24px; } }
+
+.t-monitor a.mm-chip,.t-monitor a.mm-chip:hover { color:#FFFFFF; }

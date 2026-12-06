@@ -35,7 +35,7 @@ body.t-burrard { margin:0; background:#FFFFFF; color:var(--bur-ink); font-family
 .bur-hero .pad { position:relative; max-width:1140px; margin:0 auto; padding:58px 20px 62px; display:flex; flex-direction:column; gap:14px; } .bur-hero .pad > * { max-width:650px; }
 .bur-hero .kick { display:inline-flex; align-items:center; gap:8px; font-family:var(--bur-mono); font-weight:600; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--bur-glow); }
 .bur-hero .kick::before { content:""; width:18px; height:3px; background:var(--bur-acc); display:inline-block; }
-.bur-hero h1 { margin:0; font-family:var(--bur-sans); font-weight:800; font-size:43px; line-height:1.05; text-transform:uppercase; } .bur-hero h1 a { color:#FFFFFF; }
+.bur-hero h1 { margin:0; font-family:var(--bur-sans); font-weight:800; font-size:clamp(26px,3.1vw,36px); line-height:1.08; text-transform:uppercase; } .bur-hero h1 a { color:#FFFFFF; }
 .bur-hero .meta { font-family:var(--bur-serif); font-size:17.5px; line-height:1.55; color:#E8ECF2; } .bur-hero .bur-btn { align-self:flex-start; }
 .bur-ttl { display:flex; align-items:center; gap:14px; margin:32px 0 18px; } .bur-ttl h2 { margin:0; font-family:var(--bur-sans); font-weight:800; font-size:21px; color:var(--bur-main); text-transform:uppercase; letter-spacing:.02em; } .bur-ttl::after { content:""; flex:1; height:2px; background:linear-gradient(90deg,var(--bur-acc) 0 72px,var(--bur-line) 72px 100%); }
 .bur-home { display:grid; grid-template-columns:1fr 320px; gap:34px; align-items:start; } .bur-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -73,3 +73,5 @@ body.t-burrard { margin:0; background:#FFFFFF; color:var(--bur-ink); font-family
 .bur-foot .legal .strong { font-family:var(--bur-mono); font-size:11.5px; letter-spacing:.08em; color:var(--bur-glow); text-transform:uppercase; }
 @media (max-width:980px) { .bur-home { grid-template-columns:1fr; } .bur-grid { grid-template-columns:repeat(2,1fr); } .bur-foot .cols { grid-template-columns:1fr 1fr; } .bur-hero h1 { font-size:34px; } }
 @media (max-width:620px) { .bur-grid,.bur-row,.bur-foot .cols { grid-template-columns:1fr; } .bur-hero h1,.bur-article h1 { font-size:28px; } .bur-name .top,.bur-name .mid { font-size:24px; } }
+
+.t-burrard a.bur-chip,.t-burrard a.bur-chip:hover { color:#FFFFFF; }

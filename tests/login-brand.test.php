@@ -104,11 +104,11 @@ function web(string $host, string $method, string $path, array $fields = [], ?st
 [$code, $page] = web('kermode.test', 'GET', '/admin/login.php');
 ok($code === 200, "1. Kermode's sign-in answers 200 (got $code)");
 ok(str_contains($page, '<title>Newsroom sign-in — Kermode Chronicle</title>'), "1. the title names the paper");
-ok(str_contains($page, 'href="/assets/css/chronicle.css"') && str_contains($page, 'class="t-chronicle"'),
+ok(preg_match('#href="/assets/css/chronicle\.css(\?v=[a-f0-9]+)?"#', $page) === 1 && str_contains($page, 'class="t-chronicle"'),
    "1. the paper's own template stylesheet and body class are on the page");
 ok(str_contains($page, 'class="kc-head"') && str_contains($page, '/assets/sites/kermode-chronicle/bear-crest.png'),
    "1. its own masthead is drawn, crest and all");
-ok(str_contains($page, 'href="/assets/css/signin.css"') && str_contains($page, 'class="pp-signin"'),
+ok(preg_match('#href="/assets/css/signin\.css(\?v=[a-f0-9]+)?"#', $page) === 1 && str_contains($page, 'class="pp-signin"'),
    '1. the sign-in card and its stylesheet are on the page');
 ok(preg_match('/--si-ink:#131E28;--si-signal:#8A5A17;--si-muted:#66727C/', $page) === 1,
    "1. the card carries Kermode's palette (ink, signal, muted from its palette.json)");
