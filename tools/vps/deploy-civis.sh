@@ -192,6 +192,7 @@ server {
     rewrite ^/search/?\$               /search.php            last;
     rewrite ^/feed/?\$                 /feed.php              last;
     rewrite ^/sitemap\.xml\$           /sitemap.php           last;
+    rewrite ^/robots\.txt\$            /robots-txt.php        last;
     rewrite ^/subscribe/?\$            /subscribe.php         last;
     rewrite ^/contact/?\$              /contact.php           last;
     rewrite ^/api/monitor/?\$          /monitor-ingest.php    last;

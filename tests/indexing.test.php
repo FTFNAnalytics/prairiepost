@@ -97,6 +97,18 @@ ok($code === 200 && str_contains($body, 'name="robots" content="noindex'),
 [, $headers] = req('alpha.test', '/sitemap.xml', $port);
 ok(stripos($headers, 'X-Robots-Tag: noindex') !== false, 'the other site\'s non-HTML surfaces too');
 
+// /robots.txt stays Allow: / without X-Robots-Tag regardless of indexing_enabled
+// so crawlers can fetch pages and read the noindex meta tag.
+foreach (['alpha.test', 'beta.test'] as $host) {
+    [$code, $headers, $body] = req($host, '/robots.txt', $port);
+    ok($code === 200 && stripos($headers, 'Content-Type: text/plain') !== false,
+        "$host /robots.txt returns 200 text/plain");
+    ok(stripos($headers, 'X-Robots-Tag') === false,
+        "$host /robots.txt omits X-Robots-Tag");
+    ok(str_contains($body, "Allow: /\n") && str_contains($body, "Sitemap: http://$host/sitemap.xml\n"),
+        "$host /robots.txt keeps Allow: / and names its own absolute Sitemap");
+}
+
 /* --- The switch is admin-gated ---------------------------------------------- */
 
 [$code] = req('alpha.test', '/admin/settings.php', $port);

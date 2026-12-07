@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /app/
-Disallow: /data/
-Disallow: /cron/
-
-Sitemap: /sitemap.xml
