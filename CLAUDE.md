@@ -267,7 +267,30 @@ holding a capability it should not have.
   - Not rolled: #103 (the search-engine switch) and #108 (icon URLs on
     the hand-written blocks). Their brief is
     `docs/briefs/roll-f07735dd1e3d.md`.
-- **10 Dec, read on the box: production is on `500b2e0862d1`, at schema
+- **Newest (10 Dec): production is on `c449a6fa8a29`, at schema 30.**
+  The `roll-c449a6fa8a29.md` roll ran on 10 Dec, 03:41 to 03:43 UTC, and
+  its Step D passed. Where a bullet below disagrees, this one is newer.
+  - **Step A:** 38 blocks; no lock and no stopped roll; `ahead
+    ahead_by=2 behind_by=0` from `500b2e0862d1`; the upgrader's sha256 as
+    pinned; `ready (stored version 30, target 30)`; recovery point
+    `20261210-031701-720bdcba`, fresh.
+  - **Step B:** log `/var/log/prairiepost-upgrade/roll-1796874119.log`.
+    No block edit; `stored schema version after the step: 30
+    (unchanged)`; 38 domains `PASS`; `Done`. The vhost and cron backups
+    carry the stamp `1796874119`.
+  - **Step D:** every block and every prairiepost cron file names
+    `prairiepost-c449a6fa8a29-*`, none paused. `snap`, `ads` and `stored`
+    are identical to before: 38 fronts at 200 with their own titles and
+    stylesheets; `/ads.txt` 404 everywhere; no page names an AdSense
+    account or loads the ad script; `adsense_rows=0 ads_txt_papers=0
+    indexing_on=37 sites=38`. `code` prints `helper=1 head=1
+    no_ads_pages=6 ads_txt=1 settings=1 test=yes schema=30` for both
+    roots. The sign-in pages answer `200 google=0`.
+  - **So #140 is live and switched on nowhere.** The owner's steps per
+    paper are at the end of the brief.
+  - The agent that ran it holds no report of the rolls between
+    `e73f99ec90c9` and `500b2e0862d1`.
+- **10 Dec, read on the box: before that roll, production was on `500b2e0862d1`, at schema
   30.** Its `.pp-roll-complete` is dated 7 Dec, 00:16 UTC. Where a bullet
   below disagrees, this one is newer.
   - 38 blocks: 37 papers on `-shared` and the hub on `-civismedia`.
