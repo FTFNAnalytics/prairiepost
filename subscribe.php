@@ -113,6 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 page_header([
     'title' => setting('newsletter_heading', 'The 6 a.m.'),
     'description' => setting('newsletter_copy'),
+    'no_ads' => true,
 ]);
 ?>
 

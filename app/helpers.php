@@ -347,6 +347,77 @@ function pp_indexing_enabled(): bool
     return setting('indexing_enabled', '0') === '1';
 }
 
+/* --- Google AdSense (per site, default OFF) ------------------------------ */
+
+/** Google's certification authority id, the fourth field of its ads.txt line. */
+const PP_ADSENSE_CERT_ID = 'f08c47fec0942fa0';
+
+/** Is this an AdSense publisher id as Google prints it ("ca-pub-" and digits)? */
+function pp_adsense_valid_client(string $id): bool
+{
+    return preg_match('/^ca-pub-\d{10,20}$/D', $id) === 1;
+}
+
+/**
+ * THIS paper's AdSense publisher id, or '' when it has none. Site-scoped by
+ * construction (settings are per-site rows). The hub is a company site, not
+ * a paper, and never carries one; a stored value that is not a publisher id
+ * reads as none, so nothing malformed is ever printed into a page.
+ */
+function pp_adsense_client(): string
+{
+    if (pp_is_hub()) {
+        return '';
+    }
+    $id = trim(setting('adsense_client'));
+    return pp_adsense_valid_client($id) ? $id : '';
+}
+
+/** May Google's ad script load on this paper? Off unless switched on AND an id is set. */
+function pp_adsense_enabled(): bool
+{
+    return pp_adsense_client() !== '' && setting('adsense_enabled') === '1';
+}
+
+/** The line /ads.txt carries for this paper's AdSense account, or ''. */
+function pp_adsense_ads_txt_line(): string
+{
+    $id = pp_adsense_client();
+    return $id === '' ? '' : 'google.com, ' . substr($id, 3) . ', DIRECT, ' . PP_ADSENSE_CERT_ID;
+}
+
+/**
+ * What a public page's <head> carries for AdSense.
+ *   - A paper with a publisher id names the account on every page that is
+ *     not private (Google reads the tag to verify the site), ads on or off.
+ *   - With ads switched on, the page also loads Google's script, after the
+ *     page itself has loaded, so it never competes with the story. Google's
+ *     auto ads decide placement; no template carries a slot for it.
+ *   - $noAds pages load no ad script: forms, search results, confirmations
+ *     and error pages have no article content to carry advertising.
+ *   - $private pages (the newsroom sign-in) carry nothing at all, as with
+ *     the analytics snippet: no third-party script beside a password field.
+ */
+function pp_adsense_head_html(bool $private, bool $noAds): string
+{
+    $id = $private ? '' : pp_adsense_client();
+    if ($id === '') {
+        return '';
+    }
+    $html = '<meta name="google-adsense-account" content="' . e($id) . '">' . "\n";
+    if ($noAds || !pp_adsense_enabled()) {
+        return $html;
+    }
+    return $html . '<script>(function(){var c=' . pp_json_for_html($id) . ';'
+        . 'var go=function(){if(document.querySelector("script[data-adsense-loader]"))return;'
+        . 'var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";'
+        . 's.setAttribute("data-adsense-loader",c);'
+        . 's.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(c);'
+        . 'document.head.appendChild(s);};'
+        . 'var later=function(){if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500);};'
+        . 'if(document.readyState==="complete")later();else window.addEventListener("load",later);})();</script>' . "\n";
+}
+
 /**
  * Send the robots response header for non-HTML public representations
  * (feeds, sitemaps, social cards) when this site isn't cleared to index.

@@ -19,7 +19,7 @@ if ($path === 'confirm') {
             ->execute([now(), $sub['id']]);
     }
     // Words through pp_t(), in the paper's language; stored values through e().
-    page_header(['title' => pp_t('Subscription confirmed')]);
+    page_header(['title' => pp_t('Subscription confirmed'), 'no_ads' => true]);
     echo '<div class="wrap pagehead"><h1>' . ($sub ? pp_t('You\'re on the list') : pp_t('That link has expired')) . '</h1>';
     echo $sub
         ? '<p class="desc">' . sprintf(pp_t('The next edition of %s lands in your inbox at 6 in the morning. Until then, the <a href="/">front page</a> is always open.'), e(setting('newsletter_heading', 'The 6 a.m.'))) . '</p>'
@@ -35,7 +35,7 @@ if ($path === 'unsubscribe') {
     if ($sub) {
         db()->prepare("UPDATE subscribers SET status = 'unsubscribed' WHERE id = ?")->execute([$sub['id']]);
     }
-    page_header(['title' => pp_t('Unsubscribed')]);
+    page_header(['title' => pp_t('Unsubscribed'), 'no_ads' => true]);
     echo '<div class="wrap pagehead"><h1>' . pp_t('Done') . '</h1>';
     echo '<p class="desc">' . ($sub
         ? pp_t('That address is off the list, effective now. No follow-up email, no second question. If it was a mistake, the signup form is on the <a href="/">front page</a>.')
@@ -54,7 +54,7 @@ if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $path)) {
         exit;
     }
     http_response_code(404);
-    page_header(['title' => pp_t('No edition that day')]);
+    page_header(['title' => pp_t('No edition that day'), 'no_ads' => true]);
     echo '<div class="wrap pagehead"><h1>' . pp_t('No edition that day') . '</h1>';
     echo '<div class="empty">' . sprintf(pp_t('Nothing went out on %s. The <a href="%s">archive</a> lists every morning that did.'), e($path), e(url('newsletter/'))) . '</div></div>';
     page_footer();

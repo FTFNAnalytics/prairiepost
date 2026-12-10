@@ -159,6 +159,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             set_setting('admin_ip_allowlist', $newList);
         }
     }
+    // Google AdSense, a paper's own (app/helpers.php). The id is stored only
+    // when it is a publisher id, and ads are never switched on without one,
+    // so nothing malformed reaches a page and "on" always means ads can load.
+    if (!pp_is_hub() && isset($_POST['adsense_marker'])) {
+        $client = trim((string) ($_POST['adsense_client'] ?? ''));
+        $on = ($_POST['adsense_enabled'] ?? '') === '1' ? '1' : '';
+        if ($client !== '' && !pp_adsense_valid_client($client)) {
+            flash_set('AdSense didn\'t save — a publisher ID reads ca-pub- followed by digits, as Google\'s AdSense account page shows it.', true);
+            $saveError = true;
+        } elseif ($on === '1' && $client === '') {
+            flash_set('AdSense didn\'t save — ads can\'t be switched on without a publisher ID.', true);
+            $saveError = true;
+        } else {
+            foreach (['adsense_client' => $client, 'adsense_enabled' => $on] as $key => $new) {
+                if ($new !== setting($key)) {
+                    $changed[] = $key;
+                }
+                set_setting($key, $new);
+            }
+        }
+    }
     foreach ($jsonKeys as $key) {
         if (isset($_POST[$key])) {
             $raw = trim((string) $_POST[$key]);
@@ -517,6 +538,24 @@ $anHere = pp_is_hub() ? $anNetwork : pp_setting_for_site(current_site_id(), 'age
       </div>
     </div>
     <p class="help">Paste the embed code your ad or analytics provider gives you. Empty slots render nothing — no placeholder ever shows to readers.</p>
+    <?php if (!pp_is_hub()): ?>
+    <input type="hidden" name="adsense_marker" value="1">
+    <div class="formgrid">
+      <div>
+        <label for="adsense_client">Google AdSense · publisher ID</label>
+        <input type="text" id="adsense_client" name="adsense_client" class="mono" value="<?= e(setting('adsense_client')) ?>" placeholder="ca-pub-0000000000000000" style="max-width:280px">
+        <p class="help">With an ID saved, every public page names the account so Google can verify this paper, and <a href="/ads.txt" target="_blank">/ads.txt</a> carries Google's line by itself. This paper's address must also be added as a site in the AdSense account.</p>
+      </div>
+      <div>
+        <label for="adsense_enabled">Google AdSense · ads</label>
+        <select id="adsense_enabled" name="adsense_enabled" style="max-width:280px">
+          <option value=""<?= setting('adsense_enabled') === '1' ? '' : ' selected' ?>>Off</option>
+          <option value="1"<?= setting('adsense_enabled') === '1' ? ' selected' : '' ?>>On — Google places ads on this paper's pages</option>
+        </select>
+        <p class="help">On loads Google's auto ads on fronts, section pages and stories, never on the sign-in, tips, search, newsletter sign-up or error pages. The default privacy page then says so; a paper with its own privacy text must say so itself. Ads sold directly and through the media desk keep their own slots above.</p>
+      </div>
+    </div>
+    <?php endif; ?>
   </div>
 
   <p style="margin-top:20px"><button class="btn" type="submit">Save the settings</button></p>

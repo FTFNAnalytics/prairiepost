@@ -181,6 +181,9 @@ function standard_card(array $p, array $o = []): string
  *   private (bool) — a page that takes credentials (the newsroom sign-in):
  *       always noindex, and never the pasted analytics snippet, so no
  *       third-party script runs beside a password field;
+ *   no_ads (bool) — a page with no article content (a form, search
+ *       results, a confirmation): Google's ad script is not loaded on it.
+ *       Error pages (status 400 and up) are treated the same without it;
  *   styles (list) — extra first-party stylesheets, /assets/css/<name>.css only.
  */
 function page_header(array $meta = [], string $activeDesk = ''): void
@@ -258,7 +261,7 @@ if ($ppHasChrome && is_file(PP_ROOT . '/assets/css/' . $ppCssFile . '.css')): ?>
 <script type="application/ld+json"><?= pp_json_for_html($meta['jsonld']) ?></script>
 <?php endif; ?>
 <?php $analytics = $private ? '' : setting('analytics_code'); if ($analytics !== '') { echo $analytics . "\n"; } ?>
-</head>
+<?= pp_adsense_head_html($private, !empty($meta['no_ads']) || (int) http_response_code() >= 400) ?></head>
 <body class="<?= trim((pp_chrome('cards') === 'panel' ? 'cards-panel ' : '') . ($ppHasChrome ? ($ppTpl === 'echo-v3' ? 't-dark' : 't-' . $ppTpl) : '')) ?>">
 <a class="pp-meta" href="#content" style="position:absolute;left:-9999px" onfocus="this.style.left='8px';this.style.top='8px'" onblur="this.style.left='-9999px'">Skip to the news</a>
 

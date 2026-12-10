@@ -15,6 +15,9 @@ $heading = trim((string) setting('privacy_heading', '')) ?: $defaultHeading;
 $body = trim((string) setting('privacy_body', ''));
 $officer = trim((string) setting('privacy_officer', '')) ?: trim((string) setting('contact_email', ''));
 $hasAnalytics = trim((string) setting('analytics_code', '')) !== '';
+// Google's ads are named in the default text whenever they are switched on,
+// and the "no tracker is active" sentence is never printed beside them.
+$hasAds = pp_adsense_enabled();
 
 if ($body === '') {
     if ($isFr) {
@@ -23,7 +26,10 @@ if ($body === '') {
             : '<p>Pour toute question relative à la protection des renseignements personnels (Loi 25 du Québec et LPRPDE), communiquez avec la rédaction par notre <a href="' . e(url('contact')) . '">page de contact</a>.</p>';
         $analyticsLine = $hasAnalytics
             ? '<p><strong>Mesure d’audience :</strong> ce journal utilise un outil de mesure d’audience afin de comprendre les sujets lus et d’améliorer sa couverture. Vous pouvez bloquer les témoins dans les paramètres de votre navigateur.</p>'
-            : '<p><strong>Mesure d’audience :</strong> aucune trousse de suivi publicitaire ou analytique tierce n’est active sur ce site à l’heure actuelle.</p>';
+            : ($hasAds ? '' : '<p><strong>Mesure d’audience :</strong> aucune trousse de suivi publicitaire ou analytique tierce n’est active sur ce site à l’heure actuelle.</p>');
+        if ($hasAds) {
+            $analyticsLine .= '<p><strong>Publicité :</strong> ce journal affiche des publicités diffusées par Google. Google et ses partenaires peuvent utiliser des témoins ou des identifiants semblables pour diffuser et mesurer les annonces, y compris des annonces fondées sur vos centres d’intérêt. Vous pouvez gérer la personnalisation des annonces à <a href="https://adssettings.google.com/">adssettings.google.com</a>, et lire comment Google utilise les renseignements des sites qui font appel à ses services à <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>';
+        }
         $body = '<p>' . e($siteTitle) . ' respecte la vie privée de ses lecteurs et limite la collecte de renseignements personnels au strict nécessaire.</p>'
             . '<h2>Infolettre</h2>'
             . '<p>Lorsque vous vous abonnez à notre infolettre, nous conservons uniquement votre adresse courriel pour vous envoyer nos éditions. Chaque envoi contient un lien de désabonnement en un clic.</p>'
@@ -40,7 +46,10 @@ if ($body === '') {
             : '<p>To request access to, correction of, or deletion of personal information held by ' . e($siteTitle) . ', reach the newsroom through our <a href="' . e(url('contact')) . '">contact page</a>.</p>';
         $analyticsLine = $hasAnalytics
             ? '<p><strong>Analytics:</strong> This paper uses third-party audience analytics to understand readership and improve local coverage. You can restrict cookies or tracking in your browser settings.</p>'
-            : '<p><strong>Analytics:</strong> This paper does not currently run third-party audience tracking scripts on public pages.</p>';
+            : ($hasAds ? '' : '<p><strong>Analytics:</strong> This paper does not currently run third-party audience tracking scripts on public pages.</p>');
+        if ($hasAds) {
+            $analyticsLine .= '<p><strong>Advertising:</strong> This paper shows advertising served by Google. Google and its partners may use cookies or similar identifiers to show and measure ads, including ads based on your interests. You can manage ad personalisation at <a href="https://adssettings.google.com/">adssettings.google.com</a>, and read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>';
+        }
         $body = '<p>' . e($siteTitle) . ' respects reader privacy and collects only the personal information needed to publish and deliver our journalism.</p>'
             . '<h2>Newsletter subscriptions</h2>'
             . '<p>When you subscribe to our newsletter, we store your email address solely to deliver editions. Every email includes a one-click unsubscribe link.</p>'

@@ -48,6 +48,7 @@ page_header([
     'title'       => pp_t('Send a tip'),
     'description' => sprintf(pp_t('Tell the editors of %s what you know. Tips go straight to the newsroom.'), $paper),
     'canonical'   => site_url() . '/tips',
+    'no_ads'      => true,
 ], 'tips');
 ?>
 <div class="pagehead wrap">
