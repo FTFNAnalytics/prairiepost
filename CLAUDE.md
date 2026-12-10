@@ -267,9 +267,22 @@ holding a capability it should not have.
   - Not rolled: #103 (the search-engine switch) and #108 (icon URLs on
     the hand-written blocks). Their brief is
     `docs/briefs/roll-f07735dd1e3d.md`.
-- **Google AdSense, per paper — the AdSense PR (10 Dec), not merged, not
+- **10 Dec, read on the box: production is on `500b2e0862d1`, at schema
+  30.** Its `.pp-roll-complete` is dated 7 Dec, 00:16 UTC. Where a bullet
+  below disagrees, this one is newer.
+  - 38 blocks: 37 papers on `-shared` and the hub on `-civismedia`.
+  - **37 papers are open to search engines** (`indexing_enabled` is `1`
+    on 37 sites). Only the hub's front says `noindex`. Every earlier
+    bullet that says no paper is open is out of date.
+  - No brief in `docs/briefs/` records that roll, or any roll after
+    `roll-e73f99ec90c9.md`. Their reports haven't reached this file.
+  - `/ads.txt` answers 404 from the application on all 38 hosts, and no
+    paper has an `ads_txt` text.
+- **Google AdSense, per paper — MERGED (10 Dec, #140, at `c449a6f`), not
   rolled.** The owner's order: build the small version of what Rockies
-  Report runs.
+  Report runs. **The roll brief is `docs/briefs/roll-c449a6fa8a29.md`:**
+  code-only from `500b2e0862d1` (two commits, schema stays 30, no block
+  edit). Its A-step commands were run on the box, read-only, on 10 Dec.
   - Two settings on a paper's own Settings page, under "Advertising &
     analytics": `adsense_client` (stored only when it reads `ca-pub-` and
     digits) and `adsense_enabled` (refused without an id). Both default
