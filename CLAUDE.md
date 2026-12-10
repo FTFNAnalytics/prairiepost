@@ -267,6 +267,37 @@ holding a capability it should not have.
   - Not rolled: #103 (the search-engine switch) and #108 (icon URLs on
     the hand-written blocks). Their brief is
     `docs/briefs/roll-f07735dd1e3d.md`.
+- **Google AdSense, per paper — the AdSense PR (10 Dec), not merged, not
+  rolled.** The owner's order: build the small version of what Rockies
+  Report runs.
+  - Two settings on a paper's own Settings page, under "Advertising &
+    analytics": `adsense_client` (stored only when it reads `ca-pub-` and
+    digits) and `adsense_enabled` (refused without an id). Both default
+    off, and no paper has either.
+  - An id alone names the account in every public page's `<head>`
+    (`google-adsense-account`) and writes Google's line into `/ads.txt`,
+    ahead of any pasted lines. So `/ads.txt` stops being 404 on a paper
+    the moment it has an id.
+  - Switched on, `page_header()` loads Google's script after the page
+    has loaded (`pp_adsense_head_html()`, `app/helpers.php`). Google's
+    auto ads choose placement; no template gained a slot, and `ad_slot()`
+    and the media desk's placements are untouched.
+  - Never on a page that says `'no_ads' => true` (tips, search, the
+    newsletter sign-up and its confirmations), on an error page, on the
+    sign-in page, or on the hub. A new page with no article content
+    passes `no_ads` too.
+  - The default privacy text says advertising is shown, in English and
+    French, and drops "no tracker is active". A paper with its own
+    `privacy_body` must say so itself.
+  - There is no consent banner. Google's own consent message is switched
+    on in the AdSense account, not here. The owner has put the network's
+    consent work on hold, so leave the French papers off until it
+    resumes.
+  - Each paper's address must be added as a site in the AdSense account
+    and approved there; a paper still closed to search engines will not
+    pass that review.
+  - No schema step, no new route, no server step: code-only, it rides
+    any roll. `tests/adsense.test.php` holds it.
 - **30 Nov (later), checked from outside: the `8421a9a` roll has run.**
   It carries #111–#115 and #120 (the notes lane). Where a bullet below
   calls those "not rolled", this one is newer.

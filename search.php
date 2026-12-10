@@ -20,7 +20,7 @@ if ($q !== '') {
 // Words through pp_t(), in the paper's language; the reader's query goes
 // through e(). French counts zero in the singular ("0 article").
 $one = pp_lang() === 'fr' ? $total <= 1 : $total === 1;
-page_header(['title' => $q !== '' ? sprintf(pp_t('Search: %s'), $q) : pp_t('Search the archive'), 'keep_query' => true]);
+page_header(['title' => $q !== '' ? sprintf(pp_t('Search: %s'), $q) : pp_t('Search the archive'), 'keep_query' => true, 'no_ads' => true]);
 ?>
 
 <div class="pagehead wrap">
