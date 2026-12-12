@@ -1,5 +1,7 @@
 # CivisMedia control room and Canadian network
 
+Read the [shared master plan](https://github.com/FTFNAnalytics/masterplan), [builder instructions](https://github.com/FTFNAnalytics/masterplan/blob/main/AGENTS.md) and [acceptance checks](https://github.com/FTFNAnalytics/masterplan/blob/main/CHECKS.md) first. AugurWell owns regulatory collection coordination, record history and the [evidence exchange contract](https://github.com/FTFNAnalytics/augurwell/tree/main/contracts/evidence-packet). Preserve local decisions and release controls.
+
 Planning baseline · 2026-12-11 · Proposed work unless marked existing. This file coordinates work across tools. Read CLAUDE.md, applicable AGENTS.md, accepted decisions and the code on the target branch first. Keep deployment runbooks and credentials out of this file.
 
 ## How to coordinate changes
@@ -41,8 +43,12 @@ Queue approved variants with a unique key per placement, revision, account and s
 
 Combine query growth, high impressions with weak CTR, near rankings, local gaps, seasonal demand, wire, government records and comparable papers. Search Console reflects observed visibility only. Group duplicates and check for existing coverage first. Start with weights of 25 demand, 20 local relevance, 15 growth, 15 search potential, 10 historical results, 10 gap and 5 source availability. Show missing inputs. Keep public-interest stories visible independently.
 
-Each card needs links, dates, evidence, local angle, suggested update or new story, confidence, owner and actions to assign, dismiss or revisit. Measure accepted briefs and subsequent results. Export only cleared public evidence to Pantheon with stable event ID, revision, public URL, source, geography, language, publication/event dates and retrieval timestamp. Exclude newsroom drafts, reader records, client context and private analytics.
+Each card needs links, dates, evidence, local angle, suggested update or new story, confidence, owner and actions to assign, dismiss or revisit. Measure accepted briefs and subsequent results. AugurWell delivers regulatory evidence independently to Pantheon. Only cleared public links may supplement research. Exclude newsroom drafts, reader records, client context and private analytics.
+
+### AugurWell desk intake
+
+Follow [NEWS](https://github.com/FTFNAnalytics/augurwell/blob/main/docs/ecosystem/08-civispress.md). Validate destination, public routing scope, eligibility and allowed access. Map delivery key to external_id. Enforce draft-only intake on the server even on wire desks and image upload. Reconcile returned draft IDs. Retries must yield the same receipt. Link corrections to assignments and flag affected editions. Never forward private receipts or auto-publish. Keep search demand separate from government evidence.
 
 ## C6 · Expansion and release
 
-Add the [US adapter](https://github.com/FTFNAnalytics/USMedia/blob/main/codex.md), government leads, launch checks, origin canonical controls, advertising yield, subscriber conversions and per-paper costs. Reconcile with verified revenue statements. Test off-switches and permissions before expanding. See [Pantheon brief requirements](https://github.com/FTFNAnalytics/pantheon/blob/main/codex.md). Do not migrate live papers as a prerequisite.
+Add the [US adapter](https://github.com/FTFNAnalytics/USMedia/pull/234), government leads, launch checks, origin canonical controls, advertising yield, subscriber conversions and per-paper costs. Reconcile with verified revenue statements. Test off-switches and permissions before expanding. See [Pantheon brief requirements](https://github.com/FTFNAnalytics/pantheon/blob/main/codex.md). Do not migrate live papers as a prerequisite.
