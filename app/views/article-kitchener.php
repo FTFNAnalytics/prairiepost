@@ -1,71 +1,23 @@
 <?php
-/**
- * The Kitchener Chronicle — article page (design pkg plate 05).
- * Included by article.php after page_header(); $post is resolved.
- *
- * Share rail, kicker, headline, italic dek, byline row between
- * hairlines, sketch figure, 66ch body with the gold pull quote, the
- * provenance box for agent filings, related titles over a navy rule,
- * and the navy newsletter card in the aside.
- */
-$kcRelated = !empty($post['category_id'])
-    ? posts_in_category((int) $post['category_id'], 3, [(int) $post['id']])
-    : [];
-$kcMail = 'mailto:?subject=' . rawurlencode((string) $post['title'])
-        . '&body=' . rawurlencode($canonical);
+/* The Kitchener Chronicle — article page (Toronto Telegraph style, Dec 2026). */
 ?>
-
-<div class="kc-art in">
-  <div class="cols">
-    <aside class="kc-share" aria-label="Share">
-      <span class="lbl">Share</span>
-      <a href="<?= e($kcMail) ?>">Email</a>
-      <a href="#" onclick="window.print();return false">Print</a>
-    </aside>
-
-    <article>
-      <?php if ($post['category_name']): ?>
-      <span class="kc-kicker" style="margin-bottom:14px"><?= e(pp_desk_label($post['category_slug'], $post['category_name'])) ?></span>
-      <?php endif; ?>
-      <h1><?= e($post['title']) ?></h1>
-      <?php if ($post['lede']): ?><p class="dek"><?= e($post['lede']) ?></p><?php endif; ?>
-      <div class="byrow">
-        <?php if ($post['byline']): ?><span class="who">By <?= e($post['byline']) ?></span><span>&middot;</span><?php endif; ?>
-        <span>Published <?= e(pp_date_long(strtotime((string) $post["published_at"]))) ?></span>
-        <span>&middot;</span><span><?= e(read_minutes($post)) ?> min read</span>
-      </div>
-
-      <figure class="lede-fig"><img src="<?= e(kc_art($post)) ?>" alt=""></figure>
-      <?php if ($post['image'] && $post['dateline']): ?><figcaption style="margin-bottom:32px"><?= e($post['dateline']) ?>. <span>Sketch: Chronicle graphics</span></figcaption><?php endif; ?>
-
-      <div class="kc-body">
-        <?= sanitize_html((string) $post['body']) ?>
-      </div>
-
-      <?php if ($kcRelated): ?>
-      <div class="kc-related">
-        <span class="kc-kicker">More on this desk</span>
-        <?php foreach ($kcRelated as $p): ?>
-        <h2><a href="<?= e(post_href($p)) ?>"><?= e($p['title']) ?></a></h2>
-        <?php endforeach; ?>
-      </div>
-      <?php endif; ?>
-    </article>
-
-    <aside class="kc-aside">
-      <div class="kc-topics">
-        <h2>In this story</h2>
-        <p><?= e(implode(' · ', array_filter([
-            $post['dateline'] ?: null,
-            pp_desk_label($post['category_slug'], $post['category_name']) ?: null,
-            'Waterloo Region',
-        ]))) ?></p>
-      </div>
-      <div class="kc-nlcard">
-        <span class="kc-kicker"><?= e(setting('newsletter_heading', 'The Morning Chronicle')) ?></span>
-        <div class="pitch"><?= e(setting('newsletter_copy', 'The region in six items, by 6 a.m.')) ?></div>
-        <a class="go" href="<?= e(url('newsletter/')) ?>">Sign up free</a>
-      </div>
-    </aside>
-  </div>
+<div class="kn-wrap">
+  <article class="kn-article">
+    <?php if (!empty($post['category_slug'])): ?><a class="kn-chip" href="<?= e(url('desk/' . $post['category_slug'])) ?>"><?= e(pp_desk_label((string) $post['category_slug'], (string) ($post['category_name'] ?: 'Local'))) ?></a><?php endif; ?>
+    <h1><?= e($post['title']) ?></h1>
+    <?php if (!empty($post['lede'])): ?><p class="lede"><?= e($post['lede']) ?></p><?php endif; ?>
+    <div class="kn-byline"><?= dateline($post) ?> &middot; <?= e(max(1, (int) ceil(str_word_count(strip_tags((string) $post['body'])) / 220))) ?> min read</div>
+    <?php if (!empty($post['correction'])): ?>
+      <div class="kn-corr" role="note"><strong><?= e('Correction') ?><?php if (!empty($post['corrected_at'])): ?> (<?= e(pp_date('M j, Y', strtotime((string) $post['corrected_at']))) ?>)<?php endif; ?>:</strong> <?= e($post['correction']) ?></div>
+    <?php endif; ?>
+    <?= story_photo($post, true) ?>
+    <div class="body"><?= sanitize_html((string) $post['body']) ?></div>
+    <?php if (function_exists('pp_article_sources_html')): echo pp_article_sources_html((int) $post['id']); endif; ?>
+  </article>
+  <?php $relList = related_posts($post['category_id'] ? (int) $post['category_id'] : null, (int) $post['id']); ?>
+  <?php if ($relList): ?>
+  <section class="kn-related"><div class="kn-ttl"><h2><?= e('More from the Chronicle') ?></h2></div>
+    <?php foreach ($relList as $r): ?><article class="kn-row noart"><div><h3><a href="<?= e(url('story/' . $r['slug'])) ?>"><?= e($r['title']) ?></a></h3><?php if (!empty($r['lede'])): ?><p><?= e(excerpt($r['lede'], 130)) ?></p><?php endif; ?><span class="meta"><?= dateline($r) ?></span></div></article><?php endforeach; ?>
+  </section>
+  <?php endif; ?>
 </div>
