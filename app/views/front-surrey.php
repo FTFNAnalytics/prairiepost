@@ -1,55 +1,47 @@
 <?php
-/* Surrey Standard — front page (foundation build). $hero resolved by
-   index.php: lead left, latest rail right, then desk bands. Renders the
-   empty state cleanly — this paper launches with zero stories. */
-$ssSeen = $hero ? [(int) $hero['id']] : [];
-$ssRail = latest_posts(7, $ssSeen);
-$ssSeen = array_merge($ssSeen, array_column($ssRail, 'id'));
+/* The Surrey Standard — front page (Toronto Telegraph style, Dec 2026). */
+$seen = $hero ? [(int) $hero['id']] : [];
+$grid = latest_posts(3, $seen);
+$seen = array_merge($seen, array_column($grid, 'id'));
+$more = latest_posts(6, $seen);
+$trend = latest_posts(5, []);
+$wLine = array_pad(explode('|', pp_weather_line()), 2, '');
+$chip = static function (array $pItem): string {
+    $sl = (string) ($pItem['category_slug'] ?? '');
+    if (in_array($sl, ['development', 'opinion'], true)) return 'ss-chip ss-chip--acc';
+    if (in_array($sl, ['city-hall', 'education', 'sports'], true)) return 'ss-chip ss-chip--sec';
+    return 'ss-chip';
+};
 ?>
-<div class="ss-wrap">
-  <?php if (!$hero && !$ssRail): ?>
-  <div class="ss-front" style="grid-template-columns:1fr">
-    <div class="ss-empty">The first edition is being set. The newsroom signs in at <a href="/admin/">/admin/</a> and files the first story.</div>
-  </div>
-  <?php else: ?>
-  <div class="ss-front">
-    <div class="ss-lead">
-      <?php if ($hero): ?>
-      <span class="ss-kick"><?= e($hero['category_name'] ?: 'Top story') ?></span>
-      <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-      <?php if ($hero['lede']): ?><p class="standfirst"><?= e($hero['lede']) ?></p><?php endif; ?>
-      <p class="ss-byline"><?= dateline($hero) ?></p>
-      <?= story_photo($hero) ?>
-      <?php endif; ?>
-    </div>
-    <aside class="ss-rail">
-      <h2>Latest News</h2>
-      <?php foreach ($ssRail as $p): ?>
-      <div class="item">
-        <span class="ss-kick"><?= e(pp_desk_label((string) $p['category_slug'], (string) $p['category_name'])) ?></span>
-        <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-      </div>
-      <?php endforeach; ?>
-      <?php if (!$ssRail): ?><div class="item" style="color:var(--ss-muted);font-size:14px">Nothing filed yet.</div><?php endif; ?>
-    </aside>
-  </div>
-  <?php endif; ?>
-
-  <div class="ss-desks">
-    <div class="ss-deskband">
-      <?php foreach (array_slice(pp_nav_categories(), 0, 3) as $cat): ?>
-      <section>
-        <div class="ss-deskhead">
-          <h2><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></h2>
-          <a href="<?= e(url('desk/' . $cat['slug'])) ?>">All &rarr;</a>
-        </div>
-        <?php $ssPosts = posts_in_category((int) $cat['id'], 3, $ssSeen); ?>
-        <?php foreach ($ssPosts as $p): ?>
-        <div class="ss-card"><h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3></div>
-        <?php endforeach; ?>
-        <?php if (!$ssPosts): ?><div class="ss-card" style="color:var(--ss-muted);font-size:13px">Nothing on this desk yet.</div><?php endif; ?>
-      </section>
-      <?php endforeach; ?>
-    </div>
+<?php if (!$hero): ?>
+<div class="ss-wrap" style="padding-top:24px"><div class="ss-empty"><?= e(pp_t('Nothing filed yet.')) ?></div></div>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
+<div class="ss-hero">
+  <?php if ($heroImg !== ''): ?><img class="bg" src="<?= e($heroImg) ?>" alt=""><?php endif; ?>
+  <div class="scrim"></div>
+  <div class="pad">
+    <span class="kick"><?= e(pp_t(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Surrey News')))) ?></span>
+    <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
+    <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
+    <a class="ss-btn" href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e(pp_t('Read the Story')) ?> &rarr;</a>
   </div>
 </div>
+<?php endif; ?>
+<?php if ($hero): ?>
+<div class="ss-wrap"><div class="ss-home">
+  <div>
+    <div class="ss-ttl"><h2><?= e(pp_t('Featured')) ?></h2></div>
+    <?php if ($grid): ?><div class="ss-grid">
+      <?php foreach ($grid as $pItem): ?><article class="ss-card<?= $pItem['image'] ? '' : ' noart' ?>"><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?><div class="txt"><span class="<?= $chip($pItem) ?>"><?= e(pp_t(pp_desk_label((string) $pItem['category_slug'], (string) ($pItem['category_name'] ?: 'Surrey News')))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 95)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div></article><?php endforeach; ?>
+    </div><?php endif; ?>
+    <?php if ($more): ?><div class="ss-ttl"><h2><?= e(pp_t('More top stories')) ?></h2></div>
+      <?php foreach ($more as $pItem): ?><article class="ss-row<?= $pItem['image'] ? '' : ' noart' ?>"><div><span class="<?= $chip($pItem) ?>"><?= e(pp_t(pp_desk_label((string) $pItem['category_slug'], (string) $pItem['category_name']))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 135)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?></article><?php endforeach; ?>
+    <?php endif; ?>
+  </div>
+  <aside class="ss-rail">
+    <?php if (pp_weather_line() !== ''): ?><div class="ss-box ss-weather"><div class="hd"><h3>Surrey Weather</h3><span>ECCC</span></div><div class="now"><span class="temp"><?= e(trim($wLine[0])) ?></span><span class="cond"><?= e(trim($wLine[1])) ?></span></div><div class="src"><?= pp_weather_source_html() ?></div></div><?php endif; ?>
+    <?php if ($trend): ?><div class="ss-box ss-trend"><div class="hd"><h3><?= e(pp_t('Trending now')) ?></h3><span>Surrey</span></div><ol><?php $n = 0; foreach ($trend as $pItem): $n++; ?><li><span class="n"><?= $n ?></span><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></li><?php endforeach; ?></ol></div><?php endif; ?>
+    <div class="ss-subbox"><div class="kick">Weekday Morning Edition</div><h3><?= e(setting('newsletter_heading', 'Stay in the Know')) ?></h3><p><?= e(setting('newsletter_copy', 'Surrey City Hall, transit, development, schools and community reporting every weekday morning.')) ?></p><a class="ss-btn" href="<?= e(url('newsletter/')) ?>"><?= e(pp_t('Subscribe')) ?></a></div>
+  </aside>
+</div></div>
+<?php endif; ?>
