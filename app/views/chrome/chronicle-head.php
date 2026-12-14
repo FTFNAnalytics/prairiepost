@@ -1,38 +1,23 @@
-<div class="kc-strip">
-  <div class="wrap">
-    <div class="grp">
-      <span><?= e(pp_date('l, j F Y')) ?><?= pp_weather_text() !== '' ? ' · ' . pp_weather_link(e(pp_weather_text()), 'pp-wx') : '' ?></span>
-    </div>
-    <div class="grp">
-      <?php if (pp_breaking_live()): ?>
-      <a href="<?= e(setting('breaking_url')) ?>"><strong><?= e(setting('breaking_label')) ?></strong></a>
-      <?php endif; ?>
-      <a href="<?= e(url('tips')) ?>">Tips line</a>
-      <a href="<?= e(url('newsletter/')) ?>">Newsletters</a>
-      <a href="/admin/">Sign in</a>
-    </div>
-  </div>
-</div>
-<header class="kc-head">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="<?= e($siteTitle) ?> — front page">
-      <img src="<?= e(site_asset('bear-crest.png')) ?>" alt="">
-      <span>
-        <span class="t1"><?= e($siteTitle) ?></span>
-        <span class="t2"><?= e($tagline) ?></span>
-      </span>
-    </a>
-    <div class="acts">
-      <a class="kc-btn kc-btn--ghost" href="<?= e(url('corrections')) ?>">Corrections</a>
-      <a class="kc-btn kc-btn--mint" href="<?= e(url('subscribe')) ?>">Subscribe</a>
-    </div>
-  </div>
-</header>
-<nav class="kc-nav" aria-label="Desks">
-  <div class="wrap">
+<?php
+/* The Kermode Chronicle — masthead chrome (Toronto Telegraph style, Dec 2026). */
+$w = pp_weather_line();
+?>
+<div class="kc-util"><div class="in">
+  <div><span class="badge">COAST · INTERIOR · BC</span><span class="sep">|</span><span><?= e(pp_date('l, F j, Y')) ?></span><?php if ($w !== ''): ?><span class="sep">|</span><span><?= pp_weather_link(e(str_replace('|', ' · ', $w)), 'pp-wx') ?></span><?php endif; ?></div>
+  <div><a href="<?= e(url('tips')) ?>">Send a tip</a><span class="sep">·</span><a href="<?= e(url('about')) ?>">About</a><span class="sep">·</span><a href="<?= e(url('search')) ?>">Search</a><span class="sep">·</span><a href="/admin/">Sign in</a></div>
+</div></div>
+<header class="kc-head"><div class="in">
+  <a class="kc-lock" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
+    <img src="<?= e(site_asset('bear-crest.png')) ?>" alt="" width="54" height="54">
+    <span class="kc-name"><span class="top">Kermode</span><span class="mid">Chronicle</span><span class="sub"><?= e($tagline ?: 'Reporting from the coast and the interior') ?></span></span>
+  </a>
+  <nav class="kc-nav" aria-label="Sections">
     <?php foreach (pp_nav_categories() as $cat): ?>
-    <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e($cat['name']) ?></a>
+    <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
     <?php endforeach; ?>
-    <a class="sp" href="<?= e(url('search')) ?>">Search</a>
-  </div>
-</nav>
+    <a class="kc-sub-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a>
+  </nav>
+</div></header>
+<?php if (pp_breaking_live()): ?>
+<div class="kc-breaking"><div class="in"><span class="tag">Breaking</span><a href="<?= e(setting('breaking_url')) ?>"><?= e(setting('breaking_label')) ?></a></div></div>
+<?php endif; ?>

@@ -1,35 +1,23 @@
-<div class="ga-strip">
-  <div class="wrap">
-    <div class="grp">
-      <span><?= e(pp_date('l, F j, Y')) ?></span>
-      <?= pp_weather_link(e(pp_weather_text())) ?>
-    </div>
-    <div class="grp">
-      <?php if (pp_breaking_live()): ?>
-      <a class="hot" href="<?= e(setting('breaking_url')) ?>"><?= e(setting('breaking_label')) ?></a>
-      <?php endif; ?>
-      <a href="<?= e(url('tips')) ?>">Send a tip</a>
-      <a href="<?= e(url('corrections')) ?>">Corrections</a>
-      <a href="<?= e(url('newsletter/')) ?>">Newsletters</a>
-    </div>
-  </div>
-</div>
-<header class="ga-head">
-  <div class="wrap">
-    <a class="logo" href="/" aria-label="<?= e($siteTitle) ?> — front page">
-      <img src="<?= e(site_asset('logo-header.png')) ?>" alt="<?= e($siteTitle) ?>">
-    </a>
-    <div class="acts">
-      <a class="lnk" href="<?= e(url('search')) ?>">Search</a>
-      <a class="ga-btn ga-btn--ghost" href="<?= e(url('tips')) ?>">Send a tip</a>
-      <a class="ga-btn ga-btn--solid" href="<?= e(url('subscribe')) ?>">Get the newsletter</a>
-    </div>
-  </div>
-</header>
-<nav class="ga-nav" aria-label="Desks">
-  <div class="wrap">
+<?php
+/* Grande Prairie Gazette — masthead chrome (Toronto Telegraph style, Dec 2026). */
+$w = pp_weather_line();
+?>
+<div class="ga-util"><div class="in">
+  <div><span class="badge">GRANDE PRAIRIE · PEACE COUNTRY · AB</span><span class="sep">|</span><span><?= e(pp_date('l, F j, Y')) ?></span><?php if ($w !== ''): ?><span class="sep">|</span><span><?= pp_weather_link(e(str_replace('|', ' · ', $w)), 'pp-wx') ?></span><?php endif; ?></div>
+  <div><a href="<?= e(url('tips')) ?>">Send a tip</a><span class="sep">·</span><a href="<?= e(url('about')) ?>">About</a><span class="sep">·</span><a href="<?= e(url('search')) ?>">Search</a><span class="sep">·</span><a href="/admin/">Sign in</a></div>
+</div></div>
+<header class="ga-head"><div class="in">
+  <a class="ga-lock" href="<?= e(url('')) ?>" aria-label="<?= e($siteTitle) ?> — front page">
+    <img src="<?= e(site_asset('mark.svg')) ?>" alt="" width="50" height="50">
+    <span class="ga-name"><span class="top">Grande Prairie</span><span class="mid">Gazette</span><span class="sub"><?= e($tagline ?: "Peace Country's daily") ?></span></span>
+  </a>
+  <nav class="ga-nav" aria-label="Sections">
     <?php foreach (pp_nav_categories() as $cat): ?>
-    <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e($cat['name']) ?></a>
+    <a href="<?= e(url('desk/' . $cat['slug'])) ?>"<?= $activeDesk === $cat['slug'] ? ' aria-current="page"' : '' ?>><?= e(pp_desk_label($cat['slug'], $cat['name'])) ?></a>
     <?php endforeach; ?>
-  </div>
-</nav>
+    <a class="ga-sub-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a>
+  </nav>
+</div></header>
+<?php if (pp_breaking_live()): ?>
+<div class="ga-breaking"><div class="in"><span class="tag">Breaking</span><a href="<?= e(setting('breaking_url')) ?>"><?= e(setting('breaking_label')) ?></a></div></div>
+<?php endif; ?>
