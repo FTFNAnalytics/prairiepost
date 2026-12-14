@@ -1,170 +1,47 @@
 <?php
-/**
- * The chronicle front page (chrome.template = "chronicle").
- * Included by index.php after page_header(); $hero is already resolved.
- *
- * Full-bleed photo hero → second lead + Latest rail + Field Notes →
- * three-up cards → the Coast Report band (newsletter) → Opinion and
- * Communities columns. The hero backdrop is the featured story's image,
- * falling back to the site's og-default brand card.
- */
-
-$shown = $hero ? [(int) $hero['id']] : [];
-$lead2 = latest_posts(1, $shown);
-$lead2 = $lead2 ? $lead2[0] : null;
-if ($lead2) {
-    $shown[] = (int) $lead2['id'];
-}
-$latest = latest_posts(5, $hero ? [(int) $hero['id']] : []);
-$cards = latest_posts(3, $shown);
-$shown = array_merge($shown, array_map('intval', array_column($cards, 'id')));
-
-$catBySlug = [];
-foreach (categories_all() as $c) {
-    $catBySlug[$c['slug']] = $c;
-}
-$opinion = isset($catBySlug['opinion']) ? posts_in_category((int) $catBySlug['opinion']['id'], 2, $shown) : [];
-$communities = isset($catBySlug['communities']) ? posts_in_category((int) $catBySlug['communities']['id'], 4, $shown) : [];
-
-$chrome = pp_brand_file()['chrome'] ?? [];
-$notesLabel = is_string($chrome['field_notes_label'] ?? null) && $chrome['field_notes_label'] !== '' ? $chrome['field_notes_label'] : 'Field notes';
-$notesLink = is_string($chrome['field_notes_link'] ?? null) && $chrome['field_notes_link'] !== '' ? $chrome['field_notes_link'] : 'Read more →';
-$notesText = setting('field_notes_text');
-$notesUrl = setting('field_notes_url');
-$heroBg = $hero && $hero['image'] ? $hero['image'] : site_asset('og-default.png');
-
-$kick = function (array $p): string {
-    if (empty($p['category_name'])) {
-        return '';
-    }
-    return '<a class="kc-kick kc-caps" href="' . e(url('desk/' . $p['category_slug'])) . '">' . e($p['category_name']) . '</a>';
+/* The Kermode Chronicle — front page (Toronto Telegraph style, Dec 2026). */
+$seen = $hero ? [(int) $hero['id']] : [];
+$grid = latest_posts(3, $seen);
+$seen = array_merge($seen, array_column($grid, 'id'));
+$more = latest_posts(6, $seen);
+$trend = latest_posts(5, []);
+$wLine = array_pad(explode('|', pp_weather_line()), 2, '');
+$chip = static function (array $pItem): string {
+    $sl = (string) ($pItem['category_slug'] ?? '');
+    if ($sl === 'resources' || $sl === 'interior' || $sl === 'opinion') return 'kc-chip kc-chip--acc';
+    if ($sl === 'wildlife' || $sl === 'climate' || $sl === 'coast') return 'kc-chip kc-chip--sec';
+    return 'kc-chip';
 };
 ?>
-
-<?php if ($hero): ?>
-<section class="kc-hero" style="background-image:url('<?= e($heroBg) ?>')">
-  <div class="inner">
-    <?php if (!empty($hero['category_name'])): ?>
-    <a class="kick kc-caps" href="<?= e(url('desk/' . $hero['category_slug'])) ?>"><?= e($hero['category_name']) ?></a>
-    <?php endif; ?>
+<?php if (!$hero): ?>
+<div class="kc-wrap" style="padding-top:24px"><div class="kc-empty">Nothing filed yet — the newsroom is on it.</div></div>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
+<div class="kc-hero">
+  <?php if ($heroImg !== ''): ?><img class="bg" src="<?= e($heroImg) ?>" alt=""><?php endif; ?>
+  <div class="scrim"></div>
+  <div class="pad">
+    <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'Environment'))) ?></span>
     <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-    <?php if ($hero['lede']): ?><p class="dek"><?= e($hero['lede']) ?></p><?php endif; ?>
-    <p class="by"><?= dateline($hero) ?></p>
+    <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
+    <a class="kc-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
   </div>
-</section>
+</div>
 <?php endif; ?>
-
-<div class="kc-front">
-  <div class="kc-main">
-    <?php if (!$hero && !$lead2): ?>
-    <div class="empty">No stories published yet. The newsroom signs in at <a href="/admin/">/admin/</a> and files the first one.</div>
+<?php if ($hero): ?>
+<div class="kc-wrap"><div class="kc-home">
+  <div>
+    <div class="kc-ttl"><h2>Featured</h2></div>
+    <?php if ($grid): ?><div class="kc-grid">
+      <?php foreach ($grid as $pItem): ?><article class="kc-card<?= $pItem['image'] ? '' : ' noart' ?>"><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?><div class="txt"><span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) ($pItem['category_name'] ?: 'Environment'))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 95)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div></article><?php endforeach; ?>
+    </div><?php endif; ?>
+    <?php if ($more): ?><div class="kc-ttl"><h2>Coast &amp; Interior</h2></div>
+      <?php foreach ($more as $pItem): ?><article class="kc-row<?= $pItem['image'] ? '' : ' noart' ?>"><div><span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) $pItem['category_name'])) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 135)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?></article><?php endforeach; ?>
     <?php endif; ?>
-
-    <?php if ($lead2): ?>
-    <article class="kc-lead2">
-      <?php if ($lead2['image']): ?>
-      <a class="ph" href="<?= e(url('story/' . $lead2['slug'])) ?>" tabindex="-1" aria-hidden="true">
-        <img src="<?= e($lead2['image']) ?>" alt="" loading="lazy">
-      </a>
-      <?php endif; ?>
-      <?= $kick($lead2) ?>
-      <h2><a href="<?= e(url('story/' . $lead2['slug'])) ?>"><?= e($lead2['title']) ?></a></h2>
-      <?php if ($lead2['lede']): ?><p class="dek"><?= e($lead2['lede']) ?></p><?php endif; ?>
-      <p class="kc-by"><?= dateline($lead2) ?></p>
-    </article>
-    <?php endif; ?>
-
-    <?= ad_slot('top') ?>
   </div>
-
   <aside class="kc-rail">
-    <div class="kc-railhead">
-      <span class="kc-caps">Latest</span>
-      <span class="upd">Updated <?= e(pp_date('H:i')) ?></span>
-    </div>
-    <ul class="kc-latest">
-      <?php foreach ($latest as $p): ?>
-      <li>
-        <span class="m"><?= e(time_label($p['published_at'])) ?><?php if (!empty($p['category_name'])): ?> · <b><?= e($p['category_name']) ?></b><?php endif; ?></span>
-        <a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a>
-      </li>
-      <?php endforeach; ?>
-    </ul>
-
-    <?php if ($notesText !== ''): ?>
-    <div class="kc-notes">
-      <div class="h">
-        <img src="<?= e(site_asset('bear-crest.png')) ?>" alt="">
-        <span class="kc-caps"><?= e($notesLabel) ?></span>
-      </div>
-      <p><?= e($notesText) ?></p>
-      <?php if ($notesUrl !== ''): ?><a href="<?= e($notesUrl) ?>"><?= e($notesLink) ?></a><?php endif; ?>
-    </div>
-    <?php endif; ?>
-
-    <?= ad_slot('rail') ?>
+    <?php if (pp_weather_line() !== ''): ?><div class="kc-box kc-weather"><div class="hd"><h3>B.C. Coast Weather</h3><span>ECCC</span></div><div class="now"><span class="temp"><?= e(trim($wLine[0])) ?></span><span class="cond"><?= e(trim($wLine[1])) ?></span></div><div class="src"><?= pp_weather_source_html() ?></div></div><?php endif; ?>
+    <?php if ($trend): ?><div class="kc-box kc-trend"><div class="hd"><h3>Trending now</h3><span>B.C.</span></div><ol><?php $n = 0; foreach ($trend as $pItem): $n++; ?><li><span class="n"><?= $n ?></span><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></li><?php endforeach; ?></ol></div><?php endif; ?>
+    <div class="kc-subbox"><div class="kick">Weekly Dispatch</div><h3><?= e(setting('newsletter_heading', 'The Coast Report')) ?></h3><p><?= e(setting('newsletter_copy', 'A weekly letter from the Great Bear Rainforest: what our reporters saw, counted, and could not let go of.')) ?></p><a class="kc-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a></div>
   </aside>
-</div>
-
-<?php if ($cards): ?>
-<div class="kc-cards">
-  <?php foreach ($cards as $p): ?>
-  <article class="kc-card">
-    <a class="ph" href="<?= e(url('story/' . $p['slug'])) ?>" tabindex="-1" aria-hidden="true">
-      <img src="<?= e($p['image'] ?: site_asset('og-default.png')) ?>" alt="" loading="lazy">
-    </a>
-    <?= $kick($p) ?>
-    <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-    <?php if ($p['lede']): ?><p><?= e(excerpt($p['lede'], 120)) ?></p><?php endif; ?>
-    <p class="kc-by"><?= $p['byline'] !== '' ? 'By ' . e($p['byline']) : e(time_label($p['published_at'])) ?></p>
-  </article>
-  <?php endforeach; ?>
-</div>
-<?php endif; ?>
-
-<section class="kc-band" aria-label="Newsletter">
-  <div class="inner">
-    <div>
-      <h3><?= e(setting('newsletter_heading', 'The 6 a.m.')) ?></h3>
-      <p class="note"><?= e(setting('newsletter_copy')) ?></p>
-    </div>
-    <div>
-      <?php if (isset($_GET['subscribed'])): ?>
-      <p class="done"><?= isset($_GET['confirm']) ? 'Nearly there — check your inbox for the confirmation link.' : "You're on the list. The next letter is on its way." ?></p>
-      <?php else: ?>
-      <form method="post" action="<?= e(url('subscribe')) ?>">
-        <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
-        <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="kc-btn kc-btn--pine" type="submit">Subscribe</button>
-      </form>
-      <?php endif; ?>
-    </div>
-  </div>
-</section>
-
-<?php if ($opinion || $communities): ?>
-<div class="kc-double">
-  <section aria-label="Opinion">
-    <div class="kc-colhead kc-caps">Opinion</div>
-    <div class="kc-op">
-      <?php foreach ($opinion as $p): ?>
-      <article>
-        <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-        <?php if ($p['lede']): ?><p class="dek"><?= e(excerpt($p['lede'], 110)) ?></p><?php endif; ?>
-        <p class="kc-by"><?= e($p['byline']) ?></p>
-      </article>
-      <?php endforeach; ?>
-      <?php if (!$opinion): ?><p class="kc-by" style="padding-top:14px">The opinion desk files soon.</p><?php endif; ?>
-    </div>
-  </section>
-  <section aria-label="Communities">
-    <div class="kc-colhead kc-caps">Communities</div>
-    <ul class="kc-comm">
-      <?php foreach ($communities as $p): ?>
-      <li><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></li>
-      <?php endforeach; ?>
-      <?php if (!$communities): ?><li class="kc-by" style="border:0">Dispatches from the towns, as they arrive.</li><?php endif; ?>
-    </ul>
-  </section>
-</div>
+</div></div>
 <?php endif; ?>

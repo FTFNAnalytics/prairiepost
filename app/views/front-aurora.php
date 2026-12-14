@@ -1,161 +1,50 @@
 <?php
-/**
- * The aurora front page (chrome.template = "aurora").
- * Included by index.php after page_header(); $hero is already resolved.
- *
- * Full-bleed photo hero → Top stories list → one tile per remaining desk
- * ("Across the <region>") → rail (Most read, ad, This week events) →
- * the newsletter band. The hero backdrop is the featured story's image,
- * falling back to the site's aurora-hero brand asset.
- */
-
-$shown = $hero ? [(int) $hero['id']] : [];
-$top = latest_posts(3, $shown);
-$shown = array_merge($shown, array_map('intval', array_column($top, 'id')));
-
-// One latest story per desk, for desks not already on the page.
-$tiles = [];
-foreach (categories_all() as $cat) {
-    $got = posts_in_category((int) $cat['id'], 1, $shown);
-    if ($got) {
-        $tiles[] = $got[0];
-        $shown[] = (int) $got[0]['id'];
-    }
-    if (count($tiles) === 3) {
-        break;
-    }
-}
-
+/* Grande Prairie Gazette — front page (Toronto Telegraph style, Dec 2026). */
+$seen = $hero ? [(int) $hero['id']] : [];
+$grid = latest_posts(3, $seen);
+$seen = array_merge($seen, array_column($grid, 'id'));
+$more = latest_posts(6, $seen);
+$trend = latest_posts(5, []);
+$wLine = array_pad(explode('|', pp_weather_line()), 2, '');
 $events = pp_events_upcoming(setting_json('events_items'));
-$chrome = pp_brand_file()['chrome'] ?? [];
-$crosshead = is_string($chrome['crosshead'] ?? null) && $chrome['crosshead'] !== '' ? $chrome['crosshead'] : 'Across the region';
-$eventsLabel = is_string($chrome['events_label'] ?? null) && $chrome['events_label'] !== '' ? $chrome['events_label'] : 'This week';
-$heroBg = $hero && $hero['image'] ? $hero['image'] : site_asset('aurora-hero.png');
+$eventsLabel = (string) (pp_chrome('events_label') ?: 'This week in Grande Prairie');
+$chip = static function (array $pItem): string {
+    $sl = (string) ($pItem['category_slug'] ?? '');
+    if ($sl === 'opinion' || $sl === 'community') return 'ga-chip ga-chip--acc';
+    if ($sl === 'politics' || $sl === 'business') return 'ga-chip ga-chip--sec';
+    return 'ga-chip';
+};
 ?>
-
-<?php if ($hero): ?>
-<section class="ga-hero" style="background-image:url('<?= e($heroBg) ?>')">
-  <div class="inner">
-    <?php if (!empty($hero['category_name'])): ?>
-    <a class="kick" href="<?= e(url('desk/' . $hero['category_slug'])) ?>"><?= e($hero['category_name']) ?></a>
-    <?php endif; ?>
+<?php if (!$hero): ?>
+<div class="ga-wrap" style="padding-top:24px"><div class="ga-empty">Nothing filed yet — the newsroom is on it.</div></div>
+<?php else: $heroImg = is_file(site_asset_path('hero-default.jpg')) ? site_asset('hero-default.jpg') : ($hero['image'] ?? ''); ?>
+<div class="ga-hero">
+  <?php if ($heroImg !== ''): ?><img class="bg" src="<?= e($heroImg) ?>" alt=""><?php endif; ?>
+  <div class="scrim"></div>
+  <div class="pad">
+    <span class="kick"><?= e(pp_desk_label((string) $hero['category_slug'], (string) ($hero['category_name'] ?: 'News'))) ?></span>
     <h1><a href="<?= e(url('story/' . $hero['slug'])) ?>"><?= e($hero['title']) ?></a></h1>
-    <?php if ($hero['lede']): ?><p class="dek"><?= e($hero['lede']) ?></p><?php endif; ?>
-    <p class="by"><?= dateline($hero) ?></p>
+    <?php if ($hero['lede']): ?><span class="meta"><?= e(excerpt($hero['lede'], 155)) ?></span><?php endif; ?>
+    <a class="ga-btn" href="<?= e(url('story/' . $hero['slug'])) ?>">Read the Story &rarr;</a>
   </div>
-</section>
-<?php endif; ?>
-
-<div class="ga-front">
-  <div class="ga-main">
-    <?php if (!$hero && !$top): ?>
-    <div class="empty">No stories published yet. The newsroom signs in at <a href="/admin/">/admin/</a> and files the first one.</div>
-    <?php endif; ?>
-
-    <?php if ($top): ?>
-    <section aria-label="Top stories">
-      <div class="ga-h2row">
-        <h2>Top stories</h2>
-        <a class="more" href="<?= e(url('search')) ?>">View all →</a>
-      </div>
-      <?php foreach ($top as $p): ?>
-      <article class="ga-item">
-        <a class="th" href="<?= e(url('story/' . $p['slug'])) ?>" tabindex="-1" aria-hidden="true">
-          <img src="<?= e($p['image'] ?: site_asset('og-default.png')) ?>" alt="" loading="lazy">
-        </a>
-        <div>
-          <?php if (!empty($p['category_name'])): ?>
-          <a class="ga-kick" href="<?= e(url('desk/' . $p['category_slug'])) ?>" style="color:<?= e(pp_desk_hex($p['category_slug'], $p['category_color'])) ?>"><?= e($p['category_name']) ?></a>
-          <?php endif; ?>
-          <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-          <?php if ($p['lede']): ?><p class="dek"><?= e(excerpt($p['lede'], 120)) ?></p><?php endif; ?>
-          <p class="meta"><?= e(time_label($p['published_at'])) ?><?= $p['byline'] !== '' ? ' · ' . e($p['byline']) : '' ?></p>
-        </div>
-      </article>
-      <?php endforeach; ?>
-    </section>
-    <?php endif; ?>
-
-    <?= ad_slot('top') ?>
-
-    <?php if ($tiles): ?>
-    <section class="ga-block" aria-label="Across the region">
-      <div class="ga-h2row">
-        <h2><?= e($crosshead) ?></h2>
-      </div>
-      <div class="ga-grid3">
-        <?php foreach ($tiles as $p): ?>
-        <article class="ga-tile">
-          <a class="th" href="<?= e(url('story/' . $p['slug'])) ?>" tabindex="-1" aria-hidden="true">
-            <img src="<?= e($p['image'] ?: site_asset('og-default.png')) ?>" alt="" loading="lazy">
-          </a>
-          <?php if (!empty($p['category_name'])): ?>
-          <a class="ga-kick" href="<?= e(url('desk/' . $p['category_slug'])) ?>" style="color:<?= e(pp_desk_hex($p['category_slug'], $p['category_color'])) ?>"><?= e($p['category_name']) ?></a>
-          <?php endif; ?>
-          <h3><a href="<?= e(url('story/' . $p['slug'])) ?>"><?= e($p['title']) ?></a></h3>
-          <p class="meta"><?= e(time_label($p['published_at'])) ?></p>
-        </article>
-        <?php endforeach; ?>
-      </div>
-    </section>
-    <?php endif; ?>
-  </div>
-
-  <aside class="ga-rail">
-    <?php if (pp_chrome('trending')): ?>
-    <div class="ga-railmod">
-      <p class="lab">Most read</p>
-      <ol class="ga-mostread">
-        <?php foreach (trending_posts(5) as $tp): ?>
-        <li><a href="<?= e(url('story/' . $tp['slug'])) ?>"><?= e($tp['title']) ?></a></li>
-        <?php endforeach; ?>
-      </ol>
-    </div>
-    <?php endif; ?>
-
-    <?= ad_slot('rail') ?>
-
-    <?php if ($events): ?>
-    <div class="ga-railmod">
-      <p class="lab"><?= e($eventsLabel) ?></p>
-      <?php foreach ($events as $row):
-          [$label, $href, $when, $venue] = array_pad((array) $row, 4, '');
-          $parts = $when !== '' ? preg_split('/\s+/', trim($when), 2) : [];
-      ?>
-      <div class="ga-ev">
-        <?php if ($parts): ?>
-        <div class="d"><span class="m"><?= e($parts[0]) ?></span><span class="n"><?= e($parts[1] ?? '') ?></span></div>
-        <?php else: ?>
-        <div class="d"><span class="n">·</span></div>
-        <?php endif; ?>
-        <div>
-          <p class="t"><?php if ($href !== '' && $href !== '#'): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php else: ?><?= e($label) ?><?php endif; ?></p>
-          <?php if ($venue !== ''): ?><p class="v"><?= e($venue) ?></p><?php endif; ?>
-        </div>
-      </div>
-      <?php endforeach; ?>
-    </div>
-    <?php endif; ?>
-  </aside>
 </div>
-
-<section class="ga-nlband" style="background-image:url('<?= e(site_asset('wisp-band.png')) ?>')" aria-label="Newsletter">
-  <div class="inner">
-    <div>
-      <p class="lab">Newsletter</p>
-      <h3><?= e(setting('newsletter_heading', 'The 6 a.m.')) ?></h3>
-      <p><?= e(setting('newsletter_copy')) ?></p>
-    </div>
-    <div>
-      <?php if (isset($_GET['subscribed'])): ?>
-      <p class="done"><?= isset($_GET['confirm']) ? 'Nearly there — check your inbox for the confirmation link.' : "You're on the list. The next edition lands at 6 a.m." ?></p>
-      <?php else: ?>
-      <form method="post" action="<?= e(url('subscribe')) ?>">
-        <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
-        <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="ga-btn ga-btn--solid" type="submit">Subscribe</button>
-      </form>
-      <?php endif; ?>
-    </div>
+<?php endif; ?>
+<?php if ($hero): ?>
+<div class="ga-wrap"><div class="ga-home">
+  <div>
+    <div class="ga-ttl"><h2>Featured</h2></div>
+    <?php if ($grid): ?><div class="ga-grid">
+      <?php foreach ($grid as $pItem): ?><article class="ga-card<?= $pItem['image'] ? '' : ' noart' ?>"><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?><div class="txt"><span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) ($pItem['category_name'] ?: 'News'))) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 95)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div></article><?php endforeach; ?>
+    </div><?php endif; ?>
+    <?php if ($more): ?><div class="ga-ttl"><h2>Across the Peace Country</h2></div>
+      <?php foreach ($more as $pItem): ?><article class="ga-row<?= $pItem['image'] ? '' : ' noart' ?>"><div><span class="<?= $chip($pItem) ?>"><?= e(pp_desk_label((string) $pItem['category_slug'], (string) $pItem['category_name'])) ?></span><h3><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></h3><?php if ($pItem['lede']): ?><p><?= e(excerpt($pItem['lede'], 135)) ?></p><?php endif; ?><span class="meta"><?= dateline($pItem) ?></span></div><?php if ($pItem['image']): ?><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><img src="<?= e($pItem['image']) ?>" alt=""></a><?php endif; ?></article><?php endforeach; ?>
+    <?php endif; ?>
   </div>
-</section>
+  <aside class="ga-rail">
+    <?php if (pp_weather_line() !== ''): ?><div class="ga-box ga-weather"><div class="hd"><h3>Grande Prairie Weather</h3><span>ECCC</span></div><div class="now"><span class="temp"><?= e(trim($wLine[0])) ?></span><span class="cond"><?= e(trim($wLine[1])) ?></span></div><div class="src"><?= pp_weather_source_html() ?></div></div><?php endif; ?>
+    <?php if ($trend): ?><div class="ga-box ga-trend"><div class="hd"><h3>Trending now</h3><span>Peace Country</span></div><ol><?php $n = 0; foreach ($trend as $pItem): $n++; ?><li><span class="n"><?= $n ?></span><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></li><?php endforeach; ?></ol></div><?php endif; ?>
+    <?php if ($events): ?><div class="ga-box ga-events"><div class="hd"><h3><?= e($eventsLabel) ?></h3><span>Calendar</span></div><?php foreach ($events as $row): [$label, $href, $when, $venue] = array_pad((array) $row, 4, ''); ?><div class="ga-ev"><span class="d"><?= e($when) ?></span><div><p class="t"><?php if ($href !== '' && $href !== '#'): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php else: ?><?= e($label) ?><?php endif; ?></p><?php if ($venue !== ''): ?><p class="v"><?= e($venue) ?></p><?php endif; ?></div></div><?php endforeach; ?></div><?php endif; ?>
+    <div class="ga-subbox"><div class="kick">Weekday Morning Edition</div><h3><?= e(setting('newsletter_heading', 'The Morning Aurora')) ?></h3><p><?= e(setting('newsletter_copy', 'Everything that happened in Grande Prairie, in your inbox by 6 a.m. Free, five days a week.')) ?></p><a class="ga-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a></div>
+  </aside>
+</div></div>
+<?php endif; ?>
