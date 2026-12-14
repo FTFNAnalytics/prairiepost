@@ -6,6 +6,8 @@ $seen = array_merge($seen, array_column($grid, 'id'));
 $more = latest_posts(6, $seen);
 $trend = latest_posts(5, []);
 $wLine = array_pad(explode('|', pp_weather_line()), 2, '');
+$events = pp_events_upcoming(setting_json('events_items'));
+$eventsLabel = (string) (pp_chrome('events_label') ?: 'This week in Grande Prairie');
 $chip = static function (array $pItem): string {
     $sl = (string) ($pItem['category_slug'] ?? '');
     if ($sl === 'opinion' || $sl === 'community') return 'ga-chip ga-chip--acc';
@@ -41,6 +43,7 @@ $chip = static function (array $pItem): string {
   <aside class="ga-rail">
     <?php if (pp_weather_line() !== ''): ?><div class="ga-box ga-weather"><div class="hd"><h3>Grande Prairie Weather</h3><span>ECCC</span></div><div class="now"><span class="temp"><?= e(trim($wLine[0])) ?></span><span class="cond"><?= e(trim($wLine[1])) ?></span></div><div class="src"><?= pp_weather_source_html() ?></div></div><?php endif; ?>
     <?php if ($trend): ?><div class="ga-box ga-trend"><div class="hd"><h3>Trending now</h3><span>Peace Country</span></div><ol><?php $n = 0; foreach ($trend as $pItem): $n++; ?><li><span class="n"><?= $n ?></span><a href="<?= e(url('story/' . $pItem['slug'])) ?>"><?= e($pItem['title']) ?></a></li><?php endforeach; ?></ol></div><?php endif; ?>
+    <?php if ($events): ?><div class="ga-box ga-events"><div class="hd"><h3><?= e($eventsLabel) ?></h3><span>Calendar</span></div><?php foreach ($events as $row): [$label, $href, $when, $venue] = array_pad((array) $row, 4, ''); ?><div class="ga-ev"><span class="d"><?= e($when) ?></span><div><p class="t"><?php if ($href !== '' && $href !== '#'): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php else: ?><?= e($label) ?><?php endif; ?></p><?php if ($venue !== ''): ?><p class="v"><?= e($venue) ?></p><?php endif; ?></div></div><?php endforeach; ?></div><?php endif; ?>
     <div class="ga-subbox"><div class="kick">Weekday Morning Edition</div><h3><?= e(setting('newsletter_heading', 'The Morning Aurora')) ?></h3><p><?= e(setting('newsletter_copy', 'Everything that happened in Grande Prairie, in your inbox by 6 a.m. Free, five days a week.')) ?></p><a class="ga-btn" href="<?= e(url('newsletter/')) ?>">Subscribe</a></div>
   </aside>
 </div></div>
