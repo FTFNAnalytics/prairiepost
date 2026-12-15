@@ -28,13 +28,19 @@ function pp_purifier(): HTMLPurifier
     $config->set('HTML.Allowed', implode(',', [
         'p[style]', 'br', 'strong', 'em', 'b', 'i', 'u', 's',
         'a[href|title|target]',
-        'h2', 'h3', 'blockquote[cite]', 'cite', 'ul', 'ol[start]', 'li',
+        'h2[id|class]', 'h3[id|class]', 'blockquote[cite]', 'cite', 'ul', 'ol[start]', 'li',
         'figure', 'figcaption',
         'img[src|alt|width|height|loading]',
         'table', 'thead', 'tbody', 'tr',
         'td[colspan|rowspan|style]', 'th[colspan|rowspan|scope|style]',
-        'hr', 'div[style]', 'span[style]',
+        'hr', 'div[style|class|id]', 'span[style|class]',
+        'details[open|class]', 'summary[class]',
     ]));
+    $config->set('Attr.EnableID', true);
+    $config->set('Attr.AllowedClasses', [
+        'pp-tl', 'pp-tl-era', 'pp-tl-era-title', 'pp-tl-item',
+        'pp-tl-year', 'pp-tl-title', 'pp-tl-cat', 'pp-tl-body',
+    ]);
     // Executable and document-smuggling schemes are simply not in this set;
     // data: stays out entirely (uploads produce /uploads paths, never data:).
     $config->set('URI.AllowedSchemes', ['http' => true, 'https' => true, 'mailto' => true]);
@@ -61,14 +67,17 @@ function pp_purifier(): HTMLPurifier
         $config->set('Cache.DefinitionImpl', null);
     }
 
-    // figure/figcaption postdate HTML 4.01, so they are taught explicitly;
-    // same for img's loading attribute. Bump the revision when this changes
-    // so serialized definition caches invalidate.
+    // figure/figcaption and details/summary postdate HTML 4.01, so they are
+    // taught explicitly; same for img's loading attribute. Bump the revision
+    // when this changes so serialized definition caches invalidate.
     $config->set('HTML.DefinitionID', 'pp-editorial');
-    $config->set('HTML.DefinitionRev', 1);
+    $config->set('HTML.DefinitionRev', 2);
     if ($def = $config->maybeGetRawHTMLDefinition()) {
         $def->addElement('figure', 'Block', 'Optional: (figcaption, Flow) | (Flow, figcaption) | Flow', 'Common');
         $def->addElement('figcaption', 'Inline', 'Flow', 'Common');
+        $def->addElement('details', 'Block', 'Optional: (summary, Flow) | Flow', 'Common');
+        $def->addElement('summary', 'Inline', 'Flow', 'Common');
+        $def->addAttribute('details', 'open', 'Bool#open');
         $def->addAttribute('img', 'loading', 'Enum#lazy,eager');
     }
 
