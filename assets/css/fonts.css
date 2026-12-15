@@ -218,6 +218,17 @@ details.pp-tl-item[open] > summary::after { content: "−"; color: #1F2937; }
 .pp-tl-cat { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #4B5563; background: #ECEFF3; padding: 2px 7px; border-radius: 3px; }
 .pp-tl-body { padding: 4px 16px 14px; border-top: 1px solid #ECEFF3; font-family: 'Source Serif 4', Georgia, serif; font-size: 16.5px; line-height: 1.65; color: #262A30; }
 .pp-tl-body p { margin: 10px 0 0; }
+.pp-tl, .pp-tl * { box-sizing: border-box; }
 .pp-tl-empty { padding: 16px; background: #F5F6F8; border-radius: 5px; color: #4B5563; font-size: 14.5px; text-align: center; }
-@media (max-width: 620px) { .pp-tl-era { padding-left: 16px; } .pp-tl-era-title { margin-left: -16px; font-size: 14.5px; } details.pp-tl-item::before { left: -24px; } }
+@media (max-width: 620px) {
+  .pp-tl { margin: 20px 0 26px; }
+  .pp-tl-controls { padding: 12px; gap: 10px; margin-bottom: 18px; }
+  .pp-tl-search { flex: 1 1 100%; }
+  .pp-tl-era { padding-left: 16px; margin-bottom: 22px; }
+  .pp-tl-era-title { margin-left: -16px; font-size: 13.5px; padding: 5px 11px; max-width: calc(100% + 16px); }
+  details.pp-tl-item::before { left: -24px; top: 15px; width: 10px; height: 10px; }
+  details.pp-tl-item > summary { padding: 11px 12px; gap: 6px 8px; }
+  .pp-tl-title { font-size: 15.5px; flex: 1 1 100%; order: 2; }
+  .pp-tl-body { padding: 4px 12px 12px; font-size: 15.5px; }
+}
 
