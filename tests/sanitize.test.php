@@ -93,6 +93,20 @@ $fr = '<p>À Chicoutimi, l\'aréna — «rénovée» — rouvre.</p>';
 $out = sanitize_html($fr);
 ok(str_contains($out, 'À Chicoutimi') && str_contains($out, '«rénovée»'), 'unicode prose intact');
 
+// Interactive timeline markup survives with allowlisted classes only.
+$tl = '<div class="pp-tl evil-cls"><div class="pp-tl-era"><h2 class="pp-tl-era-title" id="era-1">Early Era</h2>'
+    . '<details class="pp-tl-item" open onclick="alert(1)"><summary><span class="pp-tl-year">1793</span>'
+    . '<span class="pp-tl-title">York</span><span class="pp-tl-cat">Civic</span></summary>'
+    . '<div class="pp-tl-body"><p>Founded.</p></div></details></div></div>';
+$out = sanitize_html($tl);
+foreach (['class="pp-tl"', 'class="pp-tl-era"', 'class="pp-tl-era-title"', 'id="era-1"',
+          '<details class="pp-tl-item" open="open">', '<summary>', 'class="pp-tl-year"',
+          'class="pp-tl-body"'] as $needle) {
+    ok(str_contains($out, $needle), "timeline markup survives: $needle");
+}
+ok(!str_contains($out, 'evil-cls') && stripos($out, 'onclick') === false,
+    'timeline sanitizer drops non-allowlisted classes and event handlers');
+
 /* --- JSON-for-HTML edge cases -------------------------------------------- */
 
 ok(pp_json_for_html(['a' => "\xB1\x31"]) !== '' && json_decode(pp_json_for_html(['a' => "\xB1\x31"]), true) !== null,
