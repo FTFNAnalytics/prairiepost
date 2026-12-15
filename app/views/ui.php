@@ -261,7 +261,8 @@ if ($ppHasChrome && is_file(PP_ROOT . '/assets/css/' . $ppCssFile . '.css')): ?>
 <script type="application/ld+json"><?= pp_json_for_html($meta['jsonld']) ?></script>
 <?php endif; ?>
 <?php $analytics = $private ? '' : setting('analytics_code'); if ($analytics !== '') { echo $analytics . "\n"; } ?>
-<?= pp_adsense_head_html($private, !empty($meta['no_ads']) || (int) http_response_code() >= 400) ?><script defer src="/assets/js/timeline.js"></script></head>
+<?php $ppTlJsV = substr((string) @md5_file(PP_ROOT . '/assets/js/timeline.js'), 0, 8); ?>
+<?= pp_adsense_head_html($private, !empty($meta['no_ads']) || (int) http_response_code() >= 400) ?><script defer src="/assets/js/timeline.js?v=<?= e($ppTlJsV) ?>"></script></head>
 <body class="<?= trim((pp_chrome('cards') === 'panel' ? 'cards-panel ' : '') . ($ppHasChrome ? ($ppTpl === 'echo-v3' ? 't-dark' : 't-' . $ppTpl) : '')) ?>">
 <a class="pp-meta" href="#content" style="position:absolute;left:-9999px" onfocus="this.style.left='8px';this.style.top='8px'" onblur="this.style.left='-9999px'">Skip to the news</a>
 
