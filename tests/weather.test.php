@@ -104,7 +104,7 @@ foreach ([
 $expected = ['badlands-bulletin', 'bison-bulletin', 'borealis-bulletin', 'brampton-bulletin', 'brandon-bulletin', 'burrard-brief', 'cariboo-compass', 'chutes',
     'citadel-courier', 'edmonton-echo', 'grande-prairie-gazette', 'kelowna-current', 'kermode-chronicle', 'kingston-courier', 'kitchener-chronicle',
     'living-skies-ledger', 'london-lookout', 'memphre', 'montreal-mercury', 'pacific-post', 'portage-press', 'prairiedispatch', 'red-river-register',
-    'regina-record', 'rideau-review', 'surrey-standard', 'terminal-city-times', 'toronto-telegraph'];
+    'regina-record', 'rideau-review', 'surrey-standard', 'terminal-city-times', 'toronto-telegraph', 'winnipeg-watchman'];
 foreach (glob("$root/assets/sites/*/palette.json") as $file) {
     $slug = basename(dirname($file));
     $palette = json_decode((string) file_get_contents($file), true);
