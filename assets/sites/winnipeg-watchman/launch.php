@@ -14,8 +14,7 @@
 
 return [
 
-    /* CONFIRM THE REGISTERED DOMAIN before live nginx/Certbot launch. */
-    'domains' => ['winnipegwatchman.ca', 'www.winnipegwatchman.ca'],
+    'domains' => ['winnipegwatchman.com', 'www.winnipegwatchman.com'],
 
     'desks' => [
         ['name' => 'City Hall', 'slug' => 'city-hall', 'color' => '#1B3B3F', 'description' => '510 Main Street, council committees, recorded votes, and bylaws.'],
@@ -32,7 +31,7 @@ return [
         'tagline'            => 'Eyes on the Forks. Accountable to Winnipeg.',
         'meta_description'   => 'The Winnipeg Watchman is an independent civic watchdog newsroom for Winnipeg: City Hall, courts and police, public money, housing, and transit.',
         'footer_line'        => 'Independent civic watchdog reporting for Winnipeg and Manitoba. On the record.',
-        'contact_email'      => 'tips@winnipegwatchman.ca',
+        'contact_email'      => 'tips@winnipegwatchman.com',
         'newsletter_heading' => 'The Morning Watch',
         'newsletter_copy'    => 'City Hall agendas, public-money filings, courts, housing, and transit — in your inbox every weekday morning.',
         'regions'            => json_encode([
@@ -53,7 +52,7 @@ return [
             'desk'      => 'opinion',
             'byline'    => 'The Editorial Board',
             'lede'      => 'The Winnipeg Watchman launches as an independent civic watchdog newsroom focused on City Hall, public money, courts, housing, and transit.',
-            'body'      => '<p>Every city needs a newsroom willing to sit through the committee agenda, read the tender appendix, and keep a public record after the press conference ends. That is the entire premise of The Winnipeg Watchman.</p><p>Our crest pairs a brass watchman\'s lantern with the twin chevrons of The Forks — the meeting place of the Red and Assiniboine rivers. Our beat is Winnipeg\'s public institutions: 510 Main Street, the courts, policing, public budgets, housing approvals, and the transit and infrastructure residents rely on daily.</p><p>Hold us to three straightforward standards. Tips sent to <a href="mailto:tips@winnipegwatchman.ca">tips@winnipegwatchman.ca</a> are read by the newsroom. When we make an error, the correction runs prominently and dated at the top of the story. And opinion is always signed and separated from reporting.</p>',
+            'body'      => '<p>Every city needs a newsroom willing to sit through the committee agenda, read the tender appendix, and keep a public record after the press conference ends. That is the entire premise of The Winnipeg Watchman.</p><p>Our crest pairs a brass watchman\'s lantern with the twin chevrons of The Forks — the meeting place of the Red and Assiniboine rivers. Our beat is Winnipeg\'s public institutions: 510 Main Street, the courts, policing, public budgets, housing approvals, and the transit and infrastructure residents rely on daily.</p><p>Hold us to three straightforward standards. Tips sent to <a href="mailto:tips@winnipegwatchman.com">tips@winnipegwatchman.com</a> are read by the newsroom. When we make an error, the correction runs prominently and dated at the top of the story. And opinion is always signed and separated from reporting.</p>',
             'featured'  => 1,
             'published' => '2026-12-17 17:00:00',
             'tags'      => 'From the Watchman',
@@ -104,7 +103,7 @@ return [
             'desk'      => 'city-hall',
             'byline'    => 'Watchman Newsroom',
             'lede'      => 'How to reach our reporters, share public-interest records, or request a correction.',
-            'body'      => '<p>Have a document, meeting item, or public-interest story we should examine? Email <a href="mailto:tips@winnipegwatchman.ca">tips@winnipegwatchman.ca</a> or use our unlogged <a href="/tips">news tips page</a>. If you need to speak confidentially, say so before sharing identifying details.</p><p>Correction requests go to the same address with "Correction" in the subject line. Verified errors are corrected promptly and transparently.</p>',
+            'body'      => '<p>Have a document, meeting item, or public-interest story we should examine? Email <a href="mailto:tips@winnipegwatchman.com">tips@winnipegwatchman.com</a> or use our unlogged <a href="/tips">news tips page</a>. If you need to speak confidentially, say so before sharing identifying details.</p><p>Correction requests go to the same address with "Correction" in the subject line. Verified errors are corrected promptly and transparently.</p>',
             'published' => '2026-12-17 15:20:00',
             'tags'      => 'From the Watchman',
         ],
