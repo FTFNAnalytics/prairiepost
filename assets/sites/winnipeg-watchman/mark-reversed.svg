@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="The Winnipeg Watchman">
+  <title>The Winnipeg Watchman</title>
+  <!-- Shield base -->
+  <path d="M18 14h84v50c0 24-18 39-42 46C36 103 18 88 18 64V14z" fill="#1B3B3F" stroke="#E6BE78" stroke-width="3"/>
+  <!-- Lantern ring & cap -->
+  <circle cx="60" cy="30" r="3.5" fill="none" stroke="#E6BE78" stroke-width="2.5"/>
+  <path d="M46 39c0-5 6-8 14-8s14 3 14 8H46z" fill="#E6BE78"/>
+  <rect x="43" y="39" width="34" height="3.5" rx="1.5" fill="#FFFFFF"/>
+  <!-- Radiant beam triangles -->
+  <polygon points="48,46 30,52 30,66 48,68" fill="#E6BE78" opacity="0.28"/>
+  <polygon points="72,46 90,52 90,66 72,68" fill="#E6BE78" opacity="0.28"/>
+  <!-- Lantern glass chamber -->
+  <path d="M47 42.5h26l-3 26H50l-3-26z" fill="#0F2427" stroke="#E6BE78" stroke-width="2"/>
+  <!-- Glowing brass flame -->
+  <path d="M60 47c4 5.5 6 9 6 12.5a6 6 0 0 1-12 0C54 56 56 52.5 60 47z" fill="#E6BE78"/>
+  <path d="M60 52c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z" fill="#FFFFFF"/>
+  <!-- Lantern base -->
+  <rect x="46" y="68.5" width="28" height="4" rx="1.5" fill="#E6BE78"/>
+  <!-- The Forks confluence -->
+  <path d="M36 80l24 10 24-10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 89l17 7 17-7" fill="none" stroke="#E6BE78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

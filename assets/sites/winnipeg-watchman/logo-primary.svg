@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 96" role="img" aria-label="The Winnipeg Watchman">
+  <title>The Winnipeg Watchman</title>
+  <rect width="560" height="96" fill="none"/>
+  <g transform="translate(8,4) scale(0.73)">
+    <path d="M18 14h84v50c0 24-18 39-42 46C36 103 18 88 18 64V14z" fill="#1B3B3F"/>
+    <path d="M24 20h72v43c0 20-15 33-36 39-21-6-36-19-36-39V20z" fill="none" stroke="#C88A2E" stroke-width="2.5"/>
+    <path d="M47 42.5h26l-3 26H50l-3-26z" fill="#0F2427" stroke="#C88A2E" stroke-width="2"/>
+    <path d="M60 47c4 5.5 6 9 6 12.5a6 6 0 0 1-12 0C54 56 56 52.5 60 47z" fill="#E6BE78"/>
+    <path d="M36 80l24 10 24-10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="104" y="42" font-family="Archivo Narrow, Arial Narrow, sans-serif" font-weight="700" font-size="36" fill="#1B3B3F" letter-spacing="1">THE WINNIPEG</text>
+  <text x="104" y="76" font-family="Archivo Narrow, Arial Narrow, sans-serif" font-weight="700" font-size="36" fill="#C88A2E" letter-spacing="1">WATCHMAN</text>
+</svg>

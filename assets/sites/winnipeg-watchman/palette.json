@@ -1,0 +1,72 @@
+{
+  "zone": "America/Winnipeg",
+  "theme": "#1B3B3F",
+  "weather": {
+    "city": "mb-38",
+    "place": "Winnipeg"
+  },
+  "palette": {
+    "ink": "#161B1C",
+    "paper": "#FFFFFF",
+    "wash": "#F4F2EC",
+    "main": "#1B3B3F",
+    "deep": "#0F2427",
+    "accent": "#C88A2E",
+    "glow": "#E6BE78",
+    "sec": "#3B5B63",
+    "muted": "#576466",
+    "line": "#D8D6CE"
+  },
+  "desks": {
+    "city-hall": "#1B3B3F",
+    "courts": "#3B5B63",
+    "business": "#C88A2E",
+    "housing": "#1B3B3F",
+    "transit": "#3B5B63",
+    "opinion": "#C88A2E"
+  },
+  "desk_labels": {
+    "courts": "Courts & Police",
+    "business": "Public Money"
+  },
+  "chrome": {
+    "template": "watchman",
+    "nav": [
+      "city-hall",
+      "courts",
+      "business",
+      "housing",
+      "transit",
+      "opinion"
+    ]
+  },
+  "admin": {
+    "accent": "#1B3B3F",
+    "spot": "#C88A2E",
+    "strip": [
+      "#0F2427",
+      "#E6BE78"
+    ],
+    "band": [
+      "#1B3B3F",
+      "#FFFFFF"
+    ],
+    "nav": [
+      "#0F2427",
+      "#FFFFFF",
+      "#C88A2E",
+      "#FFFFFF"
+    ],
+    "mark": "mark-reversed.svg",
+    "wordmark": {
+      "font": "'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif",
+      "weight": 700,
+      "case": "uppercase",
+      "spacing": "0.03em"
+    },
+    "fonts": {
+      "heading": "'Archivo', 'Helvetica Neue', Arial, sans-serif",
+      "body": "'Source Serif 4', Georgia, serif"
+    }
+  }
+}
