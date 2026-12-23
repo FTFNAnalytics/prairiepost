@@ -193,6 +193,25 @@ foreach ((array) ($in['sources'] ?? []) as $i => $src) {
     }
 }
 
+// Optional publication timestamp (RFC 3339 / ISO 8601 or 'Y-m-d H:i:s') and
+// optional explicit status ('draft' | 'scheduled'). A future published_at
+// schedules the story (status = 'scheduled') so pp_publish_due() flips it live
+// at that time; a past or present published_at backdates an immediate publish.
+$rawPublishedAt = trim((string) ($in['published_at'] ?? ''));
+$publishedAtNormalized = '';
+if ($rawPublishedAt !== '') {
+    try {
+        $dt = new DateTimeImmutable($rawPublishedAt);
+        $publishedAtNormalized = $dt->setTimezone(new DateTimeZone(date_default_timezone_get()))->format('Y-m-d H:i:s');
+    } catch (Exception $e) {
+        pp_ingest_respond(422, ['ok' => false, 'error' => 'published_at is not a readable date — RFC 3339 works best']);
+    }
+}
+$requestedStatus = strtolower(trim((string) ($in['status'] ?? '')));
+if ($requestedStatus !== '' && !in_array($requestedStatus, ['draft', 'scheduled'], true)) {
+    pp_ingest_respond(422, ['ok' => false, 'error' => "status must be 'draft' or 'scheduled' when supplied"]);
+}
+
 /* --- source_story_id: retries are safe, the DATABASE enforces it ----------
    The payload fingerprint is the request as the agent sent it (after
    validation, before any fetch), so an identical retry hashes identically
@@ -211,12 +230,17 @@ $legacyPayloadHash = hash('sha256', json_encode([
     $dateline, $tags, trim((string) ($in['suggested_slug'] ?? '')),
     array_column($sources, 'url'),
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-$payloadHash = hash('sha256', json_encode([
+$hashPayload = [
     'v2', $siteSlug, $deskSlug, $lang, $translationGroup, $title, $lede, $body,
     $imageUrl, $imageCaption, $imageCredit, !empty($in['publish_on_image']),
     $dateline, $tags, trim((string) ($in['suggested_slug'] ?? '')),
     array_column($sources, 'url'),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+];
+if ($publishedAtNormalized !== '' || $requestedStatus !== '') {
+    $hashPayload[] = $publishedAtNormalized;
+    $hashPayload[] = $requestedStatus;
+}
+$payloadHash = hash('sha256', json_encode($hashPayload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
 /**
  * Answer from an existing receipt and stop: the original receipt for an
@@ -237,13 +261,16 @@ function pp_ssid_answer(array $receipt, string $payloadHash, string $legacyHash,
     }
     $out = ['ok' => true, 'duplicate' => true,
         'id' => (int) $receipt['post_id'], 'slug' => (string) $receipt['slug']];
-    $p = db()->prepare('SELECT status, slug, lang, translation_group FROM posts WHERE id = ?');
+    $p = db()->prepare('SELECT status, slug, lang, translation_group, published_at FROM posts WHERE id = ?');
     $p->execute([(int) $receipt['post_id']]);
     if ($row = $p->fetch()) {
         $out['status'] = (string) $row['status'];
         $out['lang'] = (string) ($row['lang'] ?: 'en');
         if (!empty($row['translation_group'])) {
             $out['translation_group'] = (string) $row['translation_group'];
+        }
+        if (!empty($row['published_at'])) {
+            $out['published_at'] = (string) $row['published_at'];
         }
         if ($row['status'] === 'published') {
             $out['url'] = pp_story_public_url($siteSlug, (string) $row['slug'], $out['lang']);
@@ -252,7 +279,7 @@ function pp_ssid_answer(array $receipt, string $payloadHash, string $legacyHash,
     pp_ingest_respond(200, $out);
 }
 
-$allowLegacyReceipt = ($lang === $siteDefaultLang && $translationGroup === '');
+$allowLegacyReceipt = ($lang === $siteDefaultLang && $translationGroup === '' && $publishedAtNormalized === '' && $requestedStatus === '');
 if ($sourceStoryId !== '') {
     $stmt = db()->prepare('SELECT * FROM ingest_receipts WHERE site_id = ? AND source_story_id = ?');
     $stmt->execute([$siteId, $sourceStoryId]);
@@ -341,11 +368,19 @@ for ($n = 2; ; $n++) {
 $wireDesks = array_filter(array_map('trim', explode(',', pp_hermes_setting($siteId, 'wire_desks'))));
 $isWire = in_array($deskSlug, $wireDesks, true);
 $readyOnImage = !empty($in['publish_on_image']);
-// A draft-only token can give neither publish instruction: the wire-desk
-// exception is withheld here and the ready flag below, so its filing is
-// a plain draft for the newsroom — never queued for the image agent.
+$now = now();
+
+// Explicit status='scheduled' requires a future published_at (matching admin/post-edit.php).
+if ($requestedStatus === 'scheduled' && ($publishedAtNormalized === '' || $publishedAtNormalized <= $now)) {
+    pp_ingest_respond(422, ['ok' => false, 'error' => 'a scheduled story needs a published_at time in the future']);
+}
+
+// A draft-only token can give neither publish nor schedule instructions:
+// the wire-desk exception, ready flag, and published_at/scheduling are all
+// withheld so its filing lands as a plain draft for the newsroom.
 $status = ($isWire && $agent['may_publish']) ? 'published' : 'draft';
 $awaitingImage = 0;   // resolved below, once the image outcome is known
+$dbPublishedAt = null;
 $draftReason = '';
 if (!$agent['may_publish']) {
     $withheld = [];
@@ -355,11 +390,13 @@ if (!$agent['may_publish']) {
     if ($readyOnImage) {
         $withheld[] = 'publish_on_image not honoured';
     }
+    if ($requestedStatus === 'scheduled' || $publishedAtNormalized !== '') {
+        $withheld[] = 'published_at / scheduling not honoured';
+    }
     $draftReason = 'draft_only token: this credential files drafts for the newsroom to publish'
         . ($withheld ? ' (' . implode('; ', $withheld) . ')' : '');
 }
 $byline = pp_normalize_byline(pp_hermes_setting($siteId, 'automated_byline', 'Newsroom Staff'));
-$now = now();
 
 $imagePath = '';
 $imageNote = '';
@@ -382,13 +419,21 @@ if ($imageIsUpload) {
     }
 }
 
-// The ready flag resolves only NOW, when the image outcome is known: a
-// filing that brought usable art publishes at once; one still waiting
-// stays a draft that /api/ingest-publish may flip when the art arrives.
-if ($readyOnImage && $agent['may_publish'] && $status !== 'published') {
-    if ($imagePath !== '') {
-        $status = 'published';
-    } else {
+// The ready flag (and explicit status='scheduled') resolves only NOW, once the
+// image outcome is known: a filing with usable art publishes immediately (or
+// schedules for a future published_at, or backdates to a past published_at);
+// one still waiting for art stays a draft for /api/ingest-publish.
+if ($agent['may_publish']) {
+    $wantsLive = $status === 'published' || ($readyOnImage && $imagePath !== '') || $requestedStatus === 'scheduled';
+    if ($wantsLive) {
+        if ($publishedAtNormalized !== '' && $publishedAtNormalized > $now) {
+            $status = 'scheduled';
+            $dbPublishedAt = $publishedAtNormalized;
+        } else {
+            $status = 'published';
+            $dbPublishedAt = $publishedAtNormalized !== '' ? $publishedAtNormalized : $now;
+        }
+    } elseif ($readyOnImage && $imagePath === '') {
         $awaitingImage = 1;
     }
 }
@@ -409,7 +454,7 @@ try {
             $title, $slug, (int) $desk['id'], $byline, $dateline, $lede, $body,
             excerpt($lede, 155), 'story', 'hermes', $status, $awaitingImage,
             $imagePath, $imagePath !== '' ? $imageCaption : '', $imagePath !== '' ? $imageCredit : '',
-            $agent['name'], $hash, $lang, $translationGroup, $status === 'published' ? $now : null, $now, $now,
+            $agent['name'], $hash, $lang, $translationGroup, $dbPublishedAt, $now, $now,
         ]);
     $postId = pp_last_id('posts');
     $pdo->prepare('INSERT INTO post_sites (post_id, site_id) VALUES (?, ?)')->execute([$postId, $siteId]);
@@ -466,15 +511,18 @@ $pdo->prepare('UPDATE ingest_agents SET last_used_at = ? WHERE id = ?')->execute
 // cuts every value to its column — a slug can be longer than
 // audit_log.target, which PostgreSQL rejects — and never throws: a lost
 // audit row must not turn a filed story into a 500.
-pp_ingest_audit($siteId, (string) $agent['name'], 'ingest', $slug,
-    $status === 'published'
-        ? ($isWire ? 'wire desk, published' : 'ready flag + image, published')
-        : ($awaitingImage ? 'filed as draft, awaiting image (publishes on attach)'
-            : (!$agent['may_publish']
-                ? 'filed as draft (draft-only token' . ($isWire ? '; wire desk withheld' : '')
-                    . ($readyOnImage ? '; publish_on_image not honoured' : '') . ')'
-                : 'filed as draft')),
-    $postId, $now);
+$auditDetail = match (true) {
+    $status === 'scheduled' => "scheduled for {$dbPublishedAt}",
+    $status === 'published' && $publishedAtNormalized !== '' && $publishedAtNormalized < $now
+        => ($isWire ? 'wire desk, published' : 'ready flag + image, published') . " (backdated to {$dbPublishedAt})",
+    $status === 'published' => $isWire ? 'wire desk, published' : 'ready flag + image, published',
+    $awaitingImage === 1 => 'filed as draft, awaiting image (publishes on attach)',
+    !$agent['may_publish'] => 'filed as draft (draft-only token' . ($isWire ? '; wire desk withheld' : '')
+        . ($readyOnImage ? '; publish_on_image not honoured' : '')
+        . (($requestedStatus === 'scheduled' || $publishedAtNormalized !== '') ? '; published_at / scheduling not honoured' : '') . ')',
+    default => 'filed as draft',
+};
+pp_ingest_audit($siteId, (string) $agent['name'], 'ingest', $slug, $auditDetail, $postId, $now);
 
 $out = ['ok' => true, 'id' => $postId, 'slug' => $slug, 'status' => $status];
 if ($rawLang !== '' || $lang !== $siteDefaultLang) {
@@ -482,6 +530,9 @@ if ($rawLang !== '' || $lang !== $siteDefaultLang) {
 }
 if ($translationGroup !== '') {
     $out['translation_group'] = $translationGroup;
+}
+if ($dbPublishedAt !== null) {
+    $out['published_at'] = $dbPublishedAt;
 }
 if ($draftReason !== '') {
     $out['reason'] = $draftReason;
