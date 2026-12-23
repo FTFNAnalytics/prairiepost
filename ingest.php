@@ -200,12 +200,11 @@ foreach ((array) ($in['sources'] ?? []) as $i => $src) {
 $rawPublishedAt = trim((string) ($in['published_at'] ?? ''));
 $publishedAtNormalized = '';
 if ($rawPublishedAt !== '') {
-    try {
-        $dt = new DateTimeImmutable($rawPublishedAt);
-        $publishedAtNormalized = $dt->setTimezone(new DateTimeZone(date_default_timezone_get()))->format('Y-m-d H:i:s');
-    } catch (Exception $e) {
+    $ts = strtotime($rawPublishedAt);
+    if ($ts === false) {
         pp_ingest_respond(422, ['ok' => false, 'error' => 'published_at is not a readable date — RFC 3339 works best']);
     }
+    $publishedAtNormalized = date('Y-m-d H:i:s', $ts);
 }
 $requestedStatus = strtolower(trim((string) ($in['status'] ?? '')));
 if ($requestedStatus !== '' && !in_array($requestedStatus, ['draft', 'scheduled'], true)) {
@@ -531,7 +530,7 @@ if ($rawLang !== '' || $lang !== $siteDefaultLang) {
 if ($translationGroup !== '') {
     $out['translation_group'] = $translationGroup;
 }
-if ($dbPublishedAt !== null) {
+if ($dbPublishedAt !== null && ($publishedAtNormalized !== '' || $status === 'scheduled')) {
     $out['published_at'] = $dbPublishedAt;
 }
 if ($draftReason !== '') {
