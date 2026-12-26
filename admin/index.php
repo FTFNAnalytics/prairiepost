@@ -86,9 +86,11 @@ flash_show();
 // that failed its last fetch. Aggregates over the shared tables — the
 // data has been there all along, just never in one room.
 $published = [];
-foreach (db()->query("SELECT ps.site_id, COUNT(*) AS n, MAX(p.published_at) AS t
+$publishedQuery = db()->prepare("SELECT ps.site_id, COUNT(*) AS n, MAX(p.published_at) AS t
     FROM posts p JOIN post_sites ps ON ps.post_id = p.id
-    WHERE p.status = 'published' GROUP BY ps.site_id") as $row) {
+    WHERE p.status = 'published' AND p.published_at <= ? GROUP BY ps.site_id");
+$publishedQuery->execute([now()]);
+foreach ($publishedQuery as $row) {
     $published[(int) $row['site_id']] = $row;
 }
 $subs = [];
@@ -136,21 +138,7 @@ $opsBackup = $ops['backup'] ?? null;
   <?php endif; ?>
 </div>
 
-<div class="panel">
-  <h2>The network, this morning</h2>
-  <table class="tbl">
-    <tr><th>Paper</th><th>Published</th><th>Last story</th><th>Subscribers</th><th>Last 6 a.m.</th></tr>
-    <?php foreach (pp_paper_sites() as $s): $sid = (int) $s['id']; ?>
-    <tr>
-      <td><strong><?= e($s['name']) ?></strong> <span class="mono"><?= e($s['slug']) ?></span></td>
-      <td class="mono"><?= (int) ($published[$sid]['n'] ?? 0) ?></td>
-      <td class="mono"><?= !empty($published[$sid]['t']) ? e(fmt_date($published[$sid]['t'], 'M j, g:i a')) : '—' ?></td>
-      <td class="mono"><?= $subs[$sid] ?? 0 ?></td>
-      <td class="mono"><?= isset($editions[$sid]) ? e(fmt_date($editions[$sid], 'M j')) : '—' ?></td>
-    </tr>
-    <?php endforeach; ?>
-  </table>
-</div>
+<?php require __DIR__ . '/_paper-health.php'; ?>
 
 <?php
 // The monitoring pulse: what's popping up where, before anyone opens the

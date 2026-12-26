@@ -78,11 +78,21 @@ function pp_normalize_public_posts(array $posts): array
 
 function featured_post(): ?array
 {
+    // A dated pin yields to a newer eligible story without rewriting the
+    // editor's placement. A paper can opt into an indefinite pin with 0.
+    $policy = pp_config('paper_watch_policy', [])[pp_current_site_slug()] ?? [];
+    $hours = max(0, (int) ($policy['lead_hours'] ?? 24));
+    $params = [now()];
+    $priority = "ps.placement = 'hero'";
+    if ($hours > 0) {
+        $priority .= ' AND p.published_at >= ?';
+        $params[] = date('Y-m-d H:i:s', time() - $hours * 3600);
+    }
     $sql = 'SELECT ' . PP_POST_COLS . ' FROM posts p' . pp_site_join() . PP_POST_JOINS . '
             WHERE ' . pp_published_where() . "
-            ORDER BY CASE WHEN ps.placement = 'hero' THEN 0 ELSE 1 END, p.published_at DESC LIMIT 1";
+            ORDER BY CASE WHEN $priority THEN 0 ELSE 1 END, p.published_at DESC, p.id DESC LIMIT 1";
     $stmt = db()->prepare($sql);
-    $stmt->execute([now()]);
+    $stmt->execute($params);
     return pp_normalize_public_post($stmt->fetch() ?: null);
 }
 
@@ -1127,9 +1137,10 @@ function pp_setting_for_site(int $siteId, string $key, string $default = ''): st
 /** A site's public domain (sites.domain), '' when unknown. */
 function pp_site_domain(int $siteId): string
 {
-    $stmt = db()->prepare('SELECT domain FROM sites WHERE id = ?');
+    $stmt = db()->prepare('SELECT slug, domain FROM sites WHERE id = ?');
     $stmt->execute([$siteId]);
-    return trim((string) ($stmt->fetchColumn() ?: ''));
+    $paper = $stmt->fetch();
+    return $paper ? pp_site_canonical_host($paper['slug'], (string) $paper['domain']) : '';
 }
 
 /* --- Hardening: sign-in throttle, audit trail, IP allowlist -------------- */

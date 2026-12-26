@@ -146,6 +146,9 @@ $ppView = PP_ROOT . '/app/views/article-' . basename((string) pp_chrome('templat
             echo '<div class="wrap" style="margin:18px auto">' . $ppDisc . '</div>';
         }
     }
+    echo '<div class="wrap" style="padding-bottom:2rem">';
+    pp_story_share_links($canonical, (string) $post['title']);
+    echo '</div>';
     page_footer();
     return;
 } ?>
@@ -205,30 +208,7 @@ $ppView = PP_ROOT . '/app/views/article-' . basename((string) pp_chrome('templat
   </div>
   <?php endif; ?>
 
-  <?php
-    $shareUrl = $canonical;
-    $shareText = $post['title'];
-  ?>
-  <div class="sharerow">
-    <span class="k">Share the story</span>
-    <a href="https://www.facebook.com/sharer/sharer.php?u=<?= e(urlencode($shareUrl)) ?>" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://twitter.com/intent/tweet?url=<?= e(urlencode($shareUrl)) ?>&amp;text=<?= e(urlencode($shareText)) ?>" target="_blank" rel="noopener">X</a>
-    <a href="https://bsky.app/intent/compose?text=<?= e(urlencode($shareText . ' ' . $shareUrl)) ?>" target="_blank" rel="noopener">Bluesky</a>
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?= e(urlencode($shareUrl)) ?>" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:?subject=<?= e(rawurlencode($shareText)) ?>&amp;body=<?= e(rawurlencode($shareUrl)) ?>">Email</a>
-    <button type="button" id="copylink" data-url="<?= e($shareUrl) ?>">Copy the link</button>
-  </div>
-  <script>
-  (function () {
-    var btn = document.getElementById('copylink');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the link'; }, 2000); };
-      if (navigator.clipboard) { navigator.clipboard.writeText(btn.dataset.url).then(done); }
-      else { window.prompt('Copy the link:', btn.dataset.url); }
-    });
-  })();
-  </script>
+  <?php pp_story_share_links($canonical, (string) $post['title']); ?>
 </article>
 
 <?php $related = related_posts($post['category_id'] ? (int) $post['category_id'] : null, (int) $post['id']); ?>

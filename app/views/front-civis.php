@@ -16,6 +16,15 @@ $approach  = setting_json('civis_approach');
 $email     = setting('contact_email');
 $address   = setting('paper_address');
 $sent      = isset($_GET['sent']);
+$paperName = '';
+if (is_string($_GET['advertise'] ?? null)) {
+    foreach (pp_paper_sites() as $paper) {
+        if ($paper['slug'] === $_GET['advertise']) {
+            $paperName = $paper['name'];
+            break;
+        }
+    }
+}
 $err       = (string) ($_GET['err'] ?? '');
 $errors    = [
     'missing' => 'A name, an email address and a few words about the project are all we need — one of them was missing.',
@@ -152,6 +161,10 @@ pp_emit_social_tags([
         <label for="cv-org">Organization <span style="font-weight:400;color:var(--cv-muted)">· optional</span></label>
         <input type="text" id="cv-org" name="organization" maxlength="160">
         <label for="cv-msg">The project</label>
+        <?php if ($paperName !== ''): ?>
+        <p>Advertising inquiry · <?= e($paperName) ?></p>
+        <input type="hidden" name="advertise" value="<?= e($_GET['advertise']) ?>">
+        <?php endif; ?>
         <textarea id="cv-msg" name="message" required maxlength="4000"></textarea>
         <input type="text" name="website" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="send"><button class="cv-btn cv-btn--copper" type="submit">Send it over</button></div>

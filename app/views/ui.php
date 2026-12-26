@@ -325,10 +325,42 @@ elseif (pp_chrome('header') === 'bar'): ?>
 <?php
 }
 
+function pp_story_share_links(string $shareUrl, string $shareText): void
+{
+    ?>
+  <div class="sharerow">
+    <span class="k"><?= pp_t('Share the story') ?></span>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=<?= e(urlencode($shareUrl)) ?>" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://twitter.com/intent/tweet?url=<?= e(urlencode($shareUrl)) ?>&amp;text=<?= e(urlencode($shareText)) ?>" target="_blank" rel="noopener">X</a>
+    <a href="https://bsky.app/intent/compose?text=<?= e(urlencode($shareText . ' ' . $shareUrl)) ?>" target="_blank" rel="noopener">Bluesky</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?= e(urlencode($shareUrl)) ?>" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:?subject=<?= e(rawurlencode($shareText)) ?>&amp;body=<?= e(rawurlencode($shareUrl)) ?>"><?= pp_t('Email') ?></a>
+    <button type="button" id="copylink" data-url="<?= e($shareUrl) ?>" data-done="<?= e(pp_t('Copied')) ?>"><?= pp_t('Copy the link') ?></button>
+  </div>
+  <script>
+  (function () {
+    var btn = document.getElementById('copylink');
+    if (!btn) return;
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var done = function () { btn.textContent = btn.dataset.done; setTimeout(function () { btn.textContent = label; }, 2000); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(btn.dataset.url).then(done, function () { window.prompt(label, btn.dataset.url); }); }
+      else { window.prompt(label, btn.dataset.url); }
+    });
+  })();
+  </script>
+    <?php
+}
+
 function page_footer(): void
 {
     $siteTitle = setting('site_title', 'The Prairie Dispatch');
     ?>
+<?php if (!empty($GLOBALS['pp_front_page']) && pp_config('hub_slug', '') !== ''): ?>
+<nav class="wrap" aria-label="<?= e(pp_t('Advertising')) ?>" style="padding-block:1.25rem;text-align:center">
+  <a style="color:inherit;text-decoration:underline" href="https://civismedia.ca/?advertise=<?= rawurlencode(pp_current_site_slug()) ?>#contact"><?= pp_t('Advertise with us') ?></a>
+</nav>
+<?php endif; ?>
 </main>
 <?php if ($ppAdsShown = pp_ads_shown()): ?>
 <?php /* Impression beacon: pages may be served from the nginx microcache
