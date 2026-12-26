@@ -29,6 +29,16 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     redirect('/?err=email#contact');
 }
 
+// Only a known publication name can be added to a hub inquiry.
+if (pp_is_hub() && is_string($_POST['advertise'] ?? null)) {
+    foreach (pp_paper_sites() as $paper) {
+        if ($paper['slug'] === $_POST['advertise']) {
+            $message = '[Advertising · ' . $paper['name'] . "]\n" . $message;
+            break;
+        }
+    }
+}
+
 $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
 $since = date('Y-m-d H:i:s', strtotime('-1 hour'));
 $stmt = db()->prepare('SELECT COUNT(*) AS n FROM inquiries WHERE ip = ? AND created_at > ?');

@@ -55,6 +55,9 @@ return [
     'Source material'     => 'Source',
     'Email'               => 'Courriel',
     'Copy the link'       => 'Copier le lien',
+    'Share the story'     => 'Partager l’article',
+    'Advertising'         => 'Publicité',
+    'Advertise with us'   => 'Annoncez chez nous',
     'Copied'              => 'Copié',
 
     // --- newsletter -----------------------------------------------------

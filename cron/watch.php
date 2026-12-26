@@ -130,6 +130,15 @@ if ($failures >= 30) {
     $problems[] = "$failures failed sign-ins in the last hour";
 }
 
+// Keep editorial findings on the dashboard. A missed edition must not mask a
+// backup failure or use up the existing infrastructure email cooldown.
+try {
+    require_once PP_ROOT . '/app/paper-health.php';
+    echo 'paper checks: ' . pp_health_tick() . "\n";
+} catch (Throwable $e) {
+    $problems[] = 'paper health collector failed (' . get_class($e) . ')';
+}
+
 /* -- Report ----------------------------------------------------------------- */
 set_setting('ops_snapshot', json_encode($snapshot, JSON_UNESCAPED_SLASHES));
 
